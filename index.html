@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ml" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BAZAARO — India's No. 1 Super App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-primary: #040509;
+      --bg-card: #0c101b;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(239, 68, 68, 0.28);
+    }
+
+    html.light {
+      --bg-primary: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+      --border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+    }
+
+    .brand-font { font-family: 'Orbitron', sans-serif; }
+    .card-bg { background-color: var(--bg-card); }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+    .led-border {
+      border: 1px solid var(--border-color);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.14);
+    }
+    .led-text {
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 24px rgba(0, 240, 255, 0.5);
+    }
+    .led-pulse {
+      animation: ledPulse 2.2s infinite alternate;
+    }
+    @keyframes ledPulse {
+      0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4), inset 0 0 6px rgba(239, 68, 68, 0.2); }
+      100% { box-shadow: 0 0 24px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(239, 68, 68, 0.35); }
+    }
+
+    /* SCARY TOURIST BUS LED EYES (EXACTLY LIKE VIDEO) */
+    .bus-front-visor {
+      background: radial-gradient(circle at center, #140306 0%, #020204 85%);
+      border-bottom: 2px solid #dc2626;
+      box-shadow: 0 8px 30px rgba(220, 38, 38, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .roof-led-ring {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid #ff1e1e;
+      box-shadow: 0 0 8px #ff1e1e, inset 0 0 4px #ff1e1e;
+      animation: roofStrobe 1.4s infinite alternate;
+    }
+    .roof-led-ring.amber {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 12px #fbbf24, 0 0 22px #f59e0b;
+    }
+    @keyframes roofStrobe {
+      0% { opacity: 0.55; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .scary-eye-svg {
+      filter: drop-shadow(0 0 12px #ff0022) drop-shadow(0 0 24px #b91c1c);
+      animation: scaryBlink 4.5s infinite;
+      transform-origin: center;
+    }
+    @keyframes scaryBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1) scale(1); filter: drop-shadow(0 0 14px #ff0022) drop-shadow(0 0 28px #dc2626); }
+      46%, 94% { transform: scaleY(0.18) scale(1.03); filter: drop-shadow(0 0 24px #ff0000); }
+    }
+    .eyes-off .scary-eye-svg {
+      filter: grayscale(1) brightness(0.2);
+      animation: none;
+    }
+    .eyes-off .roof-led-ring {
+      border-color: #1e293b;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+    }
+
+    /* Gunshot & Logo Intro Animation */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #140408 0%, #020204 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+    .bullet-streak {
+      position: absolute;
+      left: -20%;
+      top: 50%;
+      width: 150px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ef4444, #ffffff);
+      box-shadow: 0 0 22px #ef4444;
+      animation: bulletFly 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes bulletFly {
+      0% { left: -20%; opacity: 1; }
+      80% { left: 48%; opacity: 1; }
+      100% { left: 50%; opacity: 0; transform: scale(3); }
+    }
+    .muzzle-flash {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff, #ef4444, transparent);
+      opacity: 0;
+      animation: flashBang 0.55s 0.4s ease-out forwards;
+    }
+    @keyframes flashBang {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(38); }
+      100% { opacity: 0; transform: scale(52); }
+    }
+    .logo-reveal {
+      opacity: 0;
+      transform: scale(0.72);
+      animation: revealBrand 0.75s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes revealBrand {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Breaking News Ticker */
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-move {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 24s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    /* Clean Video Wrapper */
+    .clean-tv-crop {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .clean-tv-crop iframe {
+      position: absolute;
+      top: -62px;
+      left: 0;
+      width: 100%;
+      height: calc(100% + 124px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INTRO ANIMATION WITH SCARY BUS EYES -->
+  <div id="intro-screen">
+    <div class="bullet-streak"></div>
+    <div class="muzzle-flash"></div>
+    <div class="logo-reveal text-center px-5 w-full max-w-sm">
+      <!-- Scary Eyes Graphic -->
+      <svg viewBox="0 0 360 95" class="w-full h-24 mx-auto mb-2 scary-eye-svg">
+        <!-- Left Scary Eye -->
+        <g>
+          <path d="M18,22 Q85,48 158,64 Q130,86 68,80 Q24,74 18,22 Z" fill="#ffffff" stroke="#ff0022" stroke-width="5"/>
+          <circle cx="96" cy="58" r="19" fill="#dc2626"/>
+          <circle cx="96" cy="58" r="8" fill="#050505"/>
+          <circle cx="90" cy="52" r="3.5" fill="#ffffff"/>
+          <path d="M12,16 L165,62" stroke="#ff0022" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <!-- Right Scary Eye -->
+        <g>
+          <path d="M342,22 Q275,48 202,64 Q230,86 292,80 Q336,74 342,22 Z" fill="#ffffff" stroke="#ff0022" stroke-width="5"/>
+          <circle cx="264" cy="58" r="19" fill="#dc2626"/>
+          <circle cx="264" cy="58" r="8" fill="#050505"/>
+          <circle cx="258" cy="52" r="3.5" fill="#ffffff"/>
+          <path d="M348,16 L195,62" stroke="#ff0022" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <div class="inline-block px-3 py-1 mb-2 rounded-full border border-red-500/50 bg-red-600/15 text-red-300 text-xs font-bold tracking-widest uppercase">
+        <i class="fa-solid fa-crown mr-1"></i> India's No. 1 Super App
+      </div>
+      <h1 class="brand-font text-5xl sm:text-6xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-white to-cyan-400 led-text">
+        BAZAARO
+      </h1>
+      <p class="text-cyan-300/85 text-xs sm:text-sm mt-3 tracking-widest uppercase">
+        Live TV • Comedy • Cooking A-Z • Commerce • AI
+      </p>
+      <div class="mt-4 flex items-center justify-center gap-2 text-emerald-400 text-xs font-semibold">
+        <i class="fa-solid fa-shield-halved"></i> 100% SECURED • ALL FEATURES FREE LAUNCH
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TOP HEADER -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-red-500/25 px-4 py-2.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-cyan-600 flex items-center justify-center text-white font-black brand-font text-lg led-pulse">
+        B
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="brand-font font-black text-lg tracking-wide text-cyan-400">BAZAARO</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">FREE</span>
+        </div>
+        <div class="text-[10px] text-slate-400 flex items-center gap-1">
+          <i class="fa-solid fa-lock text-emerald-400"></i> 100% Secured • India's No.1
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="w-9 h-9 rounded-full card-bg led-border flex items-center justify-center text-amber-400" title="Switch Theme">
+        <i id="theme-icon" class="fa-solid fa-sun"></i>
+      </button>
+      <button id="admin-nav-btn" onclick="switchTab('admin')" class="hidden px-2.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-red-600 text-white text-xs font-extrabold shadow-lg animate-pulse">
+        <i class="fa-solid fa-user-shield mr-1"></i> BOSS
+      </button>
+      <button onclick="openAuthModal()" id="user-badge" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-user"></i> <span id="user-label">Login</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. BREAKING NEWS TICKER -->
+  <div class="bg-gradient-to-r from-red-800 via-red-600 to-amber-600 text-white text-xs font-bold py-1.5 px-3 flex items-center gap-2 shadow-md">
+    <span class="bg-white text-red-700 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider shrink-0">
+      LIVE TV
+    </span>
+    <div class="ticker-wrap w-full">
+      <div id="live-ticker-text" class="ticker-move">
+        സ്വാഗതം BAZAARO-യിലേക്ക്! 24x7 വാർത്തകളും കോമഡി പ്രോഗ്രാമുകളും, സ്ത്രീകൾക്കുള്ള A to Z പാചക പഠനവും ഇപ്പോൾ എല്ലാവർക്കും പൂർണ്ണമായും സൗജന്യം • കടക്കാർക്ക് വെറും ₹10-ന് തൽക്ഷണ പരസ്യം നൽകാം!
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MAIN CONTENT AREA -->
+  <main class="max-w-3xl mx-auto px-3 pt-3.5 space-y-5">
+
+    <!-- TAB 1: HOME (SCARY BUS EYES ON TOP OF NEWS + CLEAN TV + ADS + MARKETPLACE) -->
+    <section id="tab-home" class="space-y-5">
+
+      <!-- BAZAARO 24x7 TV UNIT WITH SCARY TOURIST BUS EYES ON TOP -->
+      <div class="card-bg rounded-2xl overflow-hidden led-border">
+        <!-- SCARY BUS FRONT VISOR & GLOWING EYES ON TOP OF NEWS -->
+        <div id="bus-eyes-header" class="bus-front-visor px-3 pt-2 pb-2.5">
+          <!-- Top Roof LED Rings (Exactly like the video) -->
+          <div class="flex items-center justify-center gap-2.5 mb-1.5">
+            <span class="roof-led-ring amber"></span>
+            <span class="roof-led-ring amber"></span>
+            <span class="roof-led-ring amber"></span>
+            <span class="roof-led-ring"></span>
+            <span class="roof-led-ring"></span>
+            <span class="roof-led-ring"></span>
+            <span class="roof-led-ring"></span>
+            <span class="roof-led-ring"></span>
+          </div>
+
+          <!-- Scary Piercing Red & White Eyes SVG -->
+          <div class="relative flex items-center justify-between gap-2">
+            <svg viewBox="0 0 360 92" class="w-full max-w-[330px] h-16 mx-auto scary-eye-svg">
+              <!-- Left Scary Eye -->
+              <g>
+                <path d="M14,20 Q85,48 160,66 Q130,88 66,82 Q22,75 14,20 Z" fill="#ffffff" stroke="#ff0022" stroke-width="5"/>
+                <circle cx="96" cy="59" r="20" fill="#dc2626"/>
+                <circle cx="96" cy="59" r="8.5" fill="#050505"/>
+                <circle cx="90" cy="53" r="3.5" fill="#ffffff"/>
+                <path d="M8,14 L166,64" stroke="#ff0022" stroke-width="7.5" stroke-linecap="round"/>
+              </g>
+              <!-- Right Scary Eye -->
+              <g>
+                <path d="M346,20 Q275,48 200,66 Q230,88 294,82 Q338,75 346,20 Z" fill="#ffffff" stroke="#ff0022" stroke-width="5"/>
+                <circle cx="264" cy="59" r="20" fill="#dc2626"/>
+                <circle cx="264" cy="59" r="8.5" fill="#050505"/>
+                <circle cx="258" cy="53" r="3.5" fill="#ffffff"/>
+                <path d="M352,14 L194,64" stroke="#ff0022" stroke-width="7.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Program Title Below Eyes -->
+          <div class="text-center mt-0.5">
+            <div class="brand-font text-[11px] font-black tracking-widest text-white flex items-center justify-center gap-1.5">
+              <span id="tv-live-dot" class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+              <span id="current-program-title">BAZAARO LIVE NEWS (24x7)</span>
+            </div>
+            <div id="current-program-sub" class="text-[10px] text-amber-400 font-bold">തത്സമയ വാർത്തകളും കോമഡി പ്രോഗ്രാമുകളും</div>
+          </div>
+        </div>
+
+        <!-- 16:9 CLEAN VIDEO SCREEN (NO YOUTUBE ICONS) -->
+        <div id="tv-container" class="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
+          <div id="clean-stream-wrapper" class="clean-tv-crop">
+            <iframe id="clean-tv-iframe"
+              src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCup3etEdjyF1L3sRbU-rKLw&autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1"
+              frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Original Talking Video Loop -->
+          <video id="bazaaro-original-video" class="hidden w-full h-full object-cover" autoplay loop playsinline>
+            <source id="bazaaro-video-src" src="https://assets.mixkit.co/videos/preview/mixkit-woman-talking-on-a-video-call-42921-large.mp4" type="video/mp4" />
+          </video>
+
+          <!-- TV OFF Screen -->
+          <div id="tv-off-screen" class="hidden absolute inset-0 bg-slate-950 flex flex-col items-center justify-center text-center p-4">
+            <i class="fa-solid fa-power-off text-3xl text-red-500 mb-2"></i>
+            <div class="brand-font text-sm font-black text-slate-400">BAZAARO TV OFF</div>
+            <div class="text-[11px] text-slate-500 mt-1">വീണ്ടും കാണാൻ താഴെയുള്ള ON ബട്ടൺ അമർത്തുക</div>
+          </div>
+
+          <!-- Voice-Triggered Picture-in-Picture Visual Box -->
+          <div id="pip-visual-box" class="hidden absolute top-3 right-3 w-32 sm:w-40 rounded-xl overflow-hidden border-2 border-cyan-400 shadow-2xl bg-slate-900">
+            <img id="pip-visual-img" src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=400" class="w-full h-20 object-cover" />
+            <div id="pip-visual-label" class="p-1 text-[10px] font-bold text-center text-white bg-slate-950/90 truncate">Live Visual</div>
+          </div>
+
+          <!-- 30-Sec Sponsored Ad Banner Overlay -->
+          <div id="tv-ad-overlay" class="hidden absolute bottom-2 left-2 right-2 bg-amber-500/95 text-slate-950 px-3 py-1.5 rounded-lg flex items-center justify-between text-xs font-extrabold shadow-lg">
+            <span><i class="fa-solid fa-bullhorn mr-1"></i> AD: <span id="active-tv-ad-text">BAZAARO Mega Launch Offer!</span></span>
+            <span class="bg-slate-950 text-amber-400 px-1.5 py-0.5 rounded text-[10px]">SPONSORED</span>
+          </div>
+        </div>
+
+        <!-- CLEAN 3-BUTTON TV REMOTE BAR (PREVIOUS, POWER OFF/ON, NEXT) -->
+        <div class="p-3 bg-slate-950 border-t border-red-500/25 flex items-center justify-between gap-3">
+          <button onclick="switchProgram(-1)" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i class="fa-solid fa-backward-step"></i> പുറകോട്ട് (Prev)
+          </button>
+
+          <button id="tv-power-btn" onclick="toggleTvPower()" class="py-2.5 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-lg shadow-red-600/30 active:scale-95 transition">
+            <i class="fa-solid fa-power-off"></i> <span id="tv-power-label">OFF</span>
+          </button>
+
+          <button onclick="switchProgram(1)" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            മുൻപോട്ട് (Next) <i class="fa-solid fa-forward-step"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- QUICK SUPER-APP SHORTCUTS (INCLUDING A TO Z COOKING) -->
+      <div class="grid grid-cols-4 gap-2.5 text-center">
+        <button onclick="switchTab('cooking')" class="card-bg p-2.5 rounded-xl led-border border-pink-500/40 hover:border-pink-400">
+          <i class="fa-solid fa-utensils text-pink-400 text-lg mb-1"></i>
+          <div class="text-[11px] font-extrabold text-pink-300">പാചകം A-Z</div>
+        </button>
+        <button onclick="filterCategory('Vehicles')" class="card-bg p-2.5 rounded-xl led-border hover:border-cyan-400">
+          <i class="fa-solid fa-car text-amber-400 text-lg mb-1"></i>
+          <div class="text-[11px] font-bold">വാഹനങ്ങൾ</div>
+        </button>
+        <button onclick="filterCategory('Electronics')" class="card-bg p-2.5 rounded-xl led-border hover:border-cyan-400">
+          <i class="fa-solid fa-mobile-screen-button text-cyan-400 text-lg mb-1"></i>
+          <div class="text-[11px] font-bold">ഇലക്ട്രോണിക്സ്</div>
+        </button>
+        <button onclick="switchTab('tools')" class="card-bg p-2.5 rounded-xl led-border hover:border-cyan-400">
+          <i class="fa-solid fa-book-open text-emerald-400 text-lg mb-1"></i>
+          <div class="text-[11px] font-bold">ബുക്സ് & ടൂൾസ്</div>
+        </button>
+      </div>
+
+      <!-- INSTANT ₹10 SHOP AD BANNER & CAROUSEL -->
+      <div class="card-bg rounded-2xl p-3.5 led-border space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i> FEATURED BUSINESS ADS
+            </h2>
+            <p class="text-[11px] text-slate-400">കടക്കാരുടെ പരസ്യങ്ങൾ — വെറും ₹10 മുതൽ ഓട്ടോ-റൺ!</p>
+          </div>
+          <button onclick="openAdBookingModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 text-xs font-black shadow">
+            + ₹10 Ad നൽകുക
+          </button>
+        </div>
+        <div id="ads-feed" class="flex gap-3 overflow-x-auto hide-scrollbar pb-1"></div>
+      </div>
+
+      <!-- PRODUCT MARKETPLACE -->
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold flex items-center gap-2">
+          <i class="fa-solid fa-store text-cyan-400"></i> BAZAARO MARKETPLACE
+        </h2>
+        <div class="flex gap-1.5">
+          <button onclick="filterCategory('All')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">All</button>
+          <button onclick="openAddProductModal()" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-black flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i> ഉൽപ്പന്നം ചേർക്കുക
+          </button>
+        </div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 2: WOMEN'S A TO Z COOKING ACADEMY (WITH 3+ PHOTOS PER DISH) -->
+    <section id="tab-cooking" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-600/20 via-amber-500/15 to-purple-600/20 border border-pink-400/40">
+        <div class="text-[10px] font-black uppercase tracking-widest text-pink-400">BAZAARO KITCHEN ACADEMY</div>
+        <h2 class="text-lg font-black text-white">ഭക്ഷണവും കറികളും — A to Z പാചക പഠനം</h2>
+        <p class="text-xs text-slate-300 mt-0.5">ഓരോ വിഭവത്തിനും 3 ഫോട്ടോകളും ചേരുവകളും പാചകരീതിയും. AI വായിച്ചു കേൾപ്പിക്കാനും സൗകര്യമുണ്ട്!</p>
+      </div>
+
+      <div class="flex gap-2">
+        <input id="recipe-search" oninput="renderRecipes()" type="text" placeholder="വിഭവം തിരയുക (ഉദാ: ബിരിയാണി, സാമ്പാർ, മീൻ കറി)..." class="flex-1 p-2.5 rounded-xl bg-slate-900 border border-pink-500/30 text-xs text-white" />
+        <select id="recipe-cat-filter" onchange="renderRecipes()" class="p-2.5 rounded-xl bg-slate-900 border border-pink-500/30 text-xs text-pink-300 font-bold">
+          <option value="All">എല്ലാം (A-Z)</option>
+          <option value="Rice">ചോറ് & ബിരിയാണി</option>
+          <option value="Veg">സസ്യ കറികൾ (Veg)</option>
+          <option value="NonVeg">നോൺ-വെജ് കറികൾ</option>
+          <option value="Snacks">പലഹാരങ്ങൾ & പായസം</option>
+        </select>
+      </div>
+
+      <div id="recipes-list" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: REELS & SOCIAL FEED -->
+    <section id="tab-reels" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-cyan-400"><i class="fa-solid fa-clapperboard mr-1"></i> BAZAARO REELS & COMEDY CLIPS</h2>
+        <button onclick="openPostReelModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold">
+          + പോസ്റ്റ് / റീൽ
+        </button>
+      </div>
+      <div id="reels-feed" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: UTILITY TOOLS & BOOKS -->
+    <section id="tab-tools" class="hidden space-y-4">
+      <h2 class="text-base font-extrabold text-amber-400"><i class="fa-solid fa-toolbox mr-1"></i> SUPER UTILITY & BOOKS (FREE LAUNCH)</h2>
+
+      <div class="card-bg p-4 rounded-2xl led-border flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">100% SECURED UPI</span>
+          <h3 class="text-sm font-extrabold mt-1">BAZAARO Official Payment</h3>
+          <p class="text-xs text-cyan-400 font-mono mt-0.5">9778197726@naviaxis</p>
+          <p class="text-[11px] text-slate-400 mt-1">നിലവിൽ എല്ലാ സേവനങ്ങളും സൗജന്യമാണ്. ₹10 പരസ്യങ്ങൾക്കും പേയ്‌മെന്റുകൾക്കും ഈ UPI ഉപയോഗിക്കാം.</p>
+        </div>
+        <button onclick="payViaUPI(10, 'BAZAARO Ad / Service')" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black shrink-0">
+          Pay UPI
+        </button>
+      </div>
+
+      <div class="card-bg p-4 rounded-2xl led-border space-y-2">
+        <h3 class="text-sm font-bold text-cyan-300"><i class="fa-solid fa-calculator mr-1"></i> Business & Kitchen Measurement Calculator</h3>
+        <input id="calc-input" type="text" placeholder="ഉദാ: 1500 * 3 + 100" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-mono" />
+        <div class="flex gap-2">
+          <button onclick="runCalc()" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">കണക്കുകൂട്ടുക</button>
+          <div id="calc-result" class="flex-1 p-2 rounded-xl bg-slate-900/80 text-amber-400 font-bold text-sm flex items-center px-3">ഫലം: 0</div>
+        </div>
+      </div>
+
+      <div class="card-bg p-4 rounded-2xl led-border space-y-2.5">
+        <h3 class="text-sm font-bold text-purple-300"><i class="fa-solid fa-graduation-cap mr-1"></i> Digital Books & AI Classes (Free Access)</h3>
+        <div class="p-3 rounded-xl bg-slate-900/80 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold">Mobile App & Website Making Guide</div>
+            <div class="text-[10px] text-emerald-400">Free Launch Offer (Original ₹1)</div>
+          </div>
+          <button onclick="speakAI('മൊബൈൽ ആപ്പ് നിർമ്മാണ ബുക്ക് സൗജന്യമായി തുറന്നിരിക്കുന്നു.')" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold">Read Now</button>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold">Complete Women's Cooking & Bakery Book</div>
+            <div class="text-[10px] text-emerald-400">Free Launch Offer (Original ₹1)</div>
+          </div>
+          <button onclick="switchTab('cooking')" class="px-3 py-1.5 rounded-lg bg-pink-600 text-white text-xs font-bold">Open A-Z</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SECRET ADMIN PANEL (ONLY FOR 9778197726 & 7012253516) -->
+    <section id="tab-admin" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-600/20 via-red-600/20 to-cyan-600/20 border border-amber-400/50">
+        <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">EXCLUSIVE OWNER CONTROL</div>
+        <h2 class="brand-font text-lg font-black text-white">MY BOSS: MUHAMMED ADHIL</h2>
+        <p class="text-xs text-slate-300">ആപ്പിന്റെ പൂർണ്ണ നിയന്ത്രണവും ഓട്ടോമാറ്റിക് ഫ്രീ കോളിംഗ് സിസ്റ്റവും ഇവിടെ ലഭ്യമാണ്.</p>
+      </div>
+
+      <!-- 1. LIVE ONLINE / OFFLINE USER TRACKER -->
+      <div class="card-bg p-4 rounded-2xl led-border space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-emerald-400">
+            <i class="fa-solid fa-signal mr-1"></i> LIVE USERS TRACKER (ONLINE / OFFLINE)
+          </h3>
+          <span id="online-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">0 Online</span>
+        </div>
+        <div id="live-users-list" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+      </div>
+
+      <!-- 2. UPDATE BAZAARO TV ANCHOR / COMEDY VIDEO LINK -->
+      <div class="card-bg p-4 rounded-2xl led-border space-y-2.5">
+        <h3 class="text-sm font-extrabold text-amber-400"><i class="fa-solid fa-tv mr-1"></i> BAZAARO TV VIDEO / COMEDY LINK UPDATER</h3>
+        <input id="custom-tv-video-url" type="url" placeholder="MP4 Video URL പേസ്റ്റ് ചെയ്യുക..." class="w-full p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        <button onclick="updateBazaaroTvVideo()" class="w-full py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">Update BAZAARO TV Video</button>
+      </div>
+
+      <!-- 3. ADMIN-ONLY AUTO AI CALLING (NO REPEATED PERMISSION NEEDED) -->
+      <div class="card-bg p-4 rounded-2xl led-border space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-400"><i class="fa-solid fa-robot mr-1"></i> FULL FREE AUTO-CALL ENGINE</h3>
+            <p class="text-[11px] text-slate-400">ON ആക്കിയാൽ ആരുടെയും അനുവാദം നോക്കാതെ തുടർച്ചയായി ഓട്ടോ-കോൾ പോകും</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="auto-call-master-switch" onchange="toggleAutoCallSystem()" class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
+
+        <div id="auto-call-status-banner" class="hidden p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-300 font-bold">
+          <i class="fa-solid fa-phone-volume animate-bounce mr-1"></i> ഓട്ടോ-കോളിംഗ് സജീവമാണ്... അടുത്ത നമ്പറിലേക്ക് വിളിക്കുന്നു!
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="call-lang-select" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <option value="ml-IN">Malayalam (മലയാളം)</option>
+            <option value="en-IN">English (Global)</option>
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+            <option value="ta-IN">Tamil (தமிழ்)</option>
+            <option value="ar-SA">Arabic (العربية)</option>
+          </select>
+          <button onclick="runNextBusinessAutoCall()" class="p-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-black">
+            <i class="fa-solid fa-bolt mr-1"></i> Instant Dial Queue
+          </button>
+        </div>
+
+        <!-- Boss Direct Number Call (Instant Real Call Trigger) -->
+        <div class="pt-2 border-t border-slate-800 space-y-2">
+          <label class="text-[11px] font-bold text-amber-300">മുതലാളി നൽകുന്ന നമ്പറിലേക്ക് നേരിട്ട് ഒറിജിനൽ കോൾ ചെയ്യാൻ:</label>
+          <div class="flex gap-2">
+            <input id="test-call-number" type="tel" placeholder="+91 9876543210" class="flex-1 p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <button onclick="triggerDirectBossCall()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">Call Now</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-300">1-Click Free WhatsApp Business Invite:</span>
+          <button onclick="sendWhatsAppPromoBlast()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+            <i class="fa-brands fa-whatsapp mr-1"></i> Send Invite
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. FLOATING ALL-IN-ONE AI VOICE ASSISTANT BUTTON -->
+  <button onclick="activateGlobalAIAssistant()" id="floating-ai-btn"
+    class="fixed bottom-20 right-4 z-50 w-14 h-14 rounded-full bg-gradient-to-tr from-red-600 via-blue-600 to-cyan-500 text-white shadow-2xl flex items-center justify-center text-xl led-pulse border-2 border-white/30"
+    title="BAZAARO AI Voice Assistant">
+    <i class="fa-solid fa-microphone-lines"></i>
+  </button>
+
+  <!-- 6. BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 border-t border-red-500/25 px-2 py-2 flex justify-around items-center backdrop-blur-md">
+    <button onclick="switchTab('home')" class="nav-item flex flex-col items-center text-cyan-400 text-xs font-bold">
+      <i class="fa-solid fa-house text-base mb-0.5"></i>
+      <span>Home</span>
+    </button>
+    <button onclick="switchTab('cooking')" class="nav-item flex flex-col items-center text-pink-400 text-xs font-bold">
+      <i class="fa-solid fa-utensils text-base mb-0.5"></i>
+      <span>പാചകം A-Z</span>
+    </button>
+    <button onclick="openAddProductModal()" class="flex flex-col items-center -mt-5">
+      <div class="w-12 h-12 rounded-full bg-gradient-to-r from-red-500 to-amber-400 text-slate-950 flex items-center justify-center text-xl font-black shadow-lg">
+        <i class="fa-solid fa-plus"></i>
+      </div>
+      <span class="text-[10px] font-bold text-amber-400 mt-0.5">Sell / Ad</span>
+    </button>
+    <button onclick="switchTab('reels')" class="nav-item flex flex-col items-center text-slate-400 text-xs font-bold">
+      <i class="fa-solid fa-play-circle text-base mb-0.5"></i>
+      <span>Reels</span>
+    </button>
+    <button onclick="switchTab('tools')" class="nav-item flex flex-col items-center text-slate-400 text-xs font-bold">
+      <i class="fa-solid fa-grid-2 text-base mb-0.5"></i>
+      <span>Tools</span>
+    </button>
+  </nav>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card-bg w-full max-w-sm rounded-2xl p-5 led-border space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="brand-font text-base font-black text-cyan-400">BAZAARO LOGIN</h3>
+        <button onclick="closeModal('auth-modal')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-slate-400">നിങ്ങളുടെ പേരും മൊബൈൽ നമ്പറും നൽകി സൗജന്യമായി തുടങ്ങുക.</p>
+      <input id="login-name" type="text" placeholder="നിങ്ങളുടെ പേര് / കടയുടെ പേര്" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+      <input id="login-phone" type="tel" placeholder="മൊബൈൽ നമ്പർ (ഉദാ: 9778197726)" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+      <button onclick="completeUserLogin()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold text-sm">
+        Continue Free <i class="fa-solid fa-arrow-right ml-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ADD PRODUCT MODAL -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card-bg w-full max-w-sm rounded-2xl p-5 led-border space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-black text-cyan-400"><i class="fa-solid fa-box-open mr-1"></i> പുതിയ ഉൽപ്പന്നം ചേർക്കുക</h3>
+        <button onclick="closeModal('product-modal')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <button onclick="aiAskProductDetails()" class="w-full py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center justify-center gap-2">
+        <i class="fa-solid fa-microphone"></i> AI അസിസ്റ്റന്റിനോട് സംസാരിച്ച് വിവരങ്ങൾ ചേർക്കുക
+      </button>
+      <input id="prod-title" type="text" placeholder="ഉൽപ്പന്നത്തിന്റെ പേര്" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="prod-price" type="number" placeholder="വില (₹)" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        <select id="prod-cat" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          <option value="Vehicles">Vehicles</option>
+          <option value="Electronics">Electronics</option>
+          <option value="General">General Store</option>
+        </select>
+      </div>
+      <input id="prod-img" type="url" placeholder="ഫോട്ടോ ലിങ്ക് (Optional)" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <input id="prod-phone" type="tel" placeholder="നിങ്ങളുടെ WhatsApp / ഫോൺ നമ്പർ" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <button onclick="saveProductToFirebase()" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs">
+        Publish Product (Free)
+      </button>
+    </div>
+  </div>
+
+  <!-- ₹10 INSTANT AD BOOKING MODAL -->
+  <div id="ad-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card-bg w-full max-w-sm rounded-2xl p-5 led-border space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-black text-amber-400"><i class="fa-solid fa-bullhorn mr-1"></i> ₹10 INSTANT SHOP AD</h3>
+        <button onclick="closeModal('ad-modal')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-[11px] text-slate-300">വെറും <strong>₹10</strong> UPI വഴി അടച്ച് നിങ്ങളുടെ കടയുടെ പരസ്യം BAZAARO ഹോം സ്ക്രീനിലും ലൈവ് ടിവി ബ്രേക്കിലും ഓട്ടോമാറ്റിക് ആയി റൺ ചെയ്യാം!</p>
+      <input id="ad-shop-name" type="text" placeholder="കടയുടെ / ബിസിനസ്സിന്റെ പേര്" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <input id="ad-offer-text" type="text" placeholder="പരസ്യ വാചകം (ഉദാ: എല്ലാ തുണിത്തരങ്ങൾക്കും 50% ഓഫർ!)" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <input id="ad-phone" type="tel" placeholder="ബന്ധപ്പെടേണ്ട നമ്പർ" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <div class="p-2.5 rounded-xl bg-slate-900 border border-emerald-500/30 text-[11px] text-emerald-300">
+        UPI ID: <strong>9778197726@naviaxis</strong> • Amount: <strong>₹10</strong>
+      </div>
+      <button onclick="submitTenRupeeAd()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black text-xs">
+        ₹10 അടച്ച് പരസ്യം ഓട്ടോ-റൺ ചെയ്യുക
+      </button>
+    </div>
+  </div>
+
+  <!-- REEL POST MODAL -->
+  <div id="reel-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="card-bg w-full max-w-sm rounded-2xl p-5 led-border space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-black text-pink-400">പുതിയ റീൽ / കോമഡി പോസ്റ്റ്</h3>
+        <button onclick="closeModal('reel-modal')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input id="reel-caption" type="text" placeholder="നിങ്ങളുടെ വിശേഷങ്ങൾ എഴുതുക..." class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <input id="reel-media" type="url" placeholder="ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ ലിങ്ക്" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      <button onclick="postReelToFirebase()" class="w-full py-2.5 rounded-xl bg-pink-600 text-white font-black text-xs">Post Now</button>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE & SUPER-APP LOGIC ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set, onValue, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA0f645YXHHH4y9GSJeYWB8tx4Qmrqoo4U",
+      authDomain: "bazaaro-9d3bb.firebaseapp.com",
+      databaseURL: "https://bazaaro-9d3bb-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "bazaaro-9d3bb",
+      storageBucket: "bazaaro-9d3bb.firebasestorage.app",
+      messagingSenderId: "139953497268",
+      appId: "1:139953497268:web:a88e8785d099fd6bbce3e1",
+      measurementId: "G-FFHHH81YB4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const ADMIN_NUMBERS = ["9778197726", "7012253516", "+919778197726", "+917012253516"];
+    const OWNER_UPI = "9778197726@naviaxis";
+
+    let currentUser = JSON.parse(localStorage.getItem("bazaaro_user")) || {
+      id: "guest_" + Math.floor(1000 + Math.random() * 9000),
+      name: "Guest User",
+      phone: ""
+    };
+
+    let allProducts = [];
+    let activeAds = [];
+    let autoCallTimer = null;
+    let businessQueueIndex = 0;
+
+    // BAZAARO TV CHANNELS & COMEDY PROGRAMS
+    let tvPrograms = [
+      {
+        title: "BAZAARO LIVE NEWS (24x7)",
+        sub: "തത്സമയ മലയാളം വാർത്തകൾ",
+        type: "embed",
+        url: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCup3etEdjyF1L3sRbU-rKLw&autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1"
+      },
+      {
+        title: "BAZAARO AI NEWS DESK (VIDEO)",
+        sub: "AI അവതാരകൻ വായിക്കുന്ന പ്രധാന വാർത്തകൾ",
+        type: "video",
+        url: "https://assets.mixkit.co/videos/preview/mixkit-woman-talking-on-a-video-call-42921-large.mp4",
+        readNews: true
+      },
+      {
+        title: "MALAYALAM COMEDY EXPRESS",
+        sub: "നോൺ-സ്റ്റോപ്പ് കോമഡി പ്രോഗ്രാമുകൾ & സ്കിറ്റുകൾ",
+        type: "embed",
+        url: "https://www.youtube-nocookie.com/embed/videoseries?list=PL86485D60811B4088&autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1"
+      },
+      {
+        title: "ASIANET NEWS LIVE",
+        sub: "തത്സമയ വാർത്താ ബുള്ളറ്റിൻ",
+        type: "embed",
+        url: "https://www.youtube-nocookie.com/embed/live_stream?channel=UCf8w5m0YsRa8MHQ5bwSGmbw&autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1"
+      }
+    ];
+    let currentProgramIdx = 0;
+    let tvIsOn = true;
+
+    // WOMEN'S A TO Z COOKING RECIPES WITH AT LEAST 3 PHOTOS EACH
+    const cookingRecipesAZ = [
+      {
+        letter: "A",
+        name: "അവിയൽ (Traditional Kerala Avial)",
+        cat: "Veg",
+        time: "25 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500",
+          "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500",
+          "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500"
+        ],
+        ingredients: "കായ, ചേന, മുരിങ്ങക്കായ, കാരറ്റ്, പടവലങ്ങ, തേങ്ങ ചിരകിയത് (1 കപ്പ്), ജീരകം (½ ടീസ്പൂൺ), പച്ചമുളക് (4 എണ്ണം), തൈര് (3 ടേബിൾസ്പൂൺ), വെളിച്ചെണ്ണ, കറിവേപ്പില, മഞ്ഞൾപ്പൊടി, ഉപ്പ്.",
+        steps: "1. പച്ചക്കറികൾ നീളത്തിൽ അരിഞ്ഞ് മഞ്ഞൾപ്പൊടിയും ഉപ്പും അല്പം വെള്ളവും ചേർത്ത് വേവിക്കുക. 2. തേങ്ങ, ജീരകം, പച്ചമുളക് എന്നിവ തരുതരുപ്പായി അരച്ചെടുക്കുക. 3. പച്ചക്കറി വെന്തുകഴിയുമ്പോൾ അരപ്പ് ചേർത്ത് ഇളക്കി ആവി കയറ്റുക. 4. തീ ഓഫ് ചെയ്ത ശേഷം തൈരും പച്ച വെളിച്ചെണ്ണയും കറിവേപ്പിലയും ഒഴിച്ച് അടച്ചുവെക്കുക."
+      },
+      {
+        letter: "B",
+        name: "ബിരിയാണി - മലബാർ ചിക്കൻ ബിരിയാണി (Malabar Chicken Biryani)",
+        cat: "Rice",
+        time: "50 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500",
+          "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500",
+          "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500"
+        ],
+        ingredients: "കൈമ/ജീരകശാല അരി (2 കപ്പ്), ചിക്കൻ (1 കിലോ), സവാള (4 എണ്ണം), തക്കാളി (2 എണ്ണം), ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ് (2 ടേബിൾസ്പൂൺ), തൈര് (½ കപ്പ്), ഗരം മസാല, നെയ്യ്, മല്ലിയില, പുതിനയില, അണ്ടിപ്പരിപ്പ്, മുന്തിരി.",
+        steps: "1. സവാള നെയ്യിൽ വറുത്തു കോരുക. 2. ചിക്കനിൽ ഇഞ്ചി-വെളുത്തുള്ളി, തക്കാളി, തൈര്, മസാലപ്പൊടികൾ, ഉപ്പ് എന്നിവ ചേർത്ത് നന്നായി വേവിച്ച് ഗ്രേവി തയ്യാറാക്കുക. 3. മറ്റൊരു പാത്രത്തിൽ നെയ്യും സ്പൈസസും ഇട്ട് അരി തിളച്ച വെള്ളത്തിൽ 90% വേവിച്ച് ഊറ്റിയെടുക്കുക. 4. മസാലയ്ക്ക് മുകളിൽ ചോറും വറുത്ത സവാളയും മല്ലിയിലയും ലെയറുകളായി ഇട്ട് 15 മിനിറ്റ് ദം (Dum) ചെയ്യുക."
+      },
+      {
+        letter: "C",
+        name: "ചിക്കൻ പൊള്ളിച്ചത് (Kerala Chicken Pollathathu)",
+        cat: "NonVeg",
+        time: "35 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500",
+          "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500",
+          "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500"
+        ],
+        ingredients: "ചിക്കൻ കഷ്ണങ്ങൾ (500 ഗ്രാം), ചെറിയ ഉള്ളി (20 എണ്ണം), മുളകുപൊടി, മല്ലിപ്പൊടി, കുരുമുളകുപൊടി, തേങ്ങാപ്പാൽ (½ കപ്പ്), വാഴയില, വെളിച്ചെണ്ണ, കറിവേപ്പില.",
+        steps: "1. ചിക്കൻ മസാല പുരട്ടി പകുതി വേവിൽ വറുത്തെടുക്കുക. 2. ചട്ടിയിൽ വെളിച്ചെണ്ണ ഒഴിച്ച് ചെറിയ ഉള്ളിയും ഇഞ്ചി-വെളുത്തുള്ളിയും മസാലപ്പൊടികളും വഴറ്റി തേങ്ങാപ്പാൽ ഒഴിച്ച് കുറുകിയ മസാലയാക്കുക. 3. വാട്ടിയ വാഴയിലയിൽ മസാലയും ചിക്കനും വെച്ച് പൊതിഞ്ഞ് പാനിൽ ഇരുവശവും മൊരിച്ചെടുക്കുക."
+      },
+      {
+        letter: "F",
+        name: "മീൻ കറി - തേങ്ങ അരച്ചതും കുടംപുളി ഇട്ടതും (Kerala Fish Curry)",
+        cat: "NonVeg",
+        time: "30 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=500",
+          "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=500",
+          "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500"
+        ],
+        ingredients: "മീൻ കഷ്ണങ്ങൾ (500 ഗ്രാം), കുടംപുളി (3 അല്ലി), കാശ്മീരി മുളകുപൊടി (2 ടേബിൾസ്പൂൺ), മല്ലിപ്പൊടി (1 ടേബിൾസ്പൂൺ), മഞ്ഞൾപ്പൊടി, ഇഞ്ചി, വെളുത്തുള്ളി, ഉലുവ, വെളിച്ചെണ്ണ.",
+        steps: "1. മൺചട്ടിയിൽ വെളിച്ചെണ്ണ ചൂടാക്കി ഉലുവ പൊട്ടിച്ച് ഇഞ്ചി, വെളുത്തുള്ളി, കറിവേപ്പില വഴറ്റുക. 2. പൊടികൾ ചേർത്ത് പച്ചമണം മാറുമ്പോൾ കുടംപുളി ഇട്ട വെള്ളവും ഉപ്പും ഒഴിച്ച് തിളപ്പിക്കുക. 3. തിളക്കുമ്പോൾ മീൻ കഷ്ണങ്ങൾ ഇട്ട് 12 മിനിറ്റ് ചെറുതീയിൽ വേവിച്ച് പച്ച വെളിച്ചെണ്ണ ഒഴിച്ച് വാങ്ങുക."
+      },
+      {
+        letter: "K",
+        name: "കുഴിമന്തി (Arabian Chicken Kuzhi Mandi)",
+        cat: "Rice",
+        time: "60 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1642821373181-696a54913e93?w=500",
+          "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500",
+          "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500"
+        ],
+        ingredients: "ബസ്മതി അരി (2 കപ്പ്), വലിയ ചിക്കൻ കഷ്ണങ്ങൾ (1 കിലോ), മന്തി മസാല (2 ടേബിൾസ്പൂൺ), കുരുമുളക്, ഏലക്ക, കറുവപ്പട്ട, ഉണക്ക നാരങ്ങ (Loomi), സൺഫ്ലവർ ഓയിൽ, ചാർക്കോൾ (കരി).",
+        steps: "1. ചിക്കനിൽ മന്തി മസാലയും എണ്ണയും ഉപ്പും പുരട്ടി 1 മണിക്കൂർ വെക്കുക. 2. വലിയ പാത്രത്തിൽ ചിക്കൻ ഇരുവശവും മൊരിച്ചെടുക്കുക. 3. ആ എണ്ണയിൽ തന്നെ സ്പൈസസും വെള്ളവും ചേർത്ത് കുതിർത്ത ബസ്മതി അരി വേവിക്കുക. 4. ചോറിന് മുകളിൽ ചിക്കൻ വെച്ച്, നടുവിൽ ഒരു ചെറിയ പാത്രത്തിൽ കത്തുന്ന കരി വെച്ച് അല്പം എണ്ണ ഒഴിച്ച് 10 മിനിറ്റ് മൂടിവെച്ച് സ്മോക്ക് (Smoke) നൽകുക."
+      },
+      {
+        letter: "P",
+        name: "പാലട പായസം (Traditional Palada Payasam)",
+        cat: "Snacks",
+        time: "45 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=500",
+          "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500",
+          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500"
+        ],
+        ingredients: "പാലട (1 കപ്പ്), പാൽ (1.5 ലിറ്റർ), പഞ്ചസാര (1.5 കപ്പ്), നെയ്യ് (2 ടേബിൾസ്പൂൺ), ഏലയ്ക്കാപ്പൊടി.",
+        steps: "1. അട തിളച്ച വെള്ളത്തിൽ 10 മിനിറ്റ് വേവിച്ച് തണുത്ത വെള്ളത്തിൽ കഴുകി ഊറ്റിവെക്കുക. 2. ഉരുളിയിൽ പാലും പഞ്ചസാരയും ചേർത്ത് ചെറുതീയിൽ ഇളക്കി കുറുക്കുക. 3. അട ചേർത്ത് പാൽ പിങ്ക് നിറമാകുന്നതുവരെ വേവിച്ച് നെയ്യും ഏലയ്ക്കാപ്പൊടിയും ചേർക്കുക."
+      },
+      {
+        letter: "S",
+        name: "സാമ്പാർ - വറുത്തരച്ച കേരള സാമ്പാർ (Varutharacha Sambar)",
+        cat: "Veg",
+        time: "35 മിനിറ്റ്",
+        photos: [
+          "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500",
+          "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=500",
+          "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500"
+        ],
+        ingredients: "തുവരപ്പരിപ്പ് (½ കപ്പ്), കഷ്ണങ്ങൾ (മുരിങ്ങക്കായ, ഉരുളക്കിഴങ്ങ്, വെള്ളരിക്ക, തക്കാളി), പുളി വെള്ളം, തേങ്ങ (½ കപ്പ്), മല്ലി, വറ്റൽമുളക്, കായം, കടുക്.",
+        steps: "1. പരിപ്പ് മഞ്ഞൾപ്പൊടി ചേർത്ത് കുക്കറിൽ വേവിക്കുക. 2. പച്ചക്കറികൾ പുളിവെള്ളവും ഉപ്പും ചേർത്ത് വേവിക്കുക. 3. തേങ്ങയും മല്ലിയും വറ്റൽമുളകും കായവും വറുത്ത് നന്നായി അരച്ച് കറിയിൽ ചേർത്ത് തിളപ്പിക്കുക. 4. കടുകും കറിവേപ്പിലയും വറ്റൽമുളകും താളിച്ച് ഒഴിക്കുക."
+      }
+    ];
+
+    const defaultBusinessDirectory = [
+      { name: "Kochi Electronics Hub", phone: "+919847000001", lang: "ml-IN" },
+      { name: "Kerala Auto World", phone: "+919847000002", lang: "ml-IN" },
+      { name: "Dubai Hypermarket", phone: "+971500000003", lang: "ar-SA" },
+      { name: "Mumbai Fashion Mart", phone: "+919820000004", lang: "hi-IN" }
+    ];
+
+    // 1. INIT
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        const intro = document.getElementById("intro-screen");
+        if (intro) {
+          intro.style.opacity = "0";
+          setTimeout(() => intro.remove(), 600);
+        }
+      }, 2200);
+
+      initUserSession();
+      listenToFirebaseData();
+      renderRecipes();
+      startAdRotationOnTV();
+    });
+
+    function initUserSession() {
+      document.getElementById("user-label").innerText = currentUser.name.split(" ")[0];
+      const cleanPhone = (currentUser.phone || "").replace(/\s+/g, "");
+      if (ADMIN_NUMBERS.includes(cleanPhone)) {
+        document.getElementById("admin-nav-btn").classList.remove("hidden");
+      }
+
+      const userStatusRef = ref(db, "presence/" + currentUser.id);
+      set(userStatusRef, {
+        name: currentUser.name,
+        phone: currentUser.phone || "Not Logged In",
+        status: "online",
+        lastSeen: new Date().toLocaleTimeString()
+      });
+      onDisconnect(userStatusRef).update({
+        status: "offline",
+        lastSeen: new Date().toLocaleTimeString()
+      });
+    }
+
+    // 2. CLEAN TV CONTROLS
+    window.switchProgram = (dir) => {
+      if (!tvIsOn) toggleTvPower();
+      currentProgramIdx = (currentProgramIdx + dir + tvPrograms.length) % tvPrograms.length;
+      loadCurrentProgram();
+    };
+
+    function loadCurrentProgram() {
+      const prog = tvPrograms[currentProgramIdx];
+      document.getElementById("current-program-title").innerText = prog.title;
+      document.getElementById("current-program-sub").innerText = prog.sub;
+
+      const embedWrap = document.getElementById("clean-stream-wrapper");
+      const iframe = document.getElementById("clean-tv-iframe");
+      const vid = document.getElementById("bazaaro-original-video");
+
+      if (prog.type === "video") {
+        embedWrap.classList.add("hidden");
+        vid.classList.remove("hidden");
+        document.getElementById("bazaaro-video-src").src = prog.url;
+        vid.load();
+        vid.play();
+        if (prog.readNews) fetchAndReadLatestNews();
+      } else {
+        vid.pause();
+        vid.classList.add("hidden");
+        embedWrap.classList.remove("hidden");
+        iframe.src = prog.url;
+      }
+    }
+
+    window.toggleTvPower = () => {
+      tvIsOn = !tvIsOn;
+      const offScreen = document.getElementById("tv-off-screen");
+      const eyesHeader = document.getElementById("bus-eyes-header");
+      const powerBtn = document.getElementById("tv-power-btn");
+      const powerLabel = document.getElementById("tv-power-label");
+      const liveDot = document.getElementById("tv-live-dot");
+      const vid = document.getElementById("bazaaro-original-video");
+      const iframe = document.getElementById("clean-tv-iframe");
+
+      if (tvIsOn) {
+        offScreen.classList.add("hidden");
+        eyesHeader.classList.remove("eyes-off");
+        powerBtn.className = "py-2.5 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-lg shadow-red-600/30";
+        powerLabel.innerText = "OFF";
+        liveDot.classList.remove("hidden");
+        loadCurrentProgram();
+      } else {
+        offScreen.classList.remove("hidden");
+        eyesHeader.classList.add("eyes-off");
+        powerBtn.className = "py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/30";
+        powerLabel.innerText = "ON";
+        liveDot.classList.add("hidden");
+        vid.pause();
+        iframe.src = "";
+        window.speechSynthesis.cancel();
+      }
+    };
+
+    window.updateBazaaroTvVideo = () => {
+      const url = document.getElementById("custom-tv-video-url").value.trim();
+      if (!url) return alert("ദയവായി MP4 വീഡിയോ ലിങ്ക് നൽകുക.");
+      tvPrograms[1].url = url;
+      currentProgramIdx = 1;
+      loadCurrentProgram();
+      alert("BAZAARO TV വീഡിയോ അപ്‌ഡേറ്റ് ചെയ്തു!");
+    };
+
+    window.fetchAndReadLatestNews = async () => {
+      try {
+        const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml");
+        const data = await res.json();
+        const headlines = (data.items || []).slice(0, 4).map(i => i.title);
+        if (headlines.length) {
+          const combined = headlines.join(" ... അടുത്ത വാർത്ത: ");
+          document.getElementById("live-ticker-text").innerText = combined;
+          speakAI("നമസ്കാരം, ബസാരോ ലൈവ് ന്യൂസിലേക്ക് സ്വാഗതം. പ്രധാന വാർത്തകൾ: " + combined, "ml-IN");
+        }
+      } catch (e) {
+        speakAI("ബസാരോ ലൈവ് വാർത്തകളും കോമഡി പ്രോഗ്രാമുകളും ഇപ്പോൾ തത്സമയം ലഭ്യമാണ്.", "ml-IN");
+      }
+    };
+
+    function startAdRotationOnTV() {
+      setInterval(() => {
+        if (!activeAds.length || !tvIsOn) return;
+        const ad = activeAds[Math.floor(Math.random() * activeAds.length)];
+        const banner = document.getElementById("tv-ad-overlay");
+        document.getElementById("active-tv-ad-text").innerText = `${ad.shop}: ${ad.offer} (${ad.phone})`;
+        banner.classList.remove("hidden");
+        setTimeout(() => banner.classList.add("hidden"), 8000);
+      }, 30000);
+    }
+
+    // 3. WOMEN'S A TO Z COOKING RENDERER (3 PHOTOS PER DISH + AI VOICE READER)
+    window.renderRecipes = () => {
+      const q = (document.getElementById("recipe-search")?.value || "").toLowerCase();
+      const cat = document.getElementById("recipe-cat-filter")?.value || "All";
+      const list = document.getElementById("recipes-list");
+
+      const filtered = cookingRecipesAZ.filter(r => {
+        const matchesCat = cat === "All" || r.cat === cat;
+        const matchesQuery = r.name.toLowerCase().includes(q) || r.ingredients.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      list.innerHTML = filtered.map((r, idx) => `
+        <div class="card-bg rounded-2xl p-4 led-border border-pink-500/30 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500 to-amber-500 text-slate-950 font-black brand-font flex items-center justify-center shrink-0">
+                ${r.letter}
+              </span>
+              <div>
+                <h3 class="text-sm font-extrabold text-white">${r.name}</h3>
+                <span class="text-[10px] text-amber-400 font-bold"><i class="fa-regular fa-clock mr-1"></i> സമയം: ${r.time} • ${r.cat}</span>
+              </div>
+            </div>
+            <button onclick="readRecipeWithAI(${idx})" class="px-3 py-1.5 rounded-xl bg-pink-600 text-white text-xs font-bold shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-volume-high"></i> AI വായിക്കുക
+            </button>
+          </div>
+
+          <!-- 3 DISH PHOTOS GALLERY -->
+          <div class="grid grid-cols-3 gap-2">
+            ${r.photos.map((photoUrl, pIdx) => `
+              <div class="relative rounded-xl overflow-hidden border border-pink-500/20 aspect-square bg-slate-900">
+                <img src="${photoUrl}" alt="${r.name} ${pIdx + 1}" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1 right-1 bg-black/75 text-[9px] text-white px-1.5 py-0.5 rounded font-bold">${pIdx + 1}/3</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-900/90 text-xs space-y-1.5">
+            <div class="text-cyan-300 font-bold">ചേരുവകൾ (Ingredients):</div>
+            <p class="text-slate-300 leading-relaxed">${r.ingredients}</p>
+            <div class="text-amber-300 font-bold pt-1">തയ്യാറാക്കുന്ന വിധം (Steps):</div>
+            <p class="text-slate-200 leading-relaxed">${r.steps}</p>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    window.readRecipeWithAI = (idx) => {
+      const r = cookingRecipesAZ[idx];
+      if (!r) return;
+      const speechText = `${r.name}. ആവശ്യമായ ചേരുവകൾ: ${r.ingredients}. തയ്യാറാക്കുന്ന വിധം: ${r.steps}`;
+      speakAI(speechText, "ml-IN");
+    };
+
+    // 4. FIREBASE REALTIME LISTENERS
+    function listenToFirebaseData() {
+      onValue(ref(db, "products"), (snap) => {
+        const data = snap.val();
+        allProducts = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse() : [];
+        renderProducts(allProducts);
+      });
+
+      onValue(ref(db, "ads"), (snap) => {
+        const data = snap.val();
+        activeAds = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse() : [];
+        renderAds(activeAds);
+      });
+
+      onValue(ref(db, "reels"), (snap) => {
+        const data = snap.val();
+        const reels = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse() : [];
+        renderReels(reels);
+      });
+
+      onValue(ref(db, "presence"), (snap) => {
+        const data = snap.val() || {};
+        const usersList = Object.values(data);
+        const onlineUsers = usersList.filter(u => u.status === "online");
+        document.getElementById("online-count-badge").innerText = `${onlineUsers.length} Online`;
+
+        document.getElementById("live-users-list").innerHTML = usersList.map(u => `
+          <div class="p-2 rounded-xl bg-slate-900/90 flex items-center justify-between border border-slate-800">
+            <div>
+              <div class="font-bold text-white">${u.name} <span class="text-slate-400">(${u.phone})</span></div>
+              <div class="text-[10px] text-slate-400">Time: ${u.lastSeen}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${u.status === 'online' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700 text-slate-400'}">
+              ${u.status}
+            </span>
+          </div>
+        `).join("");
+      });
+    }
+
+    function renderProducts(items) {
+      const grid = document.getElementById("products-grid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">ഇതുവരെ ഉൽപ്പന്നങ്ങൾ ചേർത്തിട്ടില്ല. '+ ഉൽപ്പന്നം ചേർക്കുക' അമർത്തൂ!</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => `
+        <div class="card-bg rounded-2xl overflow-hidden led-border flex flex-col justify-between">
+          <img src="${p.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600'}" class="w-full h-40 object-cover" />
+          <div class="p-3 space-y-2">
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="text-sm font-extrabold line-clamp-1">${p.title}</h3>
+              <span class="text-xs font-black text-amber-400 shrink-0">₹${p.price}</span>
+            </div>
+            <div class="text-[10px] text-cyan-400 font-semibold">${p.category || 'General'} • Seller: ${p.seller || 'Verified'}</div>
+            <div class="flex gap-2 pt-1">
+              <button onclick="orderWithInvoice('${p.title}', '${p.price}', '${p.phone || '9778197726'}')" class="flex-1 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-black">
+                Order + Bill
+              </button>
+              <a href="https://wa.me/${(p.phone || '919778197726').replace(/[^0-9]/g, '')}?text=Hi, I saw ${encodeURIComponent(p.title)} on BAZAARO!" target="_blank"
+                 class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAds(ads) {
+      const feed = document.getElementById("ads-feed");
+      const list = ads.length ? ads : [{ shop: "BAZAARO Launch", offer: "എല്ലാ കടക്കാർക്കും ₹10-ന് പരസ്യം നൽകാം!", phone: "9778197726" }];
+      feed.innerHTML = list.map(a => `
+        <div class="min-w-[230px] p-3 rounded-xl bg-gradient-to-br from-amber-500/15 to-cyan-500/10 border border-amber-400/40 shrink-0 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black text-amber-400 uppercase">${a.shop}</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black">AD</span>
+          </div>
+          <p class="text-xs font-bold text-white line-clamp-2">${a.offer}</p>
+          <a href="tel:${a.phone}" class="inline-block text-[10px] text-cyan-300 font-bold pt-1"><i class="fa-solid fa-phone mr-1"></i> ${a.phone}</a>
+        </div>
+      `).join("");
+    }
+
+    function renderReels(reels) {
+      const feed = document.getElementById("reels-feed");
+      if (!reels.length) {
+        feed.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">ആദ്യത്തെ റീൽ അല്ലെങ്കിൽ കോമഡി പോസ്റ്റ് പങ്കിടൂ!</div>`;
+        return;
+      }
+      feed.innerHTML = reels.map(r => `
+        <div class="card-bg rounded-2xl overflow-hidden led-border p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-cyan-400"><i class="fa-solid fa-circle-user mr-1"></i> ${r.author || 'BAZAARO User'}</span>
+            <button onclick="speakAI('നിങ്ങൾ ഇപ്പോൾ ${r.author} എന്ന യൂസറെ ഫോളോ ചെയ്തിരിക്കുന്നു')" class="text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-bold">+ Follow</button>
+          </div>
+          ${r.media ? `<img src="${r.media}" class="w-full max-h-72 object-cover rounded-xl" />` : ''}
+          <p class="text-xs text-slate-200">${r.caption}</p>
+          <div class="flex items-center gap-4 pt-1 text-xs text-slate-400">
+            <button onclick="this.classList.toggle('text-pink-500')" class="flex items-center gap-1 font-bold"><i class="fa-solid fa-heart"></i> Like</button>
+            <button onclick="speakAI('${r.caption}')" class="flex items-center gap-1 font-bold text-amber-400"><i class="fa-solid fa-volume-high"></i> AI Read</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 5. ALL-IN-ONE MULTILINGUAL AI ASSISTANT
+    window.speakAI = (text, lang = "ml-IN") => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = lang;
+      msg.rate = 1.0;
+      window.speechSynthesis.speak(msg);
+    };
+
+    window.activateGlobalAIAssistant = () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        speakAI("നമസ്കാരം, ഞാൻ ബസാരോ അസിസ്റ്റന്റ് ആണ്. എന്ത് സഹായമാണ് വേണ്ടത്?");
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "ml-IN";
+      rec.start();
+      speakAI("നമസ്കാരം, ബസാരോ അസിസ്റ്റന്റ് ആണ്. പറയൂ, എന്ത് സഹായമാണ് വേണ്ടത്?");
+
+      rec.onresult = (e) => {
+        const cmd = e.results[0][0].transcript.toLowerCase();
+        const pip = document.getElementById("pip-visual-box");
+        pip.classList.remove("hidden");
+        document.getElementById("pip-visual-label").innerText = cmd;
+        document.getElementById("pip-visual-img").src = `https://source.unsplash.com/400x250/?${encodeURIComponent(cmd)}`;
+
+        if (cmd.includes("പാചകം") || cmd.includes("ബിരിയാണി") || cmd.includes("കറി") || cmd.includes("cook")) {
+          switchTab("cooking");
+          speakAI("പാചക പഠന വിഭാഗം തുറന്നിരിക്കുന്നു. നിങ്ങൾക്ക് ആവശ്യമുള്ള വിഭവം തിരഞ്ഞെടുക്കാം.");
+        } else if (cmd.includes("കോമഡി") || cmd.includes("comedy")) {
+          currentProgramIdx = 2;
+          loadCurrentProgram();
+          speakAI("കോമഡി പ്രോഗ്രാമുകൾ പ്ലേ ചെയ്യുന്നു.");
+        } else if (cmd.includes("news") || cmd.includes("വാർത്ത")) {
+          fetchAndReadLatestNews();
+        } else {
+          speakAI(`നിങ്ങൾ പറഞ്ഞത് ${cmd} എന്നാണ്. ബസാരോയിൽ ഇത് പരിശോധിക്കാവുന്നതാണ്.`);
+        }
+      };
+    };
+
+    window.aiAskProductDetails = () => {
+      speakAI("നിങ്ങൾ വിൽക്കാൻ ആഗ്രഹിക്കുന്ന ഉൽപ്പന്നത്തിന്റെ പേരും വിലയും താഴെ നൽകുക. ബസാരോയിൽ ഇപ്പോൾ ലിസ്റ്റിംഗ് പൂർണ്ണമായും സൗജന്യമാണ്.");
+    };
+
+    // 6. FULL FREE CONTINUOUS AUTO-DIALER & DIRECT BOSS CALL (NO REPEATED CONFIRMATION)
+    window.toggleAutoCallSystem = () => {
+      const isOn = document.getElementById("auto-call-master-switch").checked;
+      const banner = document.getElementById("auto-call-status-banner");
+      if (isOn) {
+        banner.classList.remove("hidden");
+        runNextBusinessAutoCall();
+        autoCallTimer = setInterval(() => {
+          runNextBusinessAutoCall();
+        }, 25000); // Automatically dials next business every 25 seconds without asking
+      } else {
+        banner.classList.add("hidden");
+        if (autoCallTimer) clearInterval(autoCallTimer);
+        window.speechSynthesis.cancel();
+      }
+    };
+
+    function getPromoScriptByLang(lang) {
+      const scripts = {
+        "ml-IN": "നമസ്കാരം, ഇന്ത്യയിലെ നമ്പർ വൺ സൂപ്പർ ആപ്പായ ബസാരോയിൽ നിന്നാണ് വിളിക്കുന്നത്. നിങ്ങളുടെ ബിസിനസ് ഉൽപ്പന്നങ്ങൾ സൗജന്യമായി വിൽക്കാനും, വെറും പത്ത് രൂപയ്ക്ക് പരസ്യം നൽകാനും ഇപ്പോൾ തന്നെ ബസാരോ ആപ്പ് ഉപയോഗിക്കുക. നന്ദി.",
+        "en-IN": "Hello, this is a call from BAZAARO, India's number one super app. List your business products for free and promote your shop starting at just ten rupees on BAZAARO. Thank you.",
+        "hi-IN": "नमस्ते, हम भारत के नंबर वन सुपर ऐप बाज़ारो से बात कर रहे हैं। अपने उत्पाद मुफ्त में बेचें और केवल दस रुपये में अपना विज्ञापन चलाएं। धन्यवाद।",
+        "ta-IN": "வணக்கம், இந்தியாவின் நம்பர் ஒன் சூப்பர் செயலியான பசாரோவில் இருந்து அழைக்கிறோம். உங்கள் பொருட்களை இலவசமாக விற்கவும், பத்து ரூபாயில் விளம்பரம் செய்யவும் பசாரோவைப் பயன்படுத்துங்கள்.",
+        "ar-SA": "مرحباً، نتصل بكم من تطبيق بازارو، التطبيق الشامل الأول في الهند. اعرض منتجاتك مجاناً وروّج لمتجرك الآن عبر بازارو."
+      };
+      return scripts[lang] || scripts["en-IN"];
+    }
+
+    window.runNextBusinessAutoCall = () => {
+      const lang = document.getElementById("call-lang-select").value;
+      const biz = defaultBusinessDirectory[businessQueueIndex % defaultBusinessDirectory.length];
+      businessQueueIndex++;
+      // Immediately triggers phone dialer without asking permission again
+      window.location.href = `tel:${biz.phone}`;
+      setTimeout(() => speakAI(getPromoScriptByLang(lang), lang), 2500);
+    };
+
+    window.triggerDirectBossCall = () => {
+      const num = document.getElementById("test-call-number").value.trim();
+      const lang = document.getElementById("call-lang-select").value;
+      if (!num) return alert("ദയവായി വിളിക്കേണ്ട നമ്പർ നൽകുക.");
+      // Directly dials the real phone number immediately
+      window.location.href = `tel:${num}`;
+      setTimeout(() => speakAI(getPromoScriptByLang(lang), lang), 2500);
+    };
+
+    window.sendWhatsAppPromoBlast = () => {
+      const msg = encodeURIComponent("🚀 *BAZAARO — India's No. 1 Super App!*\n\nനിങ്ങളുടെ കടയിലെയും ബിസിനസ്സിലെയും ഉൽപ്പന്നങ്ങൾ സൗജന്യമായി വിൽക്കാനും, വെറും *₹10*-ന് ലൈവ് പരസ്യം നൽകാനും ഇപ്പോൾ തന്നെ BAZAARO-യിൽ ജോയിൻ ചെയ്യൂ!");
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    };
+
+    // 7. FIREBASE SAVE ACTIONS
+    window.saveProductToFirebase = () => {
+      const title = document.getElementById("prod-title").value.trim();
+      const price = document.getElementById("prod-price").value.trim();
+      const category = document.getElementById("prod-cat").value;
+      const image = document.getElementById("prod-img").value.trim();
+      const phone = document.getElementById("prod-phone").value.trim() || currentUser.phone;
+
+      if (!title || !price) return alert("ഉൽപ്പന്നത്തിന്റെ പേരും വിലയും നൽകുക.");
+      push(ref(db, "products"), {
+        title, price, category, image, phone,
+        seller: currentUser.name,
+        createdAt: Date.now()
+      });
+      closeModal("product-modal");
+      speakAI(`${title} ബസാരോയിൽ വിജയകരമായി ചേർത്തിരിക്കുന്നു.`);
+    };
+
+    window.submitTenRupeeAd = () => {
+      const shop = document.getElementById("ad-shop-name").value.trim();
+      const offer = document.getElementById("ad-offer-text").value.trim();
+      const phone = document.getElementById("ad-phone").value.trim();
+      if (!shop || !offer) return alert("കടയുടെ പേരും പരസ്യ വാചകവും നൽകുക.");
+
+      push(ref(db, "ads"), {
+        shop, offer, phone,
+        amountPaid: 10,
+        upi: OWNER_UPI,
+        createdAt: Date.now()
+      });
+      closeModal("ad-modal");
+      payViaUPI(10, `BAZAARO Ad - ${shop}`);
+    };
+
+    window.postReelToFirebase = () => {
+      const caption = document.getElementById("reel-caption").value.trim();
+      const media = document.getElementById("reel-media").value.trim();
+      if (!caption) return alert("എന്തെങ്കിലും എഴുതുക.");
+      push(ref(db, "reels"), {
+        caption, media,
+        author: currentUser.name,
+        createdAt: Date.now()
+      });
+      closeModal("reel-modal");
+    };
+
+    window.orderWithInvoice = (title, price, sellerPhone) => {
+      const invId = "INV-" + Math.floor(100000 + Math.random() * 900000);
+      push(ref(db, "invoices"), {
+        invoiceId: invId,
+        item: title,
+        price,
+        buyer: currentUser.name,
+        date: new Date().toLocaleString()
+      });
+      const msg = encodeURIComponent(`🧾 *BAZAARO AUTO-INVOICE (${invId})*\nItem: ${title}\nAmount: ₹${price}\nBuyer: ${currentUser.name}\nStatus: Confirmed (100% Secured)`);
+      window.open(`https://wa.me/${sellerPhone.replace(/[^0-9]/g, '')}?text=${msg}`, "_blank");
+    };
+
+    window.payViaUPI = (amount, note) => {
+      const upiUrl = `upi://pay?pa=${OWNER_UPI}&pn=BAZAARO&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+      window.location.href = upiUrl;
+    };
+
+    // 8. UI HELPERS
+    window.switchTab = (tabName) => {
+      ["home", "cooking", "reels", "tools", "admin"].forEach(t => {
+        document.getElementById("tab-" + t).classList.add("hidden");
+      });
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+    };
+
+    window.toggleTheme = () => {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        html.classList.add("light");
+        icon.className = "fa-solid fa-moon";
+      } else {
+        html.classList.remove("light");
+        html.classList.add("dark");
+        icon.className = "fa-solid fa-sun";
+      }
+    };
+
+    window.filterCategory = (cat) => {
+      if (cat === "All") renderProducts(allProducts);
+      else renderProducts(allProducts.filter(p => p.category === cat));
+    };
+
+    window.completeUserLogin = () => {
+      const name = document.getElementById("login-name").value.trim();
+      const phone = document.getElementById("login-phone").value.trim();
+      if (!name || !phone) return alert("പേരും നമ്പറും നൽകുക.");
+      currentUser = { id: "user_" + phone.replace(/[^0-9]/g, ""), name, phone };
+      localStorage.setItem("bazaaro_user", JSON.stringify(currentUser));
+      closeModal("auth-modal");
+      initUserSession();
+      speakAI(`സ്വാഗതം ${name}, ബസാരോയിലേക്ക് സ്വാഗതം.`);
+    };
+
+    window.runCalc = () => {
+      try {
+        const expr = document.getElementById("calc-input").value.replace(/[^0-9+\-*/().]/g, "");
+        const res = Function('"use strict";return (' + expr + ')')();
+        document.getElementById("calc-result").innerText = "ഫലം: " + res;
+      } catch {
+        document.getElementById("calc-result").innerText = "തെറ്റായ കണക്ക്";
+      }
+    };
+
+    window.openAuthModal = () => document.getElementById("auth-modal").classList.remove("hidden");
+    window.openAddProductModal = () => document.getElementById("product-modal").classList.remove("hidden");
+    window.openAdBookingModal = () => document.getElementById("ad-modal").classList.remove("hidden");
+    window.openPostReelModal = () => document.getElementById("reel-modal").classList.remove("hidden");
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+  </script>
+</body>
+</html>
