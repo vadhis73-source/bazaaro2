@@ -134,7 +134,7 @@
       padding: 6px 10px; font-size: 0.74rem; color: var(--text); white-space: nowrap; overflow: hidden;
     }
 
-    /* GRAND 3D STAGE SHOW WITH SMOKE & SPOTLIGHTS */
+    /* GRAND 3D STAGE SHOW WITH SMOKE, SPOTLIGHTS & CINEMA CENTER OVERLAY */
     .grand-stage-arena {
       position: relative;
       background: radial-gradient(ellipse at top, #3b0764 0%, #090d16 68%, #020408 100%);
@@ -166,6 +166,80 @@
     .stage-floor-glow {
       height: 14px; margin-top: 8px; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.85) 0%, rgba(168, 85, 247, 0.35) 55%, transparent 80%);
+    }
+
+    /* CINEMA STYLE CENTER OVERLAY TEXT ON STAGE SCREEN */
+    @keyframes cinemaTitleGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.96; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+    }
+    .cinema-center-overlay {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9;
+      width: 90%;
+      text-align: center;
+      pointer-events: none;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 85%);
+      animation: cinemaTitleGlow 3s infinite ease-in-out;
+    }
+    .cinema-text-gold {
+      font-size: 1.35rem; font-weight: 950; letter-spacing: 1.2px; text-transform: uppercase;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 2px #000);
+      line-height: 1.25;
+    }
+    .cinema-text-neon {
+      font-size: 1.35rem; font-weight: 950; letter-spacing: 1.2px; color: #ffffff;
+      text-shadow: 0 0 8px #ef4444, 0 0 18px #dc2626, 0 0 28px #991b1b, 0 2px 4px #000;
+      line-height: 1.25;
+    }
+    .cinema-text-royal {
+      font-size: 1.35rem; font-weight: 950; letter-spacing: 1.2px; color: #e0f2fe;
+      text-shadow: 0 0 8px #38bdf8, 0 0 18px #0284c7, 0 0 28px #1e3a8a, 0 2px 4px #000;
+      line-height: 1.25;
+    }
+    .cinema-sub-badge {
+      display: inline-block; margin-top: 4px; font-size: 0.68rem; font-weight: 800;
+      color: #fff; background: rgba(220, 38, 38, 0.85); padding: 2px 9px; border-radius: 20px;
+      letter-spacing: 0.6px;
+    }
+
+    /* Stage Episode Playlist & Comments */
+    .stage-ep-pill {
+      background: var(--card2); border: 1px solid var(--border); color: #fff;
+      padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
+      white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .stage-ep-pill.active {
+      border-color: var(--gold); background: rgba(251, 191, 36, 0.16); color: var(--gold);
+    }
+    .comment-bubble {
+      background: #0b111e; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 8px;
+    }
+    .admin-list-row {
+      background: #0b111e; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .del-mini-btn {
+      background: #dc2626; color: #fff; border: none; padding: 6px 10px;
+      border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .pin-mini-btn {
+      background: #d97706; color: #fff; border: none; padding: 6px 9px;
+      border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%; height: 10px; background: #0b111e; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); margin: 8px 0; display: none;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #38bdf8); transition: width 0.2s;
     }
 
     /* Audio Radio */
@@ -534,7 +608,7 @@
     <a class="wa-pill" target="_blank" href="https://wa.me/919778197726?text=Hello%20BAZAARO%20Support">● WhatsApp</a>
   </div>
 
-  <!-- 5. ALL 16 APPS GRID (INCLUDING GRAND 3D STAGE SHOW) -->
+  <!-- 5. ALL 16 APPS GRID -->
   <div class="grid-menu">
     <div class="grid-item" onclick="openAiChatPage()"><div class="grid-icon">🤖</div><div class="grid-label">AI സഹായി</div></div>
     <div class="grid-item" onclick="openPayPage()"><div class="grid-icon">⊞</div><div class="grid-label">UPI & ബില്ലുകൾ</div></div>
@@ -607,12 +681,44 @@
     <div id="activeVipListBox" style="margin-top:10px;font-size:0.76rem;color:var(--muted);"></div>
   </div>
 
+  <!-- 3A. GRAND STAGE SHOW: 500 MB DIRECT UPLOAD + LINK + PLAYLIST + DELETE -->
   <div class="form-card" style="border-color:var(--purple);">
-    <h4>🎭 3. Grand Stage Show വീഡിയോ ഹോസ്റ്റിംഗ് (MP4 / Stream URL)</h4>
-    <p style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">നിങ്ങൾ നിർമ്മിച്ച MP4 വീഡിയോ ലിങ്ക് (Cloudinary / Bunny / Firebase MP4) നൽകിയാൽ YouTube ലോഗോ ഇല്ലാതെ ഗ്രാൻഡ് സ്റ്റേജിൽ നേരിട്ട് ഓടും.</p>
-    <input type="text" id="adminStageTitle" placeholder="സ്റ്റേജ് ഷോ തലക്കെട്ട് (ഉദാ: BAZAARO MEGA SHOW)" class="form-field" />
-    <input type="text" id="adminStageVideoUrl" placeholder="നേരിട്ടുള്ള .mp4 വീഡിയോ ലിങ്ക് പേസ്റ്റ് ചെയ്യുക..." class="form-field" />
-    <button class="primary-action-btn" style="background:var(--purple);color:#fff;" onclick="saveStageShowVideo()">സ്റ്റേജ് ഷോ വീഡിയോ സേവ് ചെയ്യുക</button>
+    <h4>🎭 3A. Grand Stage Show വീഡിയോ അപ്‌ലോഡ് (500 MB വരെ) & പ്ലേലിസ്റ്റ്</h4>
+    <p style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">ഗാലറിയിൽ നിന്ന് 500 MB വരെയുള്ള വീഡിയോ നേരിട്ട് അപ്‌ലോഡ് ചെയ്യാം, അല്ലെങ്കിൽ MP4 / YouTube ലിങ്ക് നൽകാം.</p>
+    <input type="text" id="adminStageEpTitle" placeholder="എപ്പിസോഡ് / ഷോ പേര് (ഉദാ: BAZAARO STARTING SHOW)" class="form-field" />
+
+    <label style="font-size:0.76rem;color:var(--blue);display:block;margin-bottom:5px;">വഴി 1: ഫോൺ ഗാലറിയിൽ നിന്ന് നേരിട്ട് വീഡിയോ തിരഞ്ഞെടുക്കുക (Max 500 MB):</label>
+    <input type="file" id="adminStageFileInput" accept="video/*" class="form-field" />
+    <div id="stageUploadProgressWrap" class="progress-track"><div id="stageUploadProgressFill" class="progress-fill"></div></div>
+    <div id="stageUploadStatusText" style="font-size:0.75rem;color:var(--green);margin-bottom:8px;"></div>
+    <button class="primary-action-btn green" style="margin-bottom:12px;" onclick="uploadStageVideo500MB()">⬆️ 500 MB വീഡിയോ നേരിട്ട് അപ്‌ലോഡ് ചെയ്യുക</button>
+
+    <label style="font-size:0.76rem;color:var(--gold);display:block;margin-bottom:5px;">വഴി 2: അല്ലെങ്കിൽ നേരിട്ടുള്ള .mp4 / YouTube ലിങ്ക് പേസ്റ്റ് ചെയ്യുക:</label>
+    <input type="text" id="adminStageVideoUrl" placeholder="https://files.catbox.moe/...mp4 അല്ലെങ്കിൽ YouTube ലിങ്ക്" class="form-field" />
+    <button class="primary-action-btn" style="background:var(--purple);color:#fff;" onclick="addStageEpisodeByLink()">➕ ലിങ്ക് പ്ലേലിസ്റ്റിലേക്ക് ചേർക്കുക</button>
+
+    <div style="margin-top:14px;font-size:0.8rem;font-weight:800;color:var(--gold);">നിലവിലുള്ള സ്റ്റേജ് ഷോ വീഡിയോകൾ (Delete ചെയ്യാൻ 🗑️ അമർത്തുക):</div>
+    <div id="adminStagePlaylistBox" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- 3B. CINEMA STYLE CENTER OVERLAY TEXT & AUDIENCE COMMENTS MODERATION -->
+  <div class="form-card" style="border-color:var(--gold);">
+    <h4>🎬 3B. ഷോയുടെ ഇടയിൽ സിനിമ സ്റ്റൈൽ വലിയ എഴുത്തുകൾ & കമന്റ് നിയന്ത്രണം</h4>
+    <p style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">ഇവിടെ എഴുതുന്ന വാചകം സ്റ്റേജ് ഷോ വീഡിയോയുടെ നടുവിൽ വലിയ സിനിമ സ്റ്റൈൽ ഡിസൈനിൽ തെളിഞ്ഞുവരും.</p>
+    <input type="text" id="adminCinemaOverlayText" placeholder="ഉദാ: BAZAARO MEGA SHOW • GRAND ENTRY" class="form-field" />
+    <input type="text" id="adminCinemaSubBadge" placeholder="ചെറിയ സബ്-ടൈറ്റിൽ (Optional - ഉദാ: LIVE NOW)" class="form-field" />
+    <select id="adminCinemaStyle" class="form-field">
+      <option value="cinema-text-gold">✨ Gold Cinema Glow (സ്വർണ്ണ തിളക്കം)</option>
+      <option value="cinema-text-neon">🔥 Red Neon Cinema (ചുവപ്പ് നിയോൺ)</option>
+      <option value="cinema-text-royal">💎 Royal Blue Cinema (നീല തിളക്കം)</option>
+    </select>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="primary-action-btn" onclick="publishCinemaOverlayText()">🎬 സ്ക്രീനിന് നടുവിൽ കാണിക്കുക</button>
+      <button class="primary-action-btn" style="background:#dc2626;color:#fff;" onclick="clearCinemaOverlayText()">🗑️ എഴുത്ത് മാറ്റുക</button>
+    </div>
+
+    <div style="font-size:0.8rem;font-weight:800;color:var(--blue);margin-bottom:6px;">പ്രേക്ഷകർ എഴുതിയ കമന്റുകൾ (Delete / Screen-ൽ കാണിക്കുക):</div>
+    <div id="adminStageCommentsBox"></div>
   </div>
 
   <div class="form-card">
@@ -723,7 +829,8 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-  import { getDatabase, ref, push, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, push, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA0f645YXHHH4y9GSJeYWB8tx4Qmrqoo4U",
@@ -739,6 +846,7 @@
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
   const db = getDatabase(app);
+  const storage = getStorage(app);
 
   onValue(ref(db, "bazaaro_users"), (snap) => {
     window.registeredUsersDb = snap.val() || {};
@@ -769,9 +877,28 @@
       });
     }
   });
-  onValue(ref(db, "bazaaro_stage_show"), (snap) => {
-    if (snap.val()) window.customStageConfig = snap.val();
+
+  // Grand Stage Playlist Listener
+  onValue(ref(db, "bazaaro_stage_playlist"), (snap) => {
+    const val = snap.val();
+    window.stagePlaylistItems = val ? Object.entries(val).map(([key, item]) => ({ key, ...item })).reverse() : [];
+    window.renderAdminStagePlaylist();
+    window.refreshStageViewerIfOpen();
   });
+
+  // Grand Stage Cinema Center Overlay Listener
+  onValue(ref(db, "bazaaro_stage_overlay"), (snap) => {
+    window.stageCinemaOverlay = snap.val() || { text: "", sub: "", style: "cinema-text-gold" };
+    window.updateLiveCinemaOverlayDom();
+  });
+
+  // Grand Stage Live Audience Comments Listener
+  onValue(ref(db, "bazaaro_stage_comments"), (snap) => {
+    const val = snap.val();
+    window.stageAudienceComments = val ? Object.entries(val).map(([key, item]) => ({ key, ...item })).reverse() : [];
+    window.renderStageCommentsBothViews();
+  });
+
   onValue(ref(db, "bazaaro_settings/logo"), (snap) => {
     if (snap.val()) document.getElementById("headerLogo").src = snap.val();
   });
@@ -790,9 +917,36 @@
   window.fbPushPost = (obj) => push(ref(db, "bazaaro_posts"), obj);
   window.fbPushLibrary = (obj) => push(ref(db, "bazaaro_books_library"), obj);
   window.fbSaveTvStream = (chKey, url) => set(ref(db, "bazaaro_tv_streams/" + chKey), url);
-  window.fbSaveStageShow = (obj) => set(ref(db, "bazaaro_stage_show"), obj);
   window.fbSaveLogo = (img) => set(ref(db, "bazaaro_settings/logo"), img);
   window.fbSaveUpi = (upi, qr) => set(ref(db, "bazaaro_settings/upi"), { upi, qr });
+
+  // Stage Show DB & Storage Helpers
+  window.fbPushStageEpisode = (obj) => push(ref(db, "bazaaro_stage_playlist"), obj);
+  window.fbDeleteStageEpisode = async (key, storagePath) => {
+    await remove(ref(db, "bazaaro_stage_playlist/" + key));
+    if (storagePath) {
+      try { await deleteObject(sRef(storage, storagePath)); } catch (e) {}
+    }
+  };
+  window.fbSaveStageOverlay = (obj) => set(ref(db, "bazaaro_stage_overlay"), obj);
+  window.fbPushStageComment = (obj) => push(ref(db, "bazaaro_stage_comments"), obj);
+  window.fbDeleteStageComment = (key) => remove(ref(db, "bazaaro_stage_comments/" + key));
+  window.fbUploadStageVideo500MB = (file, storagePath, onProgress, onDone, onErr) => {
+    const fileRef = sRef(storage, storagePath);
+    const task = uploadBytesResumable(fileRef, file);
+    task.on(
+      "state_changed",
+      (snap) => {
+        const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+        onProgress(pct, snap.bytesTransferred, snap.totalBytes);
+      },
+      (err) => onErr(err),
+      async () => {
+        const url = await getDownloadURL(task.snapshot.ref);
+        onDone(url);
+      }
+    );
+  };
 
   window.renderUserProfile();
   window.renderFeedItems("all");
@@ -804,45 +958,21 @@
   window.registeredUsersDb = {};
   window.activeNaviUpi = "9778197726@naviaxis";
   window.allPostsCache = [];
-  window.customStageConfig = {
-    title: "BAZAARO MEGA GRAND STAGE SHOW",
-    mp4: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-  };
+  window.stagePlaylistItems = [];
+  window.stageCinemaOverlay = { text: "", sub: "", style: "cinema-text-gold" };
+  window.stageAudienceComments = [];
+  let selectedStageIndex = 0;
 
   // 1. MULTI-SOURCE LIVE TV WITH AUTO-PAUSE WHEN LEAVING HOME SCREEN
   window.CHANNEL_SOURCES = {
-    "24news": {
-      hls: "https://segment.yuppcdn.net/110322/24news/playlist.m3u8",
-      fallbackId: "UCup3etEdjyF1L3sRbU-rKLw"
-    },
-    "asianet": {
-      hls: "https://vidcdn.vidgyor.com/asianet-origin/liveabr/playlist.m3u8",
-      fallbackId: "UCf8w5m0YsRa8MHQ5bwSGmbw"
-    },
-    "manorama": {
-      hls: "https://mmtvnews1.akamaized.net/v1/master/673630b269b766886555eebfddd4f27f3de3ab50/mmtvNewsCampaign1/index.m3u8",
-      fallbackId: "UCP0uG-mcMImgKnJz-VjJZmQ"
-    },
-    "mathrubhumi": {
-      hls: "https://vidcdn.vidgyor.com/mathrubhumi-origin/liveabr/playlist.m3u8",
-      fallbackId: "UCwXrBBZnIh2ER4lal6WhAHg"
-    },
-    "mediaone": {
-      hls: "https://cdn-3.pishow.tv/live/1481/master.m3u8",
-      fallbackId: "UC-f7r46JhYv78q5pGrO6ivA"
-    },
-    "kairali": {
-      hls: "https://cdn-3.pishow.tv/live/1475/master.m3u8",
-      fallbackId: "UCp1m7pP2gD2_gW6pG_m5v3w"
-    },
-    "reporter": {
-      hls: "https://cdn-3.pishow.tv/live/1483/master.m3u8",
-      fallbackId: "UCFx1nseXKTc1Culiu3neeSQ"
-    },
-    "stageshow": {
-      hls: "https://cdn-3.pishow.tv/live/1477/master.m3u8",
-      fallbackId: "UCwXrBBZnIh2ER4lal6WhAHg"
-    }
+    "24news": { hls: "https://segment.yuppcdn.net/110322/24news/playlist.m3u8", fallbackId: "UCup3etEdjyF1L3sRbU-rKLw" },
+    "asianet": { hls: "https://vidcdn.vidgyor.com/asianet-origin/liveabr/playlist.m3u8", fallbackId: "UCf8w5m0YsRa8MHQ5bwSGmbw" },
+    "manorama": { hls: "https://mmtvnews1.akamaized.net/v1/master/673630b269b766886555eebfddd4f27f3de3ab50/mmtvNewsCampaign1/index.m3u8", fallbackId: "UCP0uG-mcMImgKnJz-VjJZmQ" },
+    "mathrubhumi": { hls: "https://vidcdn.vidgyor.com/mathrubhumi-origin/liveabr/playlist.m3u8", fallbackId: "UCwXrBBZnIh2ER4lal6WhAHg" },
+    "mediaone": { hls: "https://cdn-3.pishow.tv/live/1481/master.m3u8", fallbackId: "UC-f7r46JhYv78q5pGrO6ivA" },
+    "kairali": { hls: "https://cdn-3.pishow.tv/live/1475/master.m3u8", fallbackId: "UCp1m7pP2gD2_gW6pG_m5v3w" },
+    "reporter": { hls: "https://cdn-3.pishow.tv/live/1483/master.m3u8", fallbackId: "UCFx1nseXKTc1Culiu3neeSQ" },
+    "stageshow": { hls: "https://cdn-3.pishow.tv/live/1477/master.m3u8", fallbackId: "UCwXrBBZnIh2ER4lal6WhAHg" }
   };
 
   let hlsInstance = null;
@@ -988,25 +1118,59 @@
     playBazaaroChannel("1. 24 NEWS", "ട്വന്റിഫോർ ന്യൂസ് ലൈവ്", "24news", null);
   });
 
-  // 2. GRAND 3D STAGE SHOW WITH SMOKE, SPOTLIGHTS & DIRECT MP4 VIDEO HOSTING
+  // 2. GRAND 3D STAGE SHOW (500 MB UPLOAD + PLAYLIST + DELETE + CINEMA OVERLAY + LIVE COMMENTS)
   let stageVotes = { a: 68, b: 32 };
+  let isStagePageActive = false;
+
+  function buildStagePlayerHtml(url) {
+    const cleanUrl = (url || "").trim();
+    const ytMatch = cleanUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) {
+      const ytId = ytMatch[1];
+      return `<div class="tv-top-mask"></div><div class="tv-shield"></div><iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&loop=1&playlist=${ytId}&playsinline=1" allow="autoplay; encrypted-media"></iframe>`;
+    }
+    return `<video id="grandStageMp4Player" src="${cleanUrl}" controls autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;background:#000;"></video>`;
+  }
+
   function openGrandStagePage() {
-    const st = window.customStageConfig || {};
+    if (document.activeElement) document.activeElement.blur();
+    isStagePageActive = true;
+    const list = window.stagePlaylistItems || [];
+    if (selectedStageIndex >= list.length) selectedStageIndex = 0;
+    const activeEp = list[selectedStageIndex] || {
+      title: "BAZAARO MEGA GRAND STAGE SHOW",
+      url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+    };
+
+    const playlistHtml = list.length > 0
+      ? `<div style="font-size:0.78rem;font-weight:800;color:var(--gold);margin-bottom:6px;">🎬 സ്റ്റേജ് ഷോ എപ്പിസോഡുകൾ (${list.length}):</div>
+         <div class="filter-row" style="margin-bottom:12px;">
+           ${list.map((ep, idx) => `
+             <button class="stage-ep-pill ${idx === selectedStageIndex ? "active" : ""}" onclick="selectedStageIndex=${idx};openGrandStagePage();">
+               ▶ ${ep.title}
+             </button>
+           `).join("")}
+         </div>`
+      : "";
+
     openServiceFullPage("🎭 BAZAARO Grand Stage Show", `
       <div class="grand-stage-arena">
         <div class="stage-spotlights"></div>
         <div style="text-align:center;margin-bottom:8px;position:relative;z-index:2;">
           <span style="background:rgba(251,191,36,0.2);color:var(--gold);border:1px solid var(--gold);padding:3px 10px;border-radius:14px;font-size:0.68rem;font-weight:900;">★ LIVE GRAND ARENA • DIRECT HD HOSTING</span>
-          <div style="font-size:0.96rem;font-weight:900;color:#fff;margin-top:5px;">${st.title || "BAZAARO MEGA GRAND STAGE SHOW"}</div>
+          <div style="font-size:0.96rem;font-weight:900;color:#fff;margin-top:5px;">${activeEp.title}</div>
         </div>
         <div class="tv-frame" style="border:2px solid var(--gold);z-index:3;">
           <span class="tv-live-badge">● ON STAGE</span>
           <span class="tv-tag">BAZAARO STAGE</span>
-          <video id="grandStageMp4Player" src="${st.mp4}" controls autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;background:#000;"></video>
+          <div id="liveCinemaOverlayBox" class="cinema-center-overlay" style="display:none;"></div>
+          ${buildStagePlayerHtml(activeEp.url)}
         </div>
         <div class="stage-floor-glow"></div>
         <div class="stage-smoke-layer"></div>
       </div>
+
+      ${playlistHtml}
 
       <div class="form-card" style="border-color:var(--purple);">
         <h4>🗳️ ലൈവ് ഓഡിയൻസ് വോട്ടിംഗ് (Live Stage Poll)</h4>
@@ -1017,16 +1181,226 @@
         </div>
         <div id="stageVoteRes" style="margin-top:8px;font-size:0.78rem;color:var(--gold);font-weight:700;text-align:center;"></div>
       </div>
+
+      <div class="form-card" style="border-color:var(--blue);">
+        <h4>✍️ നിങ്ങളുടെ അഭിപ്രായങ്ങളും നിർദ്ദേശങ്ങളും എഴുതുക (Live Audience Writing)</h4>
+        <p style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">ഷോയെക്കുറിച്ചുള്ള അഭിപ്രായങ്ങളോ അടുത്ത പരിപാടിക്കുള്ള നിർദ്ദേശങ്ങളോ താഴെ എഴുതുക:</p>
+        <input type="text" id="stageViewerNameInput" placeholder="നിങ്ങളുടെ പേര്" class="form-field" />
+        <textarea id="stageViewerCommentInput" rows="2" placeholder="നിങ്ങളുടെ അഭിപ്രായം / ആശംസ ഇവിടെ എഴുതുക..." class="form-field"></textarea>
+        <button class="primary-action-btn blue" onclick="submitAudienceStageComment()">📨 അഭിപ്രായം അയക്കുക</button>
+        <div id="publicStageCommentsList" style="margin-top:12px;"></div>
+      </div>
     `);
+
+    updateLiveCinemaOverlayDom();
+    renderStageCommentsBothViews();
   }
 
-  async function saveStageShowVideo() {
-    const title = document.getElementById("adminStageTitle").value.trim() || "BAZAARO MEGA GRAND STAGE SHOW";
-    const mp4 = document.getElementById("adminStageVideoUrl").value.trim();
-    if (!mp4) return alert("നേരിട്ടുള്ള .mp4 വീഡിയോ ലിങ്ക് നൽകുക!");
-    window.customStageConfig = { title, mp4 };
-    if (window.fbSaveStageShow) await window.fbSaveStageShow(window.customStageConfig);
-    alert("✓ ഗ്രാൻഡ് സ്റ്റേജ് ഷോ വീഡിയോ സേവ് ചെയ്തു!");
+  function refreshStageViewerIfOpen() {
+    if (isStagePageActive && document.getElementById("servicePage").classList.contains("open")) {
+      openGrandStagePage();
+    }
+  }
+
+  function updateLiveCinemaOverlayDom() {
+    const box = document.getElementById("liveCinemaOverlayBox");
+    if (!box) return;
+    const ov = window.stageCinemaOverlay || {};
+    if (!ov.text || !ov.text.trim()) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    box.style.display = "block";
+    box.innerHTML = `
+      <div class="${ov.style || "cinema-text-gold"}">${ov.text}</div>
+      ${ov.sub ? `<div class="cinema-sub-badge">${ov.sub}</div>` : ""}
+    `;
+  }
+
+  async function publishCinemaOverlayText() {
+    const text = document.getElementById("adminCinemaOverlayText").value.trim();
+    const sub = document.getElementById("adminCinemaSubBadge").value.trim();
+    const style = document.getElementById("adminCinemaStyle").value;
+    if (!text) return alert("സ്ക്രീനിൽ കാണിക്കേണ്ട എഴുത്ത് ടൈപ്പ് ചെയ്യുക!");
+    const obj = { text, sub, style };
+    window.stageCinemaOverlay = obj;
+    if (window.fbSaveStageOverlay) await window.fbSaveStageOverlay(obj);
+    updateLiveCinemaOverlayDom();
+    alert("✓ സിനിമ സ്റ്റൈൽ എഴുത്ത് സ്റ്റേജ് സ്ക്രീനിന് നടുവിൽ തെളിഞ്ഞു!");
+  }
+
+  async function clearCinemaOverlayText() {
+    const obj = { text: "", sub: "", style: "cinema-text-gold" };
+    window.stageCinemaOverlay = obj;
+    if (window.fbSaveStageOverlay) await window.fbSaveStageOverlay(obj);
+    updateLiveCinemaOverlayDom();
+    alert("✓ സ്ക്രീനിലെ എഴുത്ത് നീക്കം ചെയ്തു!");
+  }
+
+  async function submitAudienceStageComment() {
+    const user = renderUserProfile();
+    const nameInput = document.getElementById("stageViewerNameInput");
+    const msgInput = document.getElementById("stageViewerCommentInput");
+    const name = (nameInput.value.trim() || user.name || "BAZAARO Viewer");
+    const text = msgInput.value.trim();
+    if (!text) return alert("ദയവായി നിങ്ങളുടെ അഭിപ്രായം എഴുതുക!");
+    const obj = { name, text, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
+    msgInput.value = "";
+    if (document.activeElement) document.activeElement.blur();
+    if (window.fbPushStageComment) await window.fbPushStageComment(obj);
+    else {
+      window.stageAudienceComments.unshift({ key: String(Date.now()), ...obj });
+      renderStageCommentsBothViews();
+    }
+  }
+
+  function renderStageCommentsBothViews() {
+    const list = window.stageAudienceComments || [];
+    const pubBox = document.getElementById("publicStageCommentsList");
+    if (pubBox) {
+      pubBox.innerHTML = list.length === 0
+        ? `<div style="font-size:0.76rem;color:var(--muted);text-align:center;">ആദ്യത്തെ അഭിപ്രായം നിങ്ങൾ എഴുതൂ!</div>`
+        : list.map(c => `
+            <div class="comment-bubble">
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--gold);font-weight:800;">
+                <span>👤 ${c.name}</span>
+                <span style="color:var(--muted);">${c.time || ""}</span>
+              </div>
+              <div style="font-size:0.82rem;color:#e2e8f0;margin-top:4px;">${c.text}</div>
+            </div>
+          `).join("");
+    }
+
+    const adminBox = document.getElementById("adminStageCommentsBox");
+    if (adminBox) {
+      adminBox.innerHTML = list.length === 0
+        ? `<div style="font-size:0.76rem;color:var(--muted);">നിലവിൽ കമന്റുകളൊന്നുമില്ല.</div>`
+        : list.map(c => `
+            <div class="admin-list-row">
+              <div style="flex:1;min-width:0;">
+                <strong style="font-size:0.78rem;color:var(--gold);">${c.name}:</strong>
+                <div style="font-size:0.76rem;color:#e2e8f0;word-break:break-word;">${c.text}</div>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button class="pin-mini-btn" onclick="highlightCommentOnStage('${c.name.replace(/'/g, "")}', '${c.text.replace(/'/g, "")}')">⭐ Screen</button>
+                <button class="del-mini-btn" onclick="deleteStageCommentAdmin('${c.key}')">🗑️</button>
+              </div>
+            </div>
+          `).join("");
+    }
+  }
+
+  async function highlightCommentOnStage(name, text) {
+    const obj = { text: text, sub: "💬 " + name, style: "cinema-text-neon" };
+    window.stageCinemaOverlay = obj;
+    if (window.fbSaveStageOverlay) await window.fbSaveStageOverlay(obj);
+    updateLiveCinemaOverlayDom();
+    alert(`✓ "${name}" എഴുതിയ സന്ദേശം സ്റ്റേജ് സ്ക്രീനിന് നടുവിൽ പ്രദർശിപ്പിച്ചു!`);
+  }
+
+  async function deleteStageCommentAdmin(key) {
+    if (!confirm("ഈ കമന്റ് ഡിലീറ്റ് ചെയ്യണോ?")) return;
+    if (window.fbDeleteStageComment) await window.fbDeleteStageComment(key);
+    else {
+      window.stageAudienceComments = window.stageAudienceComments.filter(x => x.key !== key);
+      renderStageCommentsBothViews();
+    }
+  }
+
+  // 500 MB Direct Video Upload to Firebase Storage
+  function uploadStageVideo500MB() {
+    const fileInput = document.getElementById("adminStageFileInput");
+    const file = fileInput.files[0];
+    if (!file) return alert("ഗാലറിയിൽ നിന്ന് ഒരു വീഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക!");
+    const maxBytes = 500 * 1024 * 1024;
+    if (file.size > maxBytes) return alert("ഫയൽ സൈസ് 500 MB-യിൽ കൂടുതലാണ്! ദയവായി 500 MB-യിൽ താഴെയുള്ള വീഡിയോ തിരഞ്ഞെടുക്കുക.");
+
+    const title = document.getElementById("adminStageEpTitle").value.trim() || file.name.replace(/\.[^/.]+$/, "");
+    const track = document.getElementById("stageUploadProgressWrap");
+    const fill = document.getElementById("stageUploadProgressFill");
+    const statusTxt = document.getElementById("stageUploadStatusText");
+
+    track.style.display = "block";
+    fill.style.width = "0%";
+    statusTxt.style.color = "var(--blue)";
+    statusTxt.innerText = `അപ്‌ലോഡ് തുടങ്ങുന്നു... (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+
+    const storagePath = `bazaaro_stage_videos/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+
+    if (!window.fbUploadStageVideo500MB) {
+      return alert("Firebase Storage കണക്ട് ആകുന്നതേയുള്ളൂ, ഒരു നിമിഷം കഴിഞ്ഞ് ശ്രമിക്കുക.");
+    }
+
+    window.fbUploadStageVideo500MB(
+      file,
+      storagePath,
+      (pct, loaded, total) => {
+        fill.style.width = pct + "%";
+        const mbDone = (loaded / (1024 * 1024)).toFixed(1);
+        const mbTotal = (total / (1024 * 1024)).toFixed(1);
+        statusTxt.innerText = `അപ്‌ലോഡ് ആകുന്നു: ${pct}% (${mbDone} MB / ${mbTotal} MB)`;
+      },
+      async (downloadUrl) => {
+        statusTxt.style.color = "var(--green)";
+        statusTxt.innerText = "✓ 100% അപ്‌ലോഡ് പൂർത്തിയായി! പ്ലേലിസ്റ്റിലേക്ക് ചേർത്തു.";
+        fileInput.value = "";
+        document.getElementById("adminStageEpTitle").value = "";
+        await window.fbPushStageEpisode({
+          title,
+          url: downloadUrl,
+          storagePath,
+          sizeMB: (file.size / (1024 * 1024)).toFixed(1) + " MB"
+        });
+        alert("✓ 500 MB വീഡിയോ വിജയകരമായി അപ്‌ലോഡ് ചെയ്ത് Grand Stage Show-യിൽ ചേർത്തു!");
+      },
+      (err) => {
+        statusTxt.style.color = "var(--red)";
+        statusTxt.innerText = "അപ്‌ലോഡ് തടസ്സപ്പെട്ടു: Firebase Storage Rules പരിശോധിക്കുക (" + err.message + ")";
+      }
+    );
+  }
+
+  async function addStageEpisodeByLink() {
+    const title = document.getElementById("adminStageEpTitle").value.trim() || "BAZAARO STAGE EPISODE";
+    const url = document.getElementById("adminStageVideoUrl").value.trim();
+    if (!url) return alert("നേരിട്ടുള്ള .mp4 അല്ലെങ്കിൽ YouTube ലിങ്ക് പേസ്റ്റ് ചെയ്യുക!");
+    const obj = { title, url, storagePath: "", sizeMB: "Link" };
+    if (window.fbPushStageEpisode) await window.fbPushStageEpisode(obj);
+    else {
+      window.stagePlaylistItems.unshift({ key: String(Date.now()), ...obj });
+      renderAdminStagePlaylist();
+    }
+    document.getElementById("adminStageEpTitle").value = "";
+    document.getElementById("adminStageVideoUrl").value = "";
+    alert("✓ പുതിയ സ്റ്റേജ് ഷോ പ്ലേലിസ്റ്റിലേക്ക് ചേർത്തു!");
+  }
+
+  function renderAdminStagePlaylist() {
+    const box = document.getElementById("adminStagePlaylistBox");
+    if (!box) return;
+    const list = window.stagePlaylistItems || [];
+    box.innerHTML = list.length === 0
+      ? `<div style="font-size:0.76rem;color:var(--muted);">പ്ലേലിസ്റ്റിൽ വീഡിയോകളൊന്നുമില്ല. മുകളിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക അല്ലെങ്കിൽ ലിങ്ക് ചേർക്കുക.</div>`
+      : list.map(ep => `
+          <div class="admin-list-row">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:0.8rem;font-weight:800;color:#fff;">🎬 ${ep.title}</div>
+              <div style="font-size:0.7rem;color:var(--blue);">${ep.sizeMB || "Video"}</div>
+            </div>
+            <button class="del-mini-btn" onclick="deleteStageEpisodeAdmin('${ep.key}', '${ep.storagePath || ""}')">🗑️ Delete</button>
+          </div>
+        `).join("");
+  }
+
+  async function deleteStageEpisodeAdmin(key, storagePath) {
+    if (!confirm("ഈ സ്റ്റേജ് ഷോ വീഡിയോ പൂർണ്ണമായി ഡിലീറ്റ് ചെയ്യണോ?")) return;
+    if (window.fbDeleteStageEpisode) await window.fbDeleteStageEpisode(key, storagePath);
+    else {
+      window.stagePlaylistItems = window.stagePlaylistItems.filter(x => x.key !== key);
+      renderAdminStagePlaylist();
+    }
+    alert("✓ വീഡിയോ ഡിലീറ്റ് ചെയ്തു!");
   }
 
   // 3. SURPRISE SCRATCH CARD & REWARDS SYSTEM (MAX 3 SCRATCHES/DAY, SAVED IN REWARDS)
@@ -1569,18 +1943,28 @@
     rec.start();
   }
 
-  // 11. NAVIGATION WITH AUTO-PAUSE OF HOME NEWS
+  // 11. NAVIGATION WITH AUTO-PAUSE OF HOME NEWS & AUTO KEYBOARD BLUR
+  function hideActiveKeyboard() {
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+  }
   function openFullPage(id) {
+    hideActiveKeyboard();
     pauseHomeMediaForOtherScreen();
     document.getElementById(id).classList.add("open");
   }
   function closeFullPage(id) {
+    hideActiveKeyboard();
+    if (id === "servicePage") isStagePageActive = false;
     document.getElementById(id).classList.remove("open");
     stopAiVoice();
     const anyStillOpen = document.querySelector(".full-page.open");
     if (!anyStillOpen) resumeHomeMediaOnReturn();
   }
   function goHome() {
+    hideActiveKeyboard();
+    isStagePageActive = false;
     document.querySelectorAll(".full-page").forEach(p => p.classList.remove("open"));
     stopAiVoice();
     resumeHomeMediaOnReturn();
@@ -1588,6 +1972,7 @@
   function openPostPage() { openFullPage("postPage"); }
   function openPayPage() { openFullPage("payPage"); }
   function openServiceFullPage(title, html) {
+    hideActiveKeyboard();
     pauseHomeMediaForOtherScreen();
     document.getElementById("servicePageTitle").innerText = title;
     document.getElementById("servicePageContent").innerHTML = html;
@@ -1595,6 +1980,7 @@
   }
 
   function openAiChatPage() {
+    isStagePageActive = false;
     openServiceFullPage("🤖 BAZAARO AI സഹായി", `
       <div id="aiChatLog" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:260px;max-height:360px;overflow-y:auto;margin-bottom:12px;">
         <div style="color:var(--blue);font-size:0.86rem;"><strong>AI സഹായി:</strong> നമസ്കാരം! ബസാറോയിലെ ലൈവ് ചാനലുകൾ, Grand Stage Show, റീചാർജ്, സ്ക്രാച്ച് കാർഡ് റിവാർഡുകൾ, പാചകം A-Z, കുടുംബ കഥകൾ, ബുക്ക് സ്റ്റാൾ, Class 1 - +2 എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.</div>
@@ -1606,13 +1992,13 @@
     `);
   }
 
-  function openBusTravelPage() { openServiceFullPage("🚌 യാത്ര & ബസ്", `<div class="recipe-card"><strong style="color:var(--blue);">കോതമംഗലം - എറണാകുളം</strong><p style="font-size:0.82rem;margin-top:4px;">എല്ലാ 10 മിനിറ്റിലും KSRTC & പ്രൈവറ്റ് ബസ് സർവീസ്.</p></div>`); }
-  function openLocalServicesPage() { openServiceFullPage("🔧 പ്രാദേശിക സേവനം", `<div class="recipe-card"><strong style="color:var(--gold);">DigiMitram ജനസേവന കേന്ദ്രം & പ്രാദേശിക സർവീസുകൾ</strong><p style="font-size:0.82rem;margin-top:4px;">നെല്ലിക്കുഴി, കോതമംഗലം.</p></div>`); }
-  function openJobsPage() { openServiceFullPage("💼 തൊഴിൽ & ബിസിനസ്", `<div class="recipe-card"><strong style="color:var(--green);">Sales, Web Design & Digital Openings</strong><p style="font-size:0.82rem;margin-top:4px;">കോതമംഗലം & വർക്ക് ഫ്രം ഹോം.</p></div>`); }
-  function openBossMeetPage() { const pin = prompt("👑 BOSS MEET PIN (1234):"); if (pin !== "1234") return; openServiceFullPage("👑 Boss Meet", `<div class="form-card"><input type="text" id="bossRm" value="BazaaroBossRoom" class="form-field" /><button class="primary-action-btn" onclick="window.open('https://meet.jit.si/'+document.getElementById('bossRm').value,'_blank')">മീറ്റിംഗ് തുടങ്ങുക</button></div>`); }
-  function openZoomMeetPage() { openServiceFullPage("📹 Zoom Meet", `<div class="form-card"><input type="text" id="zoomRm" value="BazaaroPublicMeet" class="form-field" /><button class="primary-action-btn blue" onclick="window.open('https://meet.jit.si/'+document.getElementById('zoomRm').value,'_blank')">മീറ്റിംഗിൽ ജോയിൻ ചെയ്യുക</button></div>`); }
-  function openSocialServicePage() { openServiceFullPage("💚 സാമൂഹിക സേവനം", `<div class="recipe-card"><strong style="color:var(--green);">CPOK & രക്തദാന സഹായം</strong><p style="font-size:0.82rem;margin-top:4px;">അടിയന്തര ഘട്ടങ്ങളിൽ സഹായത്തിനായി ബന്ധപ്പെടുക.</p></div>`); }
-  function openSosPage() { openServiceFullPage("🛡️ SOS Help", `<div class="form-card"><a class="primary-action-btn" style="background:#dc2626;color:#fff;margin-bottom:10px;" href="tel:112">🚨 പോലീസ് (112)</a><a class="primary-action-btn blue" href="tel:108">🚑 ആംബുലൻസ് (108)</a></div>`); }
+  function openBusTravelPage() { isStagePageActive = false; openServiceFullPage("🚌 യാത്ര & ബസ്", `<div class="recipe-card"><strong style="color:var(--blue);">കോതമംഗലം - എറണാകുളം</strong><p style="font-size:0.82rem;margin-top:4px;">എല്ലാ 10 മിനിറ്റിലും KSRTC & പ്രൈവറ്റ് ബസ് സർവീസ്.</p></div>`); }
+  function openLocalServicesPage() { isStagePageActive = false; openServiceFullPage("🔧 പ്രാദേശിക സേവനം", `<div class="recipe-card"><strong style="color:var(--gold);">DigiMitram ജനസേവന കേന്ദ്രം & പ്രാദേശിക സർവീസുകൾ</strong><p style="font-size:0.82rem;margin-top:4px;">നെല്ലിക്കുഴി, കോതമംഗലം.</p></div>`); }
+  function openJobsPage() { isStagePageActive = false; openServiceFullPage("💼 തൊഴിൽ & ബിസിനസ്", `<div class="recipe-card"><strong style="color:var(--green);">Sales, Web Design & Digital Openings</strong><p style="font-size:0.82rem;margin-top:4px;">കോതമംഗലം & വർക്ക് ഫ്രം ഹോം.</p></div>`); }
+  function openBossMeetPage() { const pin = prompt("👑 BOSS MEET PIN (1234):"); if (pin !== "1234") return; isStagePageActive = false; openServiceFullPage("👑 Boss Meet", `<div class="form-card"><input type="text" id="bossRm" value="BazaaroBossRoom" class="form-field" /><button class="primary-action-btn" onclick="window.open('https://meet.jit.si/'+document.getElementById('bossRm').value,'_blank')">മീറ്റിംഗ് തുടങ്ങുക</button></div>`); }
+  function openZoomMeetPage() { isStagePageActive = false; openServiceFullPage("📹 Zoom Meet", `<div class="form-card"><input type="text" id="zoomRm" value="BazaaroPublicMeet" class="form-field" /><button class="primary-action-btn blue" onclick="window.open('https://meet.jit.si/'+document.getElementById('zoomRm').value,'_blank')">മീറ്റിംഗിൽ ജോയിൻ ചെയ്യുക</button></div>`); }
+  function openSocialServicePage() { isStagePageActive = false; openServiceFullPage("💚 സാമൂഹിക സേവനം", `<div class="recipe-card"><strong style="color:var(--green);">CPOK & രക്തദാന സഹായം</strong><p style="font-size:0.82rem;margin-top:4px;">അടിയന്തര ഘട്ടങ്ങളിൽ സഹായത്തിനായി ബന്ധപ്പെടുക.</p></div>`); }
+  function openSosPage() { isStagePageActive = false; openServiceFullPage("🛡️ SOS Help", `<div class="form-card"><a class="primary-action-btn" style="background:#dc2626;color:#fff;margin-bottom:10px;" href="tel:112">🚨 പോലീസ് (112)</a><a class="primary-action-btn blue" href="tel:108">🚑 ആംബുലൻസ് (108)</a></div>`); }
   function copyUpiId() { const u = window.activeNaviUpi || "9778197726@naviaxis"; navigator.clipboard.writeText(u); alert("Navi UPI ID കോപ്പി ചെയ്തു: " + u); }
 
   // 12. OWNER EYE CONTROL PANEL & VIP FREE ACCESS
@@ -1621,6 +2007,8 @@
     if (pin === "1234") {
       updateEyeMonitorSummary();
       renderVipListInAdmin();
+      renderAdminStagePlaylist();
+      renderStageCommentsBothViews();
       openFullPage("bossPage");
     }
   }
@@ -1631,9 +2019,11 @@
     const userCount = Object.keys(window.registeredUsersDb || {}).length;
     const postCount = (window.allPostsCache || []).length;
     const vipCount = (window.ownerGrantedVips || []).length;
+    const stageCount = (window.stagePlaylistItems || []).length;
     box.innerHTML = `
       • രജിസ്റ്റർ ചെയ്ത ഉപഭോക്താക്കൾ: <strong>${userCount}</strong><br/>
       • ലൈവ് പരസ്യങ്ങൾ (Auto/Real Estate): <strong>${postCount}</strong><br/>
+      • ഗ്രാൻഡ് സ്റ്റേജ് ഷോ എപ്പിസോഡുകൾ: <strong>${stageCount}</strong><br/>
       • VIP ഫ്രീ ആക്സസ് അംഗങ്ങൾ: <strong>${vipCount}</strong><br/>
       <span style="color:var(--green);font-size:0.74rem;">✓ എല്ലാ കൺട്രോളുകളും Owner-ക്ക് മാത്രം സുരക്ഷിതം</span>
     `;
@@ -1749,6 +2139,7 @@
   }
 
   function openProfilePage() {
+    isStagePageActive = false;
     const user = renderUserProfile();
     const isFree = isUserVipFree(user);
     openServiceFullPage("You • Account & Subscription Plans", `
