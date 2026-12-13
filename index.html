@@ -91,7 +91,7 @@
       font-size: 0.72rem; font-weight: 900; color: #fca5a5; letter-spacing: 0.6px; margin-top: 2px;
     }
 
-    /* BAZAARO LIVE TV (ERROR-FREE MULTI-SOURCE PLAYER, ZERO YOUTUBE LOGO) */
+    /* BAZAARO LIVE TV */
     .tv-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
     .tv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
     .tv-tools { display: flex; gap: 6px; }
@@ -198,6 +198,34 @@
       border: 1px solid #9a3412; border-radius: 14px; padding: 12px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 16px; cursor: pointer;
+    }
+
+    /* INTERACTIVE SCRATCH CARD & REWARDS */
+    .scratch-wrapper {
+      position: relative; width: 290px; height: 220px; margin: 12px auto;
+      border-radius: 18px; overflow: hidden; border: 2px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(251, 191, 36, 0.25);
+      background: radial-gradient(circle at top, #1e293b 0%, #0b111e 100%);
+      user-select: none; touch-action: none;
+    }
+    .scratch-prize-under {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 16px; text-align: center;
+    }
+    #scratchCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 5;
+    }
+    .coupon-saved-card {
+      background: var(--card); border: 1px dashed var(--gold); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .coupon-code-pill {
+      background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 900; display: inline-block; margin-top: 4px;
+    }
+    .use-coupon-btn {
+      background: var(--green); color: #fff; border: none; padding: 8px 12px;
+      border-radius: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
     /* Auto & Real Estate Feed */
@@ -411,7 +439,7 @@
     <div class="eyes-caption">BAZAARO LIVE SURVEILLANCE • ALL-IN-ONE SYSTEM</div>
   </div>
 
-  <!-- 2. BAZAARO LIVE TV (FIXED 24 NEWS + ALL CHANNELS, ZERO YOUTUBE LOGO) -->
+  <!-- 2. BAZAARO LIVE TV -->
   <div class="tv-box">
     <div class="tv-head">
       <div>
@@ -506,14 +534,14 @@
     <div class="grid-item" onclick="openSosPage()"><div class="grid-icon">🛡️</div><div class="grid-label">SOS Help</div></div>
   </div>
 
-  <!-- 6. TODAY'S SECRET SURPRISE -->
+  <!-- 6. TODAY'S SECRET SURPRISE (SCRATCH CARD & REWARDS) -->
   <div class="surprise-banner" onclick="openSurprisePage()">
     <div style="font-size:1.6rem;">🎁</div>
     <div style="flex:1;">
-      <div style="font-size:0.7rem;font-weight:900;color:#fb923c;">TODAY'S SECRET SURPRISE</div>
-      <div style="font-size:0.8rem;font-weight:700;color:#fff;">ഇവിടെ തൊടൂ – ഇന്നത്തെ അത്ഭുത സമ്മാനവും സർപ്രൈസ് ലൈറ്റും നേടൂ!</div>
+      <div style="font-size:0.7rem;font-weight:900;color:#fb923c;">TODAY'S SECRET SURPRISE • SCRATCH & WIN</div>
+      <div style="font-size:0.8rem;font-weight:700;color:#fff;">ഇവിടെ തൊടൂ – ഇന്നത്തെ സ്ക്രാച്ച് കാർഡ് ഉരസി സർപ്രൈസ് കൂപ്പണുകൾ നേടൂ!</div>
     </div>
-    <div style="font-size:1.3rem;">✨</div>
+    <div style="font-size:1.3rem;">🎟️</div>
   </div>
 
   <!-- 7. BAZAARO • AUTO • REAL ESTATE -->
@@ -742,7 +770,7 @@
   window.activeNaviUpi = "9778197726@naviaxis";
   window.allPostsCache = [];
 
-  // 1. FIXED MULTI-SOURCE LIVE TV (24 NEWS + ALL CHANNELS WORKING, ZERO YOUTUBE LOGO)
+  // 1. MULTI-SOURCE LIVE TV
   window.CHANNEL_SOURCES = {
     "24news": {
       hls: "https://segment.yuppcdn.net/110322/24news/playlist.m3u8",
@@ -850,9 +878,7 @@
     const video = document.getElementById("bazaaroHlsVideo");
     const frame = document.getElementById("bazaaroBackupFrame");
     video.muted = tvMuted;
-    if (frame.style.display === "block" && tvPowerOn) {
-      activateCleanBackupStream(activeChannelKey);
-    }
+    if (frame.style.display === "block" && tvPowerOn) activateCleanBackupStream(activeChannelKey);
   }
 
   function openTvFullscreen() {
@@ -883,7 +909,261 @@
     playBazaaroChannel("1. 24 NEWS", "ട്വന്റിഫോർ ന്യൂസ് ലൈവ്", "24news", null);
   });
 
-  // 2. DIRECT SIM RECHARGE SYSTEM (NUMBER -> NEXT -> SIM SELECT -> PLANS -> DIRECT GPAY/PHONEPE/OPERATOR)
+  // 2. SURPRISE SCRATCH CARD & REWARDS SYSTEM (MAX 3 SCRATCHES/DAY, SAVED IN REWARDS, NO AETHER AI / NO FREE RECHARGE)
+  const SURPRISE_REWARD_POOL = [
+    {
+      icon: "🍛",
+      title: "₹60 ഫുഡ് ഡെലിവറി ഇളവ്!",
+      desc: "പാചകം A-Z-ൽ ₹150-ന് മുകളിലുള്ള ഏത് ഭക്ഷണ ഓർഡറിലും ₹60 കിഴിവ്.",
+      code: "BZFOOD60",
+      actionType: "food",
+      actionLabel: "ഭക്ഷണം ഓർഡർ ചെയ്യുക"
+    },
+    {
+      icon: "👑",
+      title: "₹150 സബ്സ്ക്രിപ്ഷൻ കിഴിവ്!",
+      desc: "3 മാസത്തെ ഫ്രീ ട്രയൽ കഴിഞ്ഞുള്ള വാർഷിക പ്ലാനുകളിൽ ₹150 പ്രത്യേക ഇളവ്.",
+      code: "BZVIP150",
+      actionType: "sub",
+      actionLabel: "പ്ലാനുകൾ കാണുക"
+    },
+    {
+      icon: "🚘",
+      title: "Auto & Real Estate Top Boost!",
+      desc: "നിങ്ങളുടെ വാഹനത്തിന്റെയോ വീടിന്റെയോ പരസ്യം ലിസ്റ്റിൽ ഒന്നാമതായി കാണിക്കാനുള്ള ഫ്രീ ബൂസ്റ്റ്.",
+      code: "BZBOOST1",
+      actionType: "post",
+      actionLabel: "പരസ്യം ചേർക്കുക"
+    },
+    {
+      icon: "📚",
+      title: "സ്പെഷ്യൽ എക്സാം & ബുക്ക് പാസ്!",
+      desc: "Class 1 - +2 സ്പെഷ്യൽ എക്സാം നോട്ട്സും ബുക്ക് സ്റ്റാൾ പ്രീമിയം പുസ്തകങ്ങളും സൗജന്യമായി വായിക്കാം.",
+      code: "BZSTUDY100",
+      actionType: "book",
+      actionLabel: "ബുക്ക് സ്റ്റാൾ തുറക്കുക"
+    },
+    {
+      icon: "🔧",
+      title: "പ്രാദേശിക സേവനങ്ങളിൽ 20% ഇളവ്!",
+      desc: "DigiMitram & പ്രാദേശിക സർവീസുകളിൽ 20% പ്രത്യേക ഡിസ്കൗണ്ട് കൂപ്പൺ.",
+      code: "BZLOCAL20",
+      actionType: "local",
+      actionLabel: "സേവനങ്ങൾ കാണുക"
+    },
+    {
+      icon: "🎁",
+      title: "250 BAZAARO റിവാർഡ് പോയിന്റ്!",
+      desc: "നിങ്ങളുടെ റിവാർഡ് വാലറ്റിലേക്ക് 250 ബോണസ് പോയിന്റുകൾ ചേർത്തു.",
+      code: "BZBONUS250",
+      actionType: "sub",
+      actionLabel: "റിവാർഡ് ഉപയോഗിക്കുക"
+    }
+  ];
+
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  function getScratchState() {
+    const today = getTodayKey();
+    let st = JSON.parse(localStorage.getItem("bazaaro_scratch_state") || "null");
+    if (!st || st.date !== today) {
+      st = { date: today, usedToday: 0 };
+      localStorage.setItem("bazaaro_scratch_state", JSON.stringify(st));
+    }
+    return st;
+  }
+
+  function getSavedRewards() {
+    return JSON.parse(localStorage.getItem("bazaaro_saved_rewards") || "[]");
+  }
+
+  let currentPendingPrize = null;
+  let scratchCompletedFlag = false;
+
+  function openSurprisePage() {
+    const st = getScratchState();
+    const remaining = Math.max(0, 3 - st.usedToday);
+    openServiceFullPage("✨ TODAY'S SECRET SURPRISE • Scratch & Win", `
+      <div class="form-card" style="text-align:center;border-color:var(--gold);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.74rem;color:var(--blue);font-weight:800;">ഡെയ്‌ലി സ്ക്രാച്ച് കാർഡ്</span>
+          <span id="scratchRemainingBadge" style="background:rgba(251,191,36,0.16);color:var(--gold);padding:3px 9px;border-radius:12px;font-size:0.74rem;font-weight:800;">ഇന്ന് ബാക്കിയുള്ളത്: ${remaining} / 3</span>
+        </div>
+
+        <div id="scratchZoneContainer"></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:14px;">🎟️ എന്റെ റിവാർഡുകൾ (Saved Coupons)</div>
+      <div id="savedRewardsContainer"></div>
+    `);
+    setupNextScratchCard();
+    renderSavedRewardsList();
+  }
+
+  function setupNextScratchCard() {
+    const zone = document.getElementById("scratchZoneContainer");
+    if (!zone) return;
+    const st = getScratchState();
+    const remaining = Math.max(0, 3 - st.usedToday);
+    const badge = document.getElementById("scratchRemainingBadge");
+    if (badge) badge.innerText = `ഇന്ന് ബാക്കിയുള്ളത്: ${remaining} / 3`;
+
+    if (remaining <= 0) {
+      zone.innerHTML = `
+        <div style="padding:24px 12px;background:#0b111e;border-radius:14px;border:1px dashed var(--border);">
+          <div style="font-size:2.2rem;margin-bottom:6px;">⏳</div>
+          <strong style="color:var(--gold);font-size:0.95rem;">ഇന്നത്തെ 3 സ്ക്രാച്ച് കാർഡുകളും ഉപയോഗിച്ചു!</strong>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:6px;">നാളെ വീണ്ടും 3 പുതിയ സർപ്രൈസ് സ്ക്രാച്ച് കാർഡുകൾ ലഭിക്കും. നിങ്ങൾക്ക് ലഭിച്ച കൂപ്പണുകൾ താഴെ നിന്ന് ഉപയോഗിക്കാം.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const saved = getSavedRewards();
+    const unusedPool = SURPRISE_REWARD_POOL.filter(p => !saved.some(s => s.code === p.code && s.date === getTodayKey()));
+    const pool = unusedPool.length > 0 ? unusedPool : SURPRISE_REWARD_POOL;
+    currentPendingPrize = pool[Math.floor(Math.random() * pool.length)];
+    scratchCompletedFlag = false;
+
+    zone.innerHTML = `
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">താഴെ കാണുന്ന സ്വർണ്ണ കാർഡിൽ വിരൽ കൊണ്ട് ഉരസുക (Scratch) — നിങ്ങളുടെ സർപ്രൈസ് സമ്മാനം തെളിയും!</p>
+      <div class="scratch-wrapper">
+        <div class="scratch-prize-under">
+          <div style="font-size:2.4rem;margin-bottom:4px;">${currentPendingPrize.icon}</div>
+          <strong style="color:var(--gold);font-size:0.96rem;">${currentPendingPrize.title}</strong>
+          <p style="font-size:0.74rem;color:#e2e8f0;margin:5px 0;">${currentPendingPrize.desc}</p>
+          <span class="coupon-code-pill">CODE: ${currentPendingPrize.code}</span>
+        </div>
+        <canvas id="scratchCanvas" width="290" height="220"></canvas>
+      </div>
+      <div id="afterScratchControls" style="display:none;margin-top:10px;">
+        <div style="color:var(--green);font-weight:800;font-size:0.84rem;margin-bottom:8px;">🎉 അഭിനന്ദനങ്ങൾ! ഈ കൂപ്പൺ നിങ്ങളുടെ റിവാർഡിൽ സേവ് ചെയ്തിട്ടുണ്ട്.</div>
+        ${remaining - 1 > 0 ? `<button class="primary-action-btn" onclick="setupNextScratchCard()">അടുത്ത സ്ക്രാച്ച് കാർഡ് തുറക്കുക (${remaining - 1} ബാക്കി)</button>` : ""}
+      </div>
+    `;
+
+    initScratchCanvas();
+  }
+
+  function initScratchCanvas() {
+    const canvas = document.getElementById("scratchCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    // Draw metallic gold scratch foil
+    const grad = ctx.createLinearGradient(0, 0, 290, 220);
+    grad.addColorStop(0, "#f59e0b");
+    grad.addColorStop(0.5, "#fbbf24");
+    grad.addColorStop(1, "#d97706");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 290, 220);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 16px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✨ SCRATCH HERE ✨", 145, 98);
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("വിരൽ കൊണ്ട് ഇവിടെ ഉരസുക", 145, 124);
+
+    let isDrawing = false;
+
+    function scratchAt(x, y) {
+      if (scratchCompletedFlag) return;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+      checkScratchProgress();
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener("mousedown", (e) => { isDrawing = true; const p = getPos(e); scratchAt(p.x, p.y); });
+    canvas.addEventListener("mousemove", (e) => { if (!isDrawing) return; const p = getPos(e); scratchAt(p.x, p.y); });
+    window.addEventListener("mouseup", () => { isDrawing = false; });
+
+    canvas.addEventListener("touchstart", (e) => { isDrawing = true; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
+    canvas.addEventListener("touchmove", (e) => { if (!isDrawing) return; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
+    canvas.addEventListener("touchend", () => { isDrawing = false; });
+  }
+
+  function checkScratchProgress() {
+    const canvas = document.getElementById("scratchCanvas");
+    if (!canvas || scratchCompletedFlag) return;
+    const ctx = canvas.getContext("2d");
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let cleared = 0;
+    for (let i = 3; i < pixels.length; i += 32) {
+      if (pixels[i] === 0) cleared++;
+    }
+    const totalSampled = pixels.length / 32;
+    if (cleared / totalSampled > 0.35) {
+      scratchCompletedFlag = true;
+      canvas.style.transition = "opacity 0.35s";
+      canvas.style.opacity = "0";
+      setTimeout(() => { canvas.style.display = "none"; }, 350);
+
+      // Record daily usage & save reward
+      const st = getScratchState();
+      st.usedToday = Math.min(3, st.usedToday + 1);
+      localStorage.setItem("bazaaro_scratch_state", JSON.stringify(st));
+
+      const rewards = getSavedRewards();
+      rewards.unshift({
+        ...currentPendingPrize,
+        date: getTodayKey(),
+        id: Date.now()
+      });
+      localStorage.setItem("bazaaro_saved_rewards", JSON.stringify(rewards));
+
+      const ctrl = document.getElementById("afterScratchControls");
+      if (ctrl) ctrl.style.display = "block";
+      renderSavedRewardsList();
+    }
+  }
+
+  function renderSavedRewardsList() {
+    const box = document.getElementById("savedRewardsContainer");
+    if (!box) return;
+    const rewards = getSavedRewards();
+    if (rewards.length === 0) {
+      box.innerHTML = `<div class="empty-feed-box">ഇതുവരെ കൂപ്പണുകളൊന്നും നേടിയിട്ടില്ല. മുകളിലെ കാർഡ് സ്ക്രാച്ച് ചെയ്ത് കൂപ്പണുകൾ സ്വന്തമാക്കൂ!</div>`;
+      return;
+    }
+    box.innerHTML = rewards.map(r => `
+      <div class="coupon-saved-card">
+        <div style="flex:1;">
+          <div style="font-size:0.88rem;font-weight:800;color:#fff;">${r.icon} ${r.title}</div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${r.desc}</div>
+          <span class="coupon-code-pill">${r.code}</span>
+        </div>
+        <button class="use-coupon-btn" onclick="applySavedCoupon('${r.code}', '${r.actionType}')">ഉപയോഗിക്കുക ➔</button>
+      </div>
+    `).join("");
+  }
+
+  function applySavedCoupon(code, actionType) {
+    navigator.clipboard?.writeText(code).catch(() => {});
+    alert(`✓ കൂപ്പൺ കോഡ് (${code}) കോപ്പി ചെയ്തു! ഇപ്പോൾ ബന്ധപ്പെട്ട പേജിലേക്ക് പോകുന്നു.`);
+    if (actionType === "food") openFoodAZPage();
+    else if (actionType === "sub") openProfilePage();
+    else if (actionType === "post") openPostPage();
+    else if (actionType === "book") openWorldBookStallPage();
+    else openLocalServicesPage();
+  }
+
+  // 3. DIRECT SIM RECHARGE SYSTEM
   const SIM_PLANS_DB = {
     Jio: [
       { price: "₹249", validity: "28 ദിവസം", data: "1 GB/ദിവസം + അൺലിമിറ്റഡ് കോൾ + 100 SMS/ദിവസം" },
@@ -1009,7 +1289,7 @@
     modal.scrollIntoView({ behavior: "smooth" });
   }
 
-  // 3. AUDIO RADIO
+  // 4. AUDIO RADIO
   let radioPlaying = false, radioIdx = 0;
   window.radioPlaylist = [
     { title: "Malayalam Evergreen Hits Audio", id: "jfKfPfyJRdk" },
@@ -1037,7 +1317,7 @@
   function nextSong() { radioIdx++; if (radioPlaying) { radioPlaying = false; toggleRadio(); } }
   function prevSong() { radioIdx = Math.max(0, radioIdx - 1); if (radioPlaying) { radioPlaying = false; toggleRadio(); } }
 
-  // 4. AI MALAYALAM VOICE READER
+  // 5. AI MALAYALAM VOICE READER
   let aiVoiceQueue = [], aiVoiceIndex = 0, isAiSpeaking = false;
 
   function speakAiMalayalam(fullText) {
@@ -1080,7 +1360,7 @@
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 
-  // 5. FAMILY STORIES & BOOK STALL
+  // 6. FAMILY STORIES & BOOK STALL
   const FAMILY_STORIES = [
     {
       title: "🥹 ഉമ്മ ഒരു ദിവസം ലീവ് എടുത്താൽ...? ❤️🤲",
@@ -1173,7 +1453,7 @@
     `).join("");
   }
 
-  // 6. KIDS & CARTOON TV
+  // 7. KIDS & CARTOON TV
   function openKidsTvPage() {
     openServiceFullPage("🏃 Kids & Cartoon TV", `
       <div class="filter-row">
@@ -1201,7 +1481,7 @@
     document.getElementById("kidsCleanFrame").src = `https://www.youtube-nocookie.com/embed/live_stream?channel=${chId}&autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1&t=${Date.now()}`;
   }
 
-  // 7. FOOD A-Z & CLASS 1 TO +2
+  // 8. FOOD A-Z & CLASS 1 TO +2
   const BASE_FOOD_ITEMS = [
     { name: "1. മലബാർ ചിക്കൻ ദം ബിരിയാണി", price: "₹160", desc: "കൈമ അരിയും നാടൻ മസാലയും ചേർത്ത തനി മലബാർ ദം ബിരിയാണി.", photos: ["https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400","https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400","https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400","https://images.unsplash.com/photo-1642821373181-696a54913e93?w=400","https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?w=400"] },
     { name: "2. കേരള സദ്യ (24 കൂട്ടം വിഭവങ്ങൾ)", price: "₹180", desc: "ചോറ്, സാമ്പാർ, അവിയൽ, തോരൻ, പായസം എന്നിവയടങ്ങിയ സദ്യ.", photos: ["https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400","https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400","https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400","https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"] },
@@ -1241,7 +1521,7 @@
     `).join(""));
   }
 
-  // 8. REAL LIVE FEED & SEARCH
+  // 9. REAL LIVE FEED & SEARCH
   function renderFeedItems(cat, btn) {
     if (btn) { document.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active")); btn.classList.add("active"); }
     const feedContainer = document.getElementById("feedContainer");
@@ -1281,7 +1561,7 @@
     rec.start();
   }
 
-  // 9. OTHER APPS & HELPERS
+  // 10. OTHER APPS & HELPERS
   function openFullPage(id) { document.getElementById(id).classList.add("open"); }
   function closeFullPage(id) { document.getElementById(id).classList.remove("open"); stopAiVoice(); }
   function goHome() { document.querySelectorAll(".full-page").forEach(p => p.classList.remove("open")); stopAiVoice(); }
@@ -1292,7 +1572,7 @@
   function openAiChatPage() {
     openServiceFullPage("🤖 BAZAARO AI സഹായി", `
       <div id="aiChatLog" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:260px;max-height:360px;overflow-y:auto;margin-bottom:12px;">
-        <div style="color:var(--blue);font-size:0.86rem;"><strong>AI സഹായി:</strong> നമസ്കാരം! ബസാറോയിലെ ലൈവ് ചാനലുകൾ, റീചാർജ്, പാചകം A-Z, കുടുംബ കഥകൾ, ബുക്ക് സ്റ്റാൾ, Class 1 - +2 എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.</div>
+        <div style="color:var(--blue);font-size:0.86rem;"><strong>AI സഹായി:</strong> നമസ്കാരം! ബസാറോയിലെ ലൈവ് ചാനലുകൾ, റീചാർജ്, സ്ക്രാച്ച് കാർഡ് റിവാർഡുകൾ, പാചകം A-Z, കുടുംബ കഥകൾ, ബുക്ക് സ്റ്റാൾ, Class 1 - +2 എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.</div>
       </div>
       <div style="display:flex;gap:8px;">
         <input type="text" id="aiUserPrompt" placeholder="നിങ്ങളുടെ ചോദ്യം ടൈപ്പ് ചെയ്യുക..." class="form-field" style="margin:0;" />
@@ -1303,16 +1583,15 @@
 
   function openHealthPage() { openServiceFullPage("❤️ ആരോഗ്യം & BMI", `<div class="form-card"><input type="number" id="bmiW" placeholder="ഭാരം (kg)" class="form-field" /><input type="number" id="bmiH" placeholder="ഉയരം (cm)" class="form-field" /><button class="primary-action-btn" onclick="const w=parseFloat(document.getElementById('bmiW').value),h=parseFloat(document.getElementById('bmiH').value)/100;if(w&&h)document.getElementById('bmiRes').innerText='നിങ്ങളുടെ BMI: '+(w/(h*h)).toFixed(1)">BMI പരിശോധിക്കുക</button><p id="bmiRes" style="margin-top:12px;color:var(--green);font-weight:800;"></p></div>`); }
   function openBusTravelPage() { openServiceFullPage("🚌 യാത്ര & ബസ്", `<div class="recipe-card"><strong style="color:var(--blue);">കോതമംഗലം - എറണാകുളം</strong><p style="font-size:0.82rem;margin-top:4px;">എല്ലാ 10 മിനിറ്റിലും KSRTC & പ്രൈവറ്റ് ബസ് സർവീസ്.</p></div>`); }
-  function openLocalServicesPage() { openServiceFullPage("🔧 പ്രാദേശിക സേവനം", `<div class="recipe-card"><strong style="color:var(--gold);">DigiMitram ജനസേവന കേന്ദ്രം & Aether AI Studio</strong><p style="font-size:0.82rem;margin-top:4px;">നെല്ലിക്കുഴി, കോതമംഗലം.</p></div>`); }
-  function openJobsPage() { openServiceFullPage("💼 തൊഴിൽ & ബിസിനസ്", `<div class="recipe-card"><strong style="color:var(--green);">Sales, Web Design & AI Content Openings</strong><p style="font-size:0.82rem;margin-top:4px;">കോതമംഗലം & വർക്ക് ഫ്രം ഹോം.</p></div>`); }
+  function openLocalServicesPage() { openServiceFullPage("🔧 പ്രാദേശിക സേവനം", `<div class="recipe-card"><strong style="color:var(--gold);">DigiMitram ജനസേവന കേന്ദ്രം & പ്രാദേശിക സർവീസുകൾ</strong><p style="font-size:0.82rem;margin-top:4px;">നെല്ലിക്കുഴി, കോതമംഗലം.</p></div>`); }
+  function openJobsPage() { openServiceFullPage("💼 തൊഴിൽ & ബിസിനസ്", `<div class="recipe-card"><strong style="color:var(--green);">Sales, Web Design & Digital Openings</strong><p style="font-size:0.82rem;margin-top:4px;">കോതമംഗലം & വർക്ക് ഫ്രം ഹോം.</p></div>`); }
   function openBossMeetPage() { const pin = prompt("👑 BOSS MEET PIN (1234):"); if (pin !== "1234") return; openServiceFullPage("👑 Boss Meet", `<div class="form-card"><input type="text" id="bossRm" value="BazaaroBossRoom" class="form-field" /><button class="primary-action-btn" onclick="window.open('https://meet.jit.si/'+document.getElementById('bossRm').value,'_blank')">മീറ്റിംഗ് തുടങ്ങുക</button></div>`); }
   function openZoomMeetPage() { openServiceFullPage("📹 Zoom Meet", `<div class="form-card"><input type="text" id="zoomRm" value="BazaaroPublicMeet" class="form-field" /><button class="primary-action-btn blue" onclick="window.open('https://meet.jit.si/'+document.getElementById('zoomRm').value,'_blank')">മീറ്റിംഗിൽ ജോയിൻ ചെയ്യുക</button></div>`); }
   function openSocialServicePage() { openServiceFullPage("💚 സാമൂഹിക സേവനം", `<div class="recipe-card"><strong style="color:var(--green);">CPOK & രക്തദാന സഹായം</strong><p style="font-size:0.82rem;margin-top:4px;">അടിയന്തര ഘട്ടങ്ങളിൽ സഹായത്തിനായി ബന്ധപ്പെടുക.</p></div>`); }
   function openSosPage() { openServiceFullPage("🛡️ SOS Help", `<div class="form-card"><a class="primary-action-btn" style="background:#dc2626;color:#fff;margin-bottom:10px;" href="tel:112">🚨 പോലീസ് (112)</a><a class="primary-action-btn blue" href="tel:108">🚑 ആംബുലൻസ് (108)</a></div>`); }
-  function openSurprisePage() { openServiceFullPage("✨ TODAY'S SECRET SURPRISE", `<div class="recipe-card" style="text-align:center;border-color:var(--gold);"><div style="font-size:3rem;">🎁</div><strong style="color:var(--gold);">ഇന്നത്തെ സർപ്രൈസ് ഓഫർ!</strong><p style="font-size:0.85rem;margin-top:8px;">Aether AI സേവനങ്ങളിൽ 25% പ്രത്യേക ഇളവ്!</p></div>`); }
   function copyUpiId() { const u = window.activeNaviUpi || "9778197726@naviaxis"; navigator.clipboard.writeText(u); alert("Navi UPI ID കോപ്പി ചെയ്തു: " + u); }
 
-  // 10. OWNER EYE CONTROL PANEL & VIP FREE ACCESS
+  // 11. OWNER EYE CONTROL PANEL & VIP FREE ACCESS
   function openBossPanel() {
     const pin = prompt("👁️ EYE CONTROL • OWNER PIN നൽകുക (1234):");
     if (pin === "1234") {
@@ -1418,7 +1697,7 @@
     closeFullPage("postPage");
   }
 
-  // 11. USER ACCOUNT & VIP CHECK
+  // 12. USER ACCOUNT & VIP CHECK
   function isUserVipFree(user) {
     if (!user) return false;
     if (OWNER_NUMBERS.includes(user.phone)) return true;
