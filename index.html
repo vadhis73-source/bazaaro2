@@ -55,7 +55,7 @@
       100% { box-shadow: 0 0 24px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(239, 68, 68, 0.35); }
     }
 
-    /* LARGE SCARY TOURIST BUS LED EYES + OFFER VISOR */
+    /* EXTRA LARGE SCARY TOURIST BUS LED EYES + OFFER VISOR */
     .bus-front-visor {
       background: radial-gradient(circle at center, #120205 0%, #010103 88%);
       border-bottom: 2px solid var(--eye-glow);
@@ -226,10 +226,10 @@
     </div>
   </div>
 
-  <!-- 2. TOP HEADER WITH DYNAMIC CHANGEABLE LOGO -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-red-500/25 px-4 py-2.5 flex items-center justify-between">
+  <!-- 2. TOP HEADER WITH DYNAMIC CHANGEABLE LOGO & SHARE -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-red-500/25 px-3.5 py-2.5 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
-      <div id="brand-logo-box" class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-cyan-600 flex items-center justify-center text-white font-black brand-font text-lg led-pulse overflow-hidden">
+      <div id="brand-logo-box" class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-cyan-600 flex items-center justify-center text-white font-black brand-font text-lg led-pulse overflow-hidden shrink-0">
         <span id="brand-logo-letter">B</span>
         <img id="brand-logo-img" src="" class="hidden w-full h-full object-cover" />
       </div>
@@ -239,32 +239,35 @@
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">FREE</span>
         </div>
         <div class="text-[10px] text-slate-400 flex items-center gap-1">
-          <i class="fa-solid fa-lock text-emerald-400"></i> 100% Secured • Cashback ₹<span id="header-cashback-bal">50</span>
+          <i class="fa-solid fa-lock text-emerald-400"></i> 100% Secured • India's No.1
         </div>
       </div>
     </div>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5">
+      <button onclick="shareBazaaroApp()" class="w-9 h-9 rounded-full card-bg led-border flex items-center justify-center text-emerald-400" title="Share App">
+        <i class="fa-solid fa-share-nodes"></i>
+      </button>
       <button onclick="toggleTheme()" class="w-9 h-9 rounded-full card-bg led-border flex items-center justify-center text-amber-400" title="Switch Theme">
         <i id="theme-icon" class="fa-solid fa-sun"></i>
       </button>
       <button id="admin-nav-btn" onclick="switchTab('admin')" class="hidden px-2.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-red-600 text-white text-xs font-extrabold shadow-lg animate-pulse">
         <i class="fa-solid fa-user-shield mr-1"></i> BOSS
       </button>
-      <button onclick="openAuthModal()" id="user-badge" class="px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+      <button onclick="openAuthModal()" id="user-badge" class="px-2.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold flex items-center gap-1">
         <i class="fa-solid fa-circle-user"></i> <span id="user-label">Login</span>
       </button>
     </div>
   </header>
 
-  <!-- 3. BREAKING NEWS TICKER -->
+  <!-- 3. BREAKING NEWS & TRENDING GOLD/WEATHER TICKER -->
   <div class="bg-gradient-to-r from-red-800 via-red-600 to-amber-600 text-white text-xs font-bold py-1.5 px-3 flex items-center gap-2 shadow-md">
     <span class="bg-white text-red-700 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider shrink-0">
       LIVE TV
     </span>
     <div class="ticker-wrap w-full">
       <div id="live-ticker-text" class="ticker-move">
-        സ്വാഗതം BAZAARO-യിലേക്ക്! Jio, BSNL, Airtel, Vi റീചാർജുകൾക്ക് ക്യാഷ്ബാക്ക് • 24 News, Asianet, Mazhavil, Manorama, Kairali, Bazaaro Channel • Auto Bazaaro • AI Live ക്ലാസുകളും കഥാ പുസ്തകങ്ങളും ഇപ്പോൾ ലഭ്യം!
+        സ്വാഗതം BAZAARO-യിലേക്ക്! 24 News, Asianet, Mazhavil, Manorama, Kairali, Bazaaro Channel • Jio, BSNL, Airtel, Vi റീചാർജുകൾ • Auto Bazaaro • AI Live ക്ലാസുകൾ • കഥാ പുസ്തകങ്ങൾ • Digital Visiting Card & Bill Maker!
       </div>
     </div>
   </div>
@@ -297,10 +300,9 @@
             <span class="roof-led-ring"></span>
           </div>
 
-          <!-- EXTRA LARGE SCARY BUS EYES WITH 'BAZAARO' BRANDING IN CENTER -->
+          <!-- EXTRA LARGE SCARY BUS EYES WITH 'BAZAARO' BRANDING -->
           <div class="relative flex flex-col items-center justify-center">
             <svg viewBox="0 0 400 122" class="w-full max-w-[390px] h-24 sm:h-28 mx-auto scary-eye-svg">
-              <!-- Left Extra Large Scary Eye -->
               <g>
                 <path d="M8,18 Q92,54 182,78 Q146,112 68,102 Q16,92 8,18 Z" fill="#ffffff" stroke="var(--eye-glow)" stroke-width="6.5"/>
                 <circle id="eye-iris-left" cx="106" cy="70" r="26" fill="var(--eye-iris)"/>
@@ -309,12 +311,10 @@
                 <path d="M4,12 L188,76" stroke="var(--eye-glow)" stroke-width="9" stroke-linecap="round"/>
               </g>
 
-              <!-- Center 'BAZAARO' Eye Visor Text -->
               <text id="eye-center-brand-text" x="200" y="114" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="16" letter-spacing="4">
                 BAZAARO
               </text>
 
-              <!-- Right Extra Large Scary Eye -->
               <g>
                 <path d="M392,18 Q308,54 218,78 Q254,112 332,102 Q384,92 392,18 Z" fill="#ffffff" stroke="var(--eye-glow)" stroke-width="6.5"/>
                 <circle id="eye-iris-right" cx="294" cy="70" r="26" fill="var(--eye-iris)"/>
@@ -407,6 +407,22 @@
         </div>
       </div>
 
+      <!-- TRENDING DAILY LIVE PULSE BAR (KERALA WEATHER, GOLD INFO & VIRAL SHARE) -->
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="card-bg p-2.5 rounded-xl led-border border-amber-500/30">
+          <div class="text-[10px] text-amber-400 font-bold"><i class="fa-solid fa-coins mr-1"></i> KERALA GOLD</div>
+          <div class="text-xs font-black text-white mt-0.5">Live Market</div>
+        </div>
+        <div class="card-bg p-2.5 rounded-xl led-border border-cyan-500/30">
+          <div class="text-[10px] text-cyan-400 font-bold"><i class="fa-solid fa-cloud-sun mr-1"></i> KERALA</div>
+          <div class="text-xs font-black text-white mt-0.5">29°C Clear</div>
+        </div>
+        <button onclick="switchTab('bizcard')" class="card-bg p-2.5 rounded-xl led-border border-purple-500/40">
+          <div class="text-[10px] text-purple-300 font-bold"><i class="fa-solid fa-id-card mr-1"></i> FREE CARD</div>
+          <div class="text-xs font-black text-white mt-0.5">Visiting Card</div>
+        </button>
+      </div>
+
       <!-- HOME SCREEN DIRECT AUTO-CALL & PROMOTION CONTROL CARD -->
       <div class="card-bg rounded-2xl p-3.5 led-border border-cyan-500/35 space-y-2.5">
         <div class="flex items-center justify-between">
@@ -440,7 +456,7 @@
       <div class="grid grid-cols-4 gap-2 text-center">
         <button onclick="switchTab('recharge')" class="card-bg p-2.5 rounded-xl led-border border-emerald-500/40">
           <i class="fa-solid fa-bolt text-emerald-400 text-lg mb-1"></i>
-          <div class="text-[11px] font-extrabold text-emerald-300">റീചാർജ് & CB</div>
+          <div class="text-[11px] font-extrabold text-emerald-300">റീചാർജ്</div>
         </button>
         <button onclick="switchTab('classes')" class="card-bg p-2.5 rounded-xl led-border border-cyan-500/40">
           <i class="fa-solid fa-video text-cyan-400 text-lg mb-1"></i>
@@ -505,21 +521,14 @@
       <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- ================= TAB 2: MOBILE RECHARGE (JIO, BSNL, AIRTEL, VI) + CASHBACK ================= -->
+    <!-- ================= TAB 2: MOBILE RECHARGE (AUTO-SYNC PLANS — NO CASHBACK) ================= -->
     <section id="tab-recharge" class="hidden space-y-4">
-      <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-600/25 via-cyan-600/20 to-amber-500/20 border border-emerald-400/40 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-black uppercase tracking-widest text-emerald-300">INSTANT RECHARGE & CASHBACK</span>
-          <h2 class="text-lg font-black text-white">മൊബൈൽ റീചാർജ് & പ്ലാനുകൾ</h2>
-          <p class="text-xs text-slate-300">നമ്പർ നൽകി സിം തിരഞ്ഞെടുക്കുമ്പോൾ ചെറുതും വലുതുമായ എല്ലാ ആക്ടീവ് പ്ലാനുകളും കാണാം!</p>
-        </div>
-        <div class="text-right shrink-0 bg-slate-950/80 p-2.5 rounded-xl border border-amber-400/40">
-          <div class="text-[10px] text-amber-300 font-bold">Cashback Wallet</div>
-          <div class="text-base font-black text-emerald-400">₹<span id="wallet-cashback-amount">50</span></div>
-        </div>
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-600/25 via-cyan-600/20 to-blue-600/20 border border-emerald-400/40">
+        <span class="text-[10px] font-black uppercase tracking-widest text-emerald-300">LIVE AUTO-SYNC TELECOM PLANS</span>
+        <h2 class="text-lg font-black text-white">മൊബൈൽ റീചാർജ് & ആക്ടീവ് പ്ലാനുകൾ</h2>
+        <p class="text-xs text-slate-300">നമ്പർ നൽകി സിം തിരഞ്ഞെടുക്കുമ്പോൾ ചെറുതും വലുതുമായ ഏറ്റവും പുതിയ ആക്ടീവ് പ്ലാനുകൾ തത്സമയം കാണാം!</p>
       </div>
 
-      <!-- Number & SIM Operator Selection -->
       <div class="card-bg p-4 rounded-2xl led-border space-y-3">
         <input id="recharge-mobile-number" type="tel" maxlength="10" placeholder="10 അക്ക മൊബൈൽ നമ്പർ നൽകുക (ഉദാ: 9778197726)" class="w-full p-3 rounded-xl bg-slate-950 border border-emerald-500/40 text-sm text-white font-bold tracking-wider" />
 
@@ -531,7 +540,6 @@
           <button onclick="selectSimOperator('Vi')" id="sim-btn-Vi" class="sim-op-btn p-2.5 rounded-xl bg-slate-900 text-amber-400 font-black text-xs border border-slate-700">Vi</button>
         </div>
 
-        <!-- Plan Category Filter -->
         <div class="flex gap-2 overflow-x-auto hide-scrollbar pt-1">
           <button onclick="renderSimPlans('All')" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">All Plans</button>
           <button onclick="renderSimPlans('Data')" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold shrink-0">ചെറിയ ഡാറ്റാ പ്ലാനുകൾ</button>
@@ -540,7 +548,6 @@
         </div>
       </div>
 
-      <!-- Active Plans List -->
       <div id="sim-plans-container" class="space-y-2.5"></div>
     </section>
 
@@ -630,7 +637,43 @@
       <div id="recipes-list" class="space-y-4"></div>
     </section>
 
-    <!-- ================= TAB 6: JOBS & LOCAL SERVICES ================= -->
+    <!-- ================= TAB 6: TRENDING DIGITAL VISITING CARD & BILL MAKER ================= -->
+    <section id="tab-bizcard" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-600/25 via-cyan-600/20 to-amber-500/20 border border-purple-400/40">
+        <span class="text-[10px] font-black uppercase tracking-widest text-purple-300">TRENDING BUSINESS TOOL (FREE)</span>
+        <h2 class="text-lg font-black text-white">ഡിജിറ്റൽ വിസിറ്റിംഗ് കാർഡ് മേക്കർ</h2>
+        <p class="text-xs text-slate-300">നിങ്ങളുടെ കടയുടെയോ ബിസിനസ്സിന്റെയോ പേരും നമ്പറും നൽകി പ്രൊഫഷണൽ കാർഡ് നിർമ്മിച്ച് WhatsApp വഴി അയക്കാം!</p>
+      </div>
+
+      <div class="card-bg p-4 rounded-2xl led-border space-y-2.5">
+        <input id="vcard-biz-name" oninput="updateVisitingCardPreview()" type="text" placeholder="കടയുടെ / കമ്പനിയുടെ പേര്" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+        <input id="vcard-owner-name" oninput="updateVisitingCardPreview()" type="text" placeholder="നിങ്ങളുടെ പേര് & സ്ഥാനം" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="vcard-phone" oninput="updateVisitingCardPreview()" type="tel" placeholder="ഫോൺ നമ്പർ" class="p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          <input id="vcard-place" oninput="updateVisitingCardPreview()" type="text" placeholder="സ്ഥലം / നഗരം" class="p-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <!-- Live Visiting Card Preview -->
+        <div class="mt-3 p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border-2 border-amber-400/60 shadow-2xl space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="brand-font text-[10px] text-amber-400 font-black">BAZAARO VERIFIED BUSINESS</span>
+            <i class="fa-solid fa-crown text-amber-400"></i>
+          </div>
+          <h3 id="preview-vcard-biz" class="text-lg font-black text-white">നിങ്ങളുടെ കടയുടെ പേര്</h3>
+          <p id="preview-vcard-owner" class="text-xs text-cyan-300 font-bold">Owner Name</p>
+          <div class="pt-2 border-t border-slate-700/70 flex items-center justify-between text-xs text-slate-300">
+            <span><i class="fa-solid fa-phone text-emerald-400 mr-1"></i> <span id="preview-vcard-phone">+91 9778197726</span></span>
+            <span><i class="fa-solid fa-location-dot text-red-400 mr-1"></i> <span id="preview-vcard-place">Kerala, India</span></span>
+          </div>
+        </div>
+
+        <button onclick="shareVisitingCardWhatsApp()" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">
+          <i class="fa-brands fa-whatsapp mr-1"></i> Share Visiting Card on WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 7: JOBS & LOCAL SERVICES ================= -->
     <section id="tab-services" class="hidden space-y-4">
       <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-600/25 to-cyan-600/20 border border-blue-400/40">
         <h2 class="text-lg font-black text-white"><i class="fa-solid fa-briefcase mr-1 text-blue-400"></i> JOBS & LOCAL SERVICES</h2>
@@ -653,7 +696,7 @@
       </div>
     </section>
 
-    <!-- ================= TAB 7: HEALTH & DAILY LIFE TRACKER ================= -->
+    <!-- ================= TAB 8: HEALTH & DAILY LIFE TRACKER ================= -->
     <section id="tab-health" class="hidden space-y-4">
       <div class="p-4 rounded-2xl bg-gradient-to-r from-red-600/25 to-pink-600/20 border border-red-400/40">
         <h2 class="text-lg font-black text-white"><i class="fa-solid fa-heart-pulse mr-1 text-red-400"></i> HEALTH & DAILY WELLNESS</h2>
@@ -682,7 +725,7 @@
       </div>
     </section>
 
-    <!-- ================= TAB 8: REELS & SOCIAL FEED ================= -->
+    <!-- ================= TAB 9: REELS & SOCIAL FEED ================= -->
     <section id="tab-reels" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-extrabold text-cyan-400"><i class="fa-solid fa-clapperboard mr-1"></i> BAZAARO REELS & COMEDY</h2>
@@ -693,7 +736,7 @@
       <div id="reels-feed" class="space-y-4"></div>
     </section>
 
-    <!-- ================= TAB 9: UTILITY TOOLS & OFFICIAL QR CODE ================= -->
+    <!-- ================= TAB 10: UTILITY TOOLS & OFFICIAL QR CODE ================= -->
     <section id="tab-tools" class="hidden space-y-4">
       <h2 class="text-base font-extrabold text-amber-400"><i class="fa-solid fa-toolbox mr-1"></i> PAYMENT QR CODE & TOOLS</h2>
 
@@ -722,19 +765,42 @@
       </div>
     </section>
 
-    <!-- ================= TAB 10: SECRET ADMIN PANEL (9778197726 & 7012253516) ================= -->
+    <!-- ================= TAB 11: SECRET ADMIN PANEL (9778197726 & 7012253516) ================= -->
     <section id="tab-admin" class="hidden space-y-4">
       <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-600/20 via-red-600/20 to-cyan-600/20 border border-amber-400/50">
         <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">EXCLUSIVE OWNER CONTROL</div>
         <h2 class="brand-font text-lg font-black text-white">MY BOSS: MUHAMMED ADHIL</h2>
-        <p class="text-xs text-slate-300">Firebase (`bazaaro-9d3bb`) • Eye Visor & Offer Control • Logo Changer</p>
+        <p class="text-xs text-slate-300">Firebase (`bazaaro-9d3bb`) • AI Plan Sync • Eye Visor & Logo Control</p>
       </div>
 
-      <!-- 1. SCARY EYE COLOR, CENTER TEXT & SPECIAL OFFER VISOR BANNER CONTROL -->
+      <!-- 1. AI TELECOM PLAN AUTO-SYNC ASSISTANT (STRIKE OUT OLD & ADD NEW LIVE) -->
+      <div class="card-bg p-4 rounded-2xl led-border border-emerald-500/40 space-y-3">
+        <h3 class="text-sm font-extrabold text-emerald-400"><i class="fa-solid fa-robot mr-1"></i> AI TELECOM PLAN AUTO-SYNC ASSISTANT</h3>
+        <p class="text-[11px] text-slate-400">കമ്പനികൾ പ്ലാൻ മാറ്റുമ്പോൾ പഴയ പ്ലാൻ വെട്ടിമാറ്റി പുതിയ പ്ലാൻ തൽക്ഷണം ആപ്പിൽ ലൈവ് ആക്കാം.</p>
+
+        <div class="grid grid-cols-3 gap-2">
+          <select id="admin-plan-op" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-bold">
+            <option value="Jio">Jio</option>
+            <option value="BSNL">BSNL</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Vi">Vi</option>
+          </select>
+          <input id="admin-old-price" type="number" placeholder="പഴയ വില (ഉദാ: 299)" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <input id="admin-new-price" type="number" placeholder="പുതിയ വില (ഉദാ: 349)" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="admin-new-validity" type="text" placeholder="Validity (ഉദാ: 28 Days)" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <input id="admin-new-data" type="text" placeholder="Data (ഉദാ: 2 GB/Day + 5G)" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+        <button onclick="syncAndReplaceTelecomPlan()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">
+          <i class="fa-solid fa-rotate mr-1"></i> പഴയ പ്ലാൻ വെട്ടി പുതിയ പ്ലാൻ ലൈവ് ആക്കുക
+        </button>
+      </div>
+
+      <!-- 2. SCARY EYE COLOR, CENTER TEXT & SPECIAL OFFER VISOR BANNER CONTROL -->
       <div class="card-bg p-4 rounded-2xl led-border border-red-500/40 space-y-3">
         <h3 class="text-sm font-extrabold text-red-400"><i class="fa-solid fa-eye mr-1"></i> EYE LIGHT COLOR, EYE TEXT & OFFER BANNER</h3>
 
-        <!-- Eye Color Selector -->
         <div>
           <label class="text-[11px] font-bold text-slate-300 block mb-1.5">കണ്ണിന്റെ നിറം മാറ്റുക (Eye LED Color):</label>
           <div class="grid grid-cols-4 gap-2">
@@ -745,16 +811,14 @@
           </div>
         </div>
 
-        <!-- Eye Center Text -->
         <div class="flex gap-2">
           <input id="admin-eye-text-input" type="text" value="BAZAARO" placeholder="കണ്ണിൽ കാണിക്കേണ്ട പേര്..." class="flex-1 p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
           <button onclick="saveEyeCenterText()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-black">Save Text</button>
         </div>
 
-        <!-- Top Black Screen Special Offer Banner (Save & Delete) -->
         <div class="pt-2 border-t border-slate-800 space-y-2">
-          <label class="text-[11px] font-bold text-amber-300">കണ്ണിന് മുകളിലെ കറുത്ത സ്ക്രീനിൽ പ്രത്യേക ഓഫർ എഴുതാൻ (ഇന്ന ഡേറ്റിൽ ഇന്ന സാധനങ്ങൾക്ക് ഓഫർ):</label>
-          <textarea id="admin-offer-visor-input" rows="2" placeholder="ഉദാ: ഡിസംബർ 15 വരെ എല്ലാ വസ്ത്രങ്ങൾക്കും 50% വമ്പൻ ഓഫർ!" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></textarea>
+          <label class="text-[11px] font-bold text-amber-300">കണ്ണിന് മുകളിലെ കറുത്ത സ്ക്രീനിൽ പ്രത്യേക ഓഫർ എഴുതാൻ:</label>
+          <textarea id="admin-offer-visor-input" rows="2" placeholder="ഉദാ: ഡിസംബർ 20 വരെ എല്ലാ വസ്ത്രങ്ങൾക്കും 50% വമ്പൻ ഓഫർ!" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></textarea>
           <div class="flex gap-2">
             <button onclick="saveTopEyeOfferBanner()" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">
               <i class="fa-solid fa-check mr-1"></i> Save & Show Offer
@@ -766,7 +830,7 @@
         </div>
       </div>
 
-      <!-- 2. CHANGE BAZAARO APP LOGO -->
+      <!-- 3. CHANGE BAZAARO APP LOGO -->
       <div class="card-bg p-4 rounded-2xl led-border border-amber-500/40 space-y-2.5">
         <h3 class="text-sm font-extrabold text-amber-400"><i class="fa-solid fa-image mr-1"></i> CHANGE BAZAARO APP LOGO</h3>
         <div class="flex gap-2">
@@ -778,7 +842,7 @@
         </div>
       </div>
 
-      <!-- 3. UPLOAD CLASS VIDEO & LIVE CLASS LINK -->
+      <!-- 4. UPLOAD CLASS VIDEO & LIVE CLASS LINK -->
       <div class="card-bg p-4 rounded-2xl led-border border-cyan-500/40 space-y-3">
         <h3 class="text-sm font-extrabold text-cyan-400"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> UPLOAD RECORDED CLASS / SET LIVE CLASS</h3>
         <input id="class-title-input" type="text" placeholder="ക്ലാസിന്റെ പേര്" class="w-full p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
@@ -798,7 +862,7 @@
         </button>
       </div>
 
-      <!-- 4. APPROVE STUDENT EMAILS (ANTI-SHARE LOCK) -->
+      <!-- 5. APPROVE STUDENT EMAILS (ANTI-SHARE LOCK) -->
       <div class="card-bg p-4 rounded-2xl led-border border-purple-500/40 space-y-3">
         <h3 class="text-sm font-extrabold text-purple-300"><i class="fa-solid fa-user-lock mr-1"></i> STUDENT EMAIL ALLOWLIST</h3>
         <div class="flex gap-2">
@@ -808,7 +872,7 @@
         <div id="approved-emails-list" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></div>
       </div>
 
-      <!-- 5. LIVE ONLINE / OFFLINE USER TRACKER -->
+      <!-- 6. LIVE ONLINE / OFFLINE USER TRACKER -->
       <div class="card-bg p-4 rounded-2xl led-border space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-emerald-400">
@@ -998,42 +1062,41 @@
     let autoCallTimer = null;
     let businessQueueIndex = 0;
     let selectedOperator = "Jio";
-    let cashbackBalance = parseInt(localStorage.getItem("bazaaro_cashback") || "50", 10);
     let waterCount = parseInt(localStorage.getItem("bazaaro_water") || "0", 10);
 
-    // ALL ACTIVE SIM PLANS DATABASE (JIO, BSNL, AIRTEL, VI)
-    const simPlansDatabase = {
+    // ALL ACTIVE SIM PLANS DATABASE (JIO, BSNL, AIRTEL, VI — NO CASHBACK, SUPPORTS LIVE REPLACE/STRIKEOUT)
+    let simPlansDatabase = {
       Jio: [
-        { price: 19, cat: "Data", validity: "1 Day", data: "1 GB High Speed Data", desc: "Jio Small Data Booster Pack", cb: 2 },
-        { price: 29, cat: "Data", validity: "2 Days", data: "2 GB High Speed Data", desc: "Jio Cricket / Emergency Data Pack", cb: 3 },
-        { price: 199, cat: "Unlimited", validity: "18 Days", data: "1.5 GB/Day + Unlimited Calls", desc: "Jio True 5G Welcome Offer", cb: 10 },
-        { price: 299, cat: "Unlimited", validity: "28 Days", data: "1.5 GB/Day + Unlimited Calls + 100 SMS/Day", desc: "Jio Most Popular Monthly Plan", cb: 15 },
-        { price: 349, cat: "Unlimited", validity: "28 Days", data: "2 GB/Day + Unlimited 5G Data + Calls", desc: "Jio Hero 5G Unlimited Plan", cb: 20 },
-        { price: 899, cat: "Unlimited", validity: "90 Days", data: "2 GB/Day + 20 GB Extra + Unlimited 5G", desc: "Jio 3-Month Super Saver Pack", cb: 45 },
-        { price: 3599, cat: "Annual", validity: "365 Days", data: "2.5 GB/Day + Unlimited 5G + Calls", desc: "Jio Annual Full Year Plan", cb: 150 }
+        { price: 19, cat: "Data", validity: "1 Day", data: "1 GB High Speed Data", desc: "Jio Small Data Booster Pack" },
+        { price: 29, cat: "Data", validity: "2 Days", data: "2 GB High Speed Data", desc: "Jio Cricket / Emergency Data Pack" },
+        { price: 199, cat: "Unlimited", validity: "18 Days", data: "1.5 GB/Day + Unlimited Calls", desc: "Jio True 5G Welcome Offer" },
+        { price: 299, cat: "Unlimited", validity: "28 Days", data: "1.5 GB/Day + Unlimited Calls + 100 SMS/Day", desc: "Jio Popular Monthly Plan" },
+        { price: 349, cat: "Unlimited", validity: "28 Days", data: "2 GB/Day + Unlimited 5G Data + Calls", desc: "Jio Hero 5G Unlimited Plan" },
+        { price: 899, cat: "Unlimited", validity: "90 Days", data: "2 GB/Day + 20 GB Extra + Unlimited 5G", desc: "Jio 3-Month Super Saver Pack" },
+        { price: 3599, cat: "Annual", validity: "365 Days", data: "2.5 GB/Day + Unlimited 5G + Calls", desc: "Jio Annual Full Year Plan" }
       ],
       BSNL: [
-        { price: 16, cat: "Data", validity: "1 Day", data: "2 GB Data", desc: "BSNL Mini Data Voucher", cb: 2 },
-        { price: 58, cat: "Data", validity: "7 Days", data: "2 GB/Day Data", desc: "BSNL Weekly Work From Home Pack", cb: 5 },
-        { price: 107, cat: "Unlimited", validity: "35 Days", data: "3 GB Data + 200 Mins Voice", desc: "BSNL Budget Validity Plan", cb: 8 },
-        { price: 199, cat: "Unlimited", validity: "30 Days", data: "2 GB/Day + Unlimited Calls + 100 SMS", desc: "BSNL Super Value Monthly Plan", cb: 15 },
-        { price: 397, cat: "Unlimited", validity: "150 Days", data: "2 GB/Day (First 30 Days) + Unlimited Calls", desc: "BSNL Long Validity Keeper Plan", cb: 25 },
-        { price: 1999, cat: "Annual", validity: "365 Days", data: "600 GB Total Data + Unlimited Calls", desc: "BSNL 1-Year Jumbo Plan", cb: 100 }
+        { price: 16, cat: "Data", validity: "1 Day", data: "2 GB Data", desc: "BSNL Mini Data Voucher" },
+        { price: 58, cat: "Data", validity: "7 Days", data: "2 GB/Day Data", desc: "BSNL Weekly Work From Home Pack" },
+        { price: 107, cat: "Unlimited", validity: "35 Days", data: "3 GB Data + 200 Mins Voice", desc: "BSNL Budget Validity Plan" },
+        { price: 199, cat: "Unlimited", validity: "30 Days", data: "2 GB/Day + Unlimited Calls + 100 SMS", desc: "BSNL Super Value Monthly Plan" },
+        { price: 397, cat: "Unlimited", validity: "150 Days", data: "2 GB/Day (First 30 Days) + Unlimited Calls", desc: "BSNL Long Validity Keeper Plan" },
+        { price: 1999, cat: "Annual", validity: "365 Days", data: "600 GB Total Data + Unlimited Calls", desc: "BSNL 1-Year Jumbo Plan" }
       ],
       Airtel: [
-        { price: 22, cat: "Data", validity: "1 Day", data: "1 GB Data", desc: "Airtel Smart Data Add-on", cb: 2 },
-        { price: 49, cat: "Data", validity: "1 Day", data: "Unlimited Data (20GB FUP)", desc: "Airtel 1-Day Mega Data Pack", cb: 4 },
-        { price: 299, cat: "Unlimited", validity: "28 Days", data: "1 GB/Day + Unlimited Calls", desc: "Airtel Monthly Essential Plan", cb: 15 },
-        { price: 379, cat: "Unlimited", validity: "1 Month", data: "2 GB/Day + Unlimited 5G + Wynk", desc: "Airtel Unlimited 5G Monthly", cb: 20 },
-        { price: 859, cat: "Unlimited", validity: "84 Days", data: "1.5 GB/Day + Unlimited Calls", desc: "Airtel 3-Month Popular Pack", cb: 40 },
-        { price: 3599, cat: "Annual", validity: "365 Days", data: "2 GB/Day + Unlimited 5G + Calls", desc: "Airtel Annual All-Rounder", cb: 140 }
+        { price: 22, cat: "Data", validity: "1 Day", data: "1 GB Data", desc: "Airtel Smart Data Add-on" },
+        { price: 49, cat: "Data", validity: "1 Day", data: "Unlimited Data (20GB FUP)", desc: "Airtel 1-Day Mega Data Pack" },
+        { price: 299, cat: "Unlimited", validity: "28 Days", data: "1 GB/Day + Unlimited Calls", desc: "Airtel Monthly Essential Plan" },
+        { price: 379, cat: "Unlimited", validity: "1 Month", data: "2 GB/Day + Unlimited 5G + Wynk", desc: "Airtel Unlimited 5G Monthly" },
+        { price: 859, cat: "Unlimited", validity: "84 Days", data: "1.5 GB/Day + Unlimited Calls", desc: "Airtel 3-Month Popular Pack" },
+        { price: 3599, cat: "Annual", validity: "365 Days", data: "2 GB/Day + Unlimited 5G + Calls", desc: "Airtel Annual All-Rounder" }
       ],
       Vi: [
-        { price: 23, cat: "Data", validity: "1 Day", data: "1.2 GB Data", desc: "Vi Super Hour / Day Data Pack", cb: 2 },
-        { price: 155, cat: "Unlimited", validity: "24 Days", data: "1 GB Total + Unlimited Calls", desc: "Vi Entry Unlimited Plan", cb: 10 },
-        { price: 299, cat: "Unlimited", validity: "28 Days", data: "1.5 GB/Day + Binge All Night", desc: "Vi Hero Unlimited Monthly", cb: 15 },
-        { price: 349, cat: "Unlimited", validity: "28 Days", data: "2 GB/Day + Weekend Data Rollover", desc: "Vi Super Hero Pack", cb: 20 },
-        { price: 3499, cat: "Annual", validity: "365 Days", data: "1.5 GB/Day + Unlimited Calls", desc: "Vi 365-Day Annual Plan", cb: 130 }
+        { price: 23, cat: "Data", validity: "1 Day", data: "1.2 GB Data", desc: "Vi Super Hour / Day Data Pack" },
+        { price: 155, cat: "Unlimited", validity: "24 Days", data: "1 GB Total + Unlimited Calls", desc: "Vi Entry Unlimited Plan" },
+        { price: 299, cat: "Unlimited", validity: "28 Days", data: "1.5 GB/Day + Binge All Night", desc: "Vi Hero Unlimited Monthly" },
+        { price: 349, cat: "Unlimited", validity: "28 Days", data: "2 GB/Day + Weekend Data Rollover", desc: "Vi Super Hero Pack" },
+        { price: 3499, cat: "Annual", validity: "365 Days", data: "1.5 GB/Day + Unlimited Calls", desc: "Vi 365-Day Annual Plan" }
       ]
     };
 
@@ -1119,7 +1182,6 @@
         }
       }, 2100);
 
-      updateCashbackUI();
       updateWaterUI();
       initUserSession();
       listenToFirebaseData();
@@ -1155,7 +1217,39 @@
       });
     }
 
-    // 2. ADMIN EYE COLOR, EYE CENTER TEXT, TOP OFFER BANNER & APP LOGO CONTROLS
+    // 2. AI TELECOM PLAN AUTO-SYNC (STRIKE OUT OLD & PUBLISH NEW)
+    window.syncAndReplaceTelecomPlan = () => {
+      const op = document.getElementById("admin-plan-op").value;
+      const oldPrice = parseInt(document.getElementById("admin-old-price").value, 10);
+      const newPrice = parseInt(document.getElementById("admin-new-price").value, 10);
+      const validity = document.getElementById("admin-new-validity").value.trim() || "28 Days";
+      const data = document.getElementById("admin-new-data").value.trim() || "2 GB/Day + Unlimited 5G";
+
+      if (!newPrice) return alert("ദയവായി പുതിയ പ്ലാനിന്റെ തുക നൽകുക.");
+
+      const updatedList = [...(simPlansDatabase[op] || [])];
+      if (oldPrice) {
+        const idx = updatedList.findIndex(p => p.price === oldPrice);
+        if (idx !== -1) {
+          updatedList[idx].discontinued = true;
+        }
+      }
+      updatedList.unshift({
+        price: newPrice,
+        cat: "Unlimited",
+        validity,
+        data,
+        desc: `${op} Latest Updated Plan`,
+        isNew: true
+      });
+
+      set(ref(db, "telecom_plans/" + op), updatedList);
+      document.getElementById("admin-old-price").value = "";
+      document.getElementById("admin-new-price").value = "";
+      alert(`${op} പ്ലാൻ അപ്‌ഡേറ്റ് ചെയ്തു! പഴയ പ്ലാൻ വെട്ടി പുതിയ ₹${newPrice} പ്ലാൻ ലൈവ് ആയി.`);
+    };
+
+    // 3. ADMIN EYE COLOR, EYE CENTER TEXT, TOP OFFER BANNER & APP LOGO CONTROLS
     window.changeBusEyeColor = (glowHex, irisHex) => {
       set(ref(db, "branding/eyeTheme"), { glow: glowHex, iris: irisHex });
     };
@@ -1190,8 +1284,7 @@
           canvas.width = 128;
           canvas.height = 128;
           canvas.getContext("2d").drawImage(img, 0, 0, 128, 128);
-          const logoData = canvas.toDataURL("image/png");
-          set(ref(db, "branding/appLogo"), logoData);
+          set(ref(db, "branding/appLogo"), canvas.toDataURL("image/png"));
           alert("BAZAARO ലോഗോ മാറ്റിയിരിക്കുന്നു!");
         };
         img.src = e.target.result;
@@ -1204,7 +1297,7 @@
       alert("ഡിഫോൾട്ട് 'B' ലോഗോയിലേക്ക് മാറ്റി.");
     };
 
-    // 3. MOBILE RECHARGE (JIO, BSNL, AIRTEL, VI) & CASHBACK SYSTEM
+    // 4. MOBILE RECHARGE (JIO, BSNL, AIRTEL, VI — NO CASHBACK)
     window.selectSimOperator = (op) => {
       selectedOperator = op;
       ["Jio", "BSNL", "Airtel", "Vi"].forEach(name => {
@@ -1224,56 +1317,72 @@
       const container = document.getElementById("sim-plans-container");
 
       container.innerHTML = filtered.map(plan => `
-        <div class="card-bg p-3.5 rounded-2xl led-border border-emerald-500/25 flex items-center justify-between gap-3">
+        <div class="card-bg p-3.5 rounded-2xl led-border ${plan.discontinued ? 'opacity-60 border-red-500/40' : 'border-emerald-500/25'} flex items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="text-base font-black text-white">₹${plan.price}</span>
+              <span class="text-base font-black ${plan.discontinued ? 'line-through text-red-400' : 'text-white'}">₹${plan.price}</span>
               <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">${selectedOperator} • ${plan.validity}</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black">+₹${plan.cb} Cashback</span>
+              ${plan.isNew ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-black">NEW PLAN</span>' : ''}
+              ${plan.discontinued ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-red-600 text-white font-black">DISCONTINUED</span>' : ''}
             </div>
             <div class="text-xs font-bold text-emerald-400">${plan.data}</div>
             <div class="text-[11px] text-slate-400">${plan.desc}</div>
           </div>
-          <button onclick="processSimRecharge(${plan.price}, ${plan.cb}, '${plan.validity}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-xs font-black shrink-0 shadow">
-            Recharge
-          </button>
+          ${plan.discontinued
+            ? '<span class="text-[10px] text-red-400 font-bold shrink-0">ഒഴിവാക്കി</span>'
+            : `<button onclick="processSimRecharge(${plan.price}, '${plan.validity}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-xs font-black shrink-0 shadow">Recharge</button>`
+          }
         </div>
       `).join("");
     };
 
-    window.processSimRecharge = (amount, cashbackEarned, validity) => {
+    window.processSimRecharge = (amount, validity) => {
       const num = document.getElementById("recharge-mobile-number").value.trim();
       if (num.length < 10) return alert("ദയവായി 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.");
-
-      // Add instant cashback reward & log recharge to Firebase
-      cashbackBalance += cashbackEarned;
-      localStorage.setItem("bazaaro_cashback", String(cashbackBalance));
-      updateCashbackUI();
 
       push(ref(db, "recharges"), {
         mobile: num,
         operator: selectedOperator,
         amount,
-        cashbackEarned,
         validity,
         user: currentUser.name,
         time: new Date().toLocaleString()
       });
 
-      speakAI(`${selectedOperator} നമ്പറിലേക്ക് ${amount} രൂപയുടെ റീചാർജ് ആരംഭിക്കുന്നു. നിങ്ങൾക്ക് ${cashbackEarned} രൂപ ക്യാഷ്ബാക്ക് ലഭിച്ചിരിക്കുന്നു.`);
+      speakAI(`${selectedOperator} നമ്പറിലേക്ക് ${amount} രൂപയുടെ റീചാർജ് പേയ്‌മെന്റ് തുറക്കുന്നു.`);
       payViaUPI(amount, `${selectedOperator} Recharge ${num}`);
     };
 
-    function updateCashbackUI() {
-      document.getElementById("header-cashback-bal").innerText = cashbackBalance;
-      const wEl = document.getElementById("wallet-cashback-amount");
-      if (wEl) wEl.innerText = cashbackBalance;
-    }
+    // 5. DIGITAL VISITING CARD & VIRAL SHARE
+    window.updateVisitingCardPreview = () => {
+      document.getElementById("preview-vcard-biz").innerText = document.getElementById("vcard-biz-name").value.trim() || "നിങ്ങളുടെ കടയുടെ പേര്";
+      document.getElementById("preview-vcard-owner").innerText = document.getElementById("vcard-owner-name").value.trim() || "Owner Name";
+      document.getElementById("preview-vcard-phone").innerText = document.getElementById("vcard-phone").value.trim() || "+91 9778197726";
+      document.getElementById("preview-vcard-place").innerText = document.getElementById("vcard-place").value.trim() || "Kerala, India";
+    };
 
-    // 4. HOME-ONLY AUDIO RULE & CHANNEL SWITCHING
+    window.shareVisitingCardWhatsApp = () => {
+      const biz = document.getElementById("preview-vcard-biz").innerText;
+      const owner = document.getElementById("preview-vcard-owner").innerText;
+      const phone = document.getElementById("preview-vcard-phone").innerText;
+      const place = document.getElementById("preview-vcard-place").innerText;
+      const msg = encodeURIComponent(`📇 *${biz}*\n👤 ${owner}\n📞 ${phone}\n📍 ${place}\n\n_Created via BAZAARO Super App_`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    };
+
+    window.shareBazaaroApp = () => {
+      const shareText = `🚀 *BAZAARO — India's No. 1 Super App!*\n24x7 Live TV, Mobile Recharge, Auto Bazaaro, Classes, Books & Cooking A-Z! ഇപ്പോൾ തന്നെ ഉപയോഗിക്കൂ: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: "BAZAARO Super App", text: shareText, url: window.location.href });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+      }
+    };
+
+    // 6. HOME-ONLY AUDIO RULE & CHANNEL SWITCHING
     window.switchTab = (tabName) => {
       activeTab = tabName;
-      ["home", "recharge", "classes", "books", "cooking", "services", "health", "reels", "tools", "admin"].forEach(t => {
+      ["home", "recharge", "classes", "books", "cooking", "bizcard", "services", "health", "reels", "tools", "admin"].forEach(t => {
         const el = document.getElementById("tab-" + t);
         if (el) el.classList.add("hidden");
       });
@@ -1358,7 +1467,7 @@
       loadCurrentProgram();
     };
 
-    // 5. HOME SCREEN AUTO-CALL & DIRECT CALL
+    // 7. HOME SCREEN AUTO-CALL & DIRECT CALL
     function getPromoScriptByLang(lang) {
       const scripts = {
         "ml-IN": "നമസ്കാരം, ഇന്ത്യയിലെ നമ്പർ വൺ സൂപ്പർ ആപ്പായ ബസാരോയിൽ നിന്നാണ് വിളിക്കുന്നത്. നിങ്ങളുടെ ബിസിനസ് ഉൽപ്പന്നങ്ങൾ സൗജന്യമായി വിൽക്കാനും, വെറും പത്ത് രൂപയ്ക്ക് പരസ്യം നൽകാനും ബസാരോ ആപ്പ് ഉപയോഗിക്കുക.",
@@ -1396,7 +1505,7 @@
       }
     };
 
-    // 6. STRICT EMAIL-LOCKED CLASS SYSTEM
+    // 8. STRICT EMAIL-LOCKED CLASS SYSTEM
     function getDeviceFingerprint() {
       let fp = localStorage.getItem("bazaaro_device_fp");
       if (!fp) {
@@ -1499,7 +1608,7 @@
       }).join("");
     }
 
-    // 7. GALLERY PHOTO UPLOAD FOR PRODUCTS & AUTO BAZAARO
+    // 9. GALLERY PHOTO UPLOAD FOR PRODUCTS & AUTO BAZAARO
     window.previewProductGalleryImage = (event) => {
       const file = event.target.files[0];
       if (!file) return;
@@ -1542,7 +1651,7 @@
       speakAI(`${title} ഗാലറി ഫോട്ടോ സഹിതം ബസാരോയിൽ ചേർത്തിരിക്കുന്നു.`);
     };
 
-    // 8. HEALTH TRACKERS (WATER & BMI)
+    // 10. HEALTH TRACKERS (WATER & BMI)
     window.addWaterGlass = () => {
       waterCount++;
       localStorage.setItem("bazaaro_water", String(waterCount));
@@ -1565,7 +1674,7 @@
       document.getElementById("bmi-result-box").innerText = `നിങ്ങളുടെ BMI: ${bmi} (${bmi < 25 ? "Healthy / Normal" : "Overweight"})`;
     };
 
-    // 9. BOOKS & TWO-WAY INTERACTIVE AI ASSISTANT
+    // 11. BOOKS & TWO-WAY INTERACTIVE AI ASSISTANT
     window.renderBooks = (langFilter = "All") => {
       const grid = document.getElementById("books-grid");
       const filtered = langFilter === "All" ? booksLibrary : booksLibrary.filter(b => b.lang === langFilter);
@@ -1630,7 +1739,7 @@
       let reply = "";
       if (q.includes("റീചാർജ്") || q.includes("recharge") || q.includes("jio") || q.includes("bsnl")) {
         switchTab("recharge");
-        reply = "റീചാർജ് വിഭാഗം തുറന്നിട്ടുണ്ട്. സിം തിരഞ്ഞെടുത്ത് പ്ലാനുകളും ക്യാഷ്ബാക്കും കാണാം.";
+        reply = "റീചാർജ് വിഭാഗം തുറന്നിട്ടുണ്ട്. സിം തിരഞ്ഞെടുത്ത് ഏറ്റവും പുതിയ പ്ലാനുകൾ കാണാം.";
       } else if (q.includes("ക്ലാസ്") || q.includes("class")) {
         switchTab("classes");
         reply = "ക്ലാസ് വിഭാഗം തുറന്നിട്ടുണ്ട്. അപ്രൂവ് ചെയ്ത ഇമെയിൽ ഐഡി നൽകി ക്ലാസുകൾ കാണാം.";
@@ -1644,16 +1753,26 @@
         switchTab("home");
         filterCategory("Auto Bazaaro");
         reply = "ഓട്ടോ ബസാരോ വിഭാഗം തുറന്നിട്ടുണ്ട്.";
+      } else if (q.includes("കാർഡ്") || q.includes("card")) {
+        switchTab("bizcard");
+        reply = "ഡിജിറ്റൽ വിസിറ്റിംഗ് കാർഡ് മേക്കർ തുറന്നിട്ടുണ്ട്.";
       } else {
-        reply = `നിങ്ങൾ ചോദിച്ചത് "${query}" എന്നാണല്ലോ. റീചാർജ്, ലൈവ് ടിവി, ക്ലാസുകൾ, പുസ്തകങ്ങൾ, ഓട്ടോ ബസാരോ എന്നിവയെല്ലാം ഇവിടെ ലഭ്യമാണ്.`;
+        reply = `നിങ്ങൾ ചോദിച്ചത് "${query}" എന്നാണല്ലോ. റീചാർജ്, ലൈവ് ടിവി, ക്ലാസുകൾ, പുസ്തകങ്ങൾ, ഓട്ടോ ബസാരോ, വിസിറ്റിംഗ് കാർഡ് എന്നിവയെല്ലാം ഇവിടെ ലഭ്യമാണ്.`;
       }
       document.getElementById("ai-reply-text").innerText = reply;
       speakAI(reply, "ml-IN");
     }
 
-    // 10. FIREBASE REALTIME LISTENERS (INCLUDING BRANDING, EYE COLOR, OFFER VISOR, LOGO)
+    // 12. FIREBASE REALTIME LISTENERS
     function listenToFirebaseData() {
-      // Dynamic Branding Sync
+      onValue(ref(db, "telecom_plans"), (snap) => {
+        const livePlans = snap.val();
+        if (livePlans) {
+          Object.assign(simPlansDatabase, livePlans);
+          renderSimPlans("All");
+        }
+      });
+
       onValue(ref(db, "branding"), (snap) => {
         const b = snap.val() || {};
         if (b.eyeTheme) {
