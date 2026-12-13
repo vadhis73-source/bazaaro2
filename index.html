@@ -50,7 +50,7 @@
 
     .container { padding: 12px; max-width: 600px; margin: 0 auto; }
 
-    /* BUS-STYLE FIERCE GLOWING RED EYES HEADER BANNER */
+    /* FIERCE GLOWING RED EYES HEADER BANNER */
     .fierce-eyes-banner {
       background: radial-gradient(circle at 50% 45%, #2b0608 0%, #05060a 78%);
       border: 1.5px solid #991b1b;
@@ -63,16 +63,9 @@
       position: relative;
       overflow: hidden;
     }
-    .roof-dots {
-      display: flex; justify-content: center; gap: 7px; margin-bottom: 4px;
-    }
-    .roof-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: #f59e0b; box-shadow: 0 0 8px #fbbf24;
-    }
-    .roof-dot.red {
-      background: #ef4444; box-shadow: 0 0 8px #ef4444;
-    }
+    .roof-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 4px; }
+    .roof-dot { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 8px #fbbf24; }
+    .roof-dot.red { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
     @keyframes eyePulse {
       0%, 100% { filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.9)); transform: scale(1); }
       50% { filter: drop-shadow(0 0 18px rgba(255, 40, 40, 1)); transform: scale(1.02); }
@@ -87,9 +80,7 @@
       animation: eyePulse 2.6s infinite ease-in-out;
     }
     .eye-pupils { animation: pupilGlance 4s infinite ease-in-out; }
-    .eyes-caption {
-      font-size: 0.72rem; font-weight: 900; color: #fca5a5; letter-spacing: 0.6px; margin-top: 2px;
-    }
+    .eyes-caption { font-size: 0.72rem; font-weight: 900; color: #fca5a5; letter-spacing: 0.6px; margin-top: 2px; }
 
     /* BAZAARO LIVE TV */
     .tv-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
@@ -141,6 +132,40 @@
     .ticker-bar {
       margin-top: 10px; background: #0b111e; border: 1px solid var(--border); border-radius: 8px;
       padding: 6px 10px; font-size: 0.74rem; color: var(--text); white-space: nowrap; overflow: hidden;
+    }
+
+    /* GRAND 3D STAGE SHOW WITH SMOKE & SPOTLIGHTS */
+    .grand-stage-arena {
+      position: relative;
+      background: radial-gradient(ellipse at top, #3b0764 0%, #090d16 68%, #020408 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 10px 18px;
+      overflow: hidden;
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.45);
+      margin-bottom: 14px;
+    }
+    .stage-spotlights {
+      position: absolute; top: -10px; left: 0; right: 0; height: 140px; pointer-events: none; z-index: 1;
+      background:
+        conic-gradient(from 155deg at 20% 0%, transparent 0deg, rgba(251,191,36,0.22) 15deg, transparent 32deg),
+        conic-gradient(from 175deg at 80% 0%, transparent 0deg, rgba(56,189,248,0.24) 15deg, transparent 32deg);
+    }
+    @keyframes smokeDrift {
+      0% { transform: translateX(-12%) scale(1); opacity: 0.45; }
+      50% { transform: translateX(12%) scale(1.08); opacity: 0.75; }
+      100% { transform: translateX(-12%) scale(1); opacity: 0.45; }
+    }
+    .stage-smoke-layer {
+      position: absolute; bottom: -8px; left: -20%; right: -20%; height: 68px;
+      background: radial-gradient(ellipse at 50% 80%, rgba(226, 232, 240, 0.42) 0%, rgba(148, 163, 184, 0.16) 50%, transparent 78%);
+      filter: blur(8px);
+      animation: smokeDrift 6s infinite ease-in-out;
+      pointer-events: none; z-index: 7;
+    }
+    .stage-floor-glow {
+      height: 14px; margin-top: 8px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.85) 0%, rgba(168, 85, 247, 0.35) 55%, transparent 80%);
     }
 
     /* Audio Radio */
@@ -212,9 +237,7 @@
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; padding: 16px; text-align: center;
     }
-    #scratchCanvas {
-      position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 5;
-    }
+    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 5; }
     .coupon-saved-card {
       background: var(--card); border: 1px dashed var(--gold); border-radius: 14px;
       padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -439,7 +462,7 @@
     <div class="eyes-caption">BAZAARO LIVE SURVEILLANCE • ALL-IN-ONE SYSTEM</div>
   </div>
 
-  <!-- 2. BAZAARO LIVE TV -->
+  <!-- 2. BAZAARO LIVE TV (AUTO-STOPS WHEN LEAVING HOME SCREEN) -->
   <div class="tv-box">
     <div class="tv-head">
       <div>
@@ -511,14 +534,14 @@
     <a class="wa-pill" target="_blank" href="https://wa.me/919778197726?text=Hello%20BAZAARO%20Support">● WhatsApp</a>
   </div>
 
-  <!-- 5. ALL 16 APPS GRID -->
+  <!-- 5. ALL 16 APPS GRID (INCLUDING GRAND 3D STAGE SHOW) -->
   <div class="grid-menu">
     <div class="grid-item" onclick="openAiChatPage()"><div class="grid-icon">🤖</div><div class="grid-label">AI സഹായി</div></div>
     <div class="grid-item" onclick="openPayPage()"><div class="grid-icon">⊞</div><div class="grid-label">UPI & ബില്ലുകൾ</div></div>
     <div class="grid-item" onclick="openRechargePage()"><div class="grid-icon">⚡</div><div class="grid-label">റീചാർജ്</div></div>
     <div class="grid-item" onclick="openClass1To12Page()"><div class="grid-icon">🎓</div><div class="grid-label">Class 1 - +2</div></div>
 
-    <div class="grid-item" onclick="openHealthPage()"><div class="grid-icon">❤️</div><div class="grid-label">ആരോഗ്യം</div></div>
+    <div class="grid-item highlight" onclick="openGrandStagePage()"><div class="grid-icon">🎭</div><div class="grid-label">Grand Stage Show</div></div>
     <div class="grid-item" onclick="openBusTravelPage()"><div class="grid-icon">🚌</div><div class="grid-label">യാത്ര & ബസ്</div></div>
     <div class="grid-item" onclick="openLocalServicesPage()"><div class="grid-icon">🔧</div><div class="grid-label">പ്രാദേശിക സേവനം</div></div>
     <div class="grid-item" onclick="openJobsPage()"><div class="grid-icon">💼</div><div class="grid-label">തൊഴിൽ & ബിസിനസ്</div></div>
@@ -584,8 +607,16 @@
     <div id="activeVipListBox" style="margin-top:10px;font-size:0.76rem;color:var(--muted);"></div>
   </div>
 
+  <div class="form-card" style="border-color:var(--purple);">
+    <h4>🎭 3. Grand Stage Show വീഡിയോ ഹോസ്റ്റിംഗ് (MP4 / Stream URL)</h4>
+    <p style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;">നിങ്ങൾ നിർമ്മിച്ച MP4 വീഡിയോ ലിങ്ക് (Cloudinary / Bunny / Firebase MP4) നൽകിയാൽ YouTube ലോഗോ ഇല്ലാതെ ഗ്രാൻഡ് സ്റ്റേജിൽ നേരിട്ട് ഓടും.</p>
+    <input type="text" id="adminStageTitle" placeholder="സ്റ്റേജ് ഷോ തലക്കെട്ട് (ഉദാ: BAZAARO MEGA SHOW)" class="form-field" />
+    <input type="text" id="adminStageVideoUrl" placeholder="നേരിട്ടുള്ള .mp4 വീഡിയോ ലിങ്ക് പേസ്റ്റ് ചെയ്യുക..." class="form-field" />
+    <button class="primary-action-btn" style="background:var(--purple);color:#fff;" onclick="saveStageShowVideo()">സ്റ്റേജ് ഷോ വീഡിയോ സേവ് ചെയ്യുക</button>
+  </div>
+
   <div class="form-card">
-    <h4>3. ലൈവ് ടിവി സ്ട്രീം ലിങ്ക് അപ്‌ഡേറ്റ് (Unavailable മാറ്റാൻ)</h4>
+    <h4>4. ലൈവ് ടിവി സ്ട്രീം ലിങ്ക് അപ്‌ഡേറ്റ് (Unavailable മാറ്റാൻ)</h4>
     <select id="adminTvChKey" class="form-field">
       <option value="24news">1. 24 News</option>
       <option value="asianet">2. Asianet News</option>
@@ -601,20 +632,20 @@
   </div>
 
   <div class="form-card">
-    <h4>4. ബസാറോ ലോഗോ മാറ്റുക (Owner Only)</h4>
+    <h4>5. ബസാറോ ലോഗോ മാറ്റുക (Owner Only)</h4>
     <input type="file" id="logoFileInput" accept="image/*" class="form-field" />
     <button class="primary-action-btn" onclick="saveBossLogo()">പുതിയ ലോഗോ സേവ് ചെയ്യുക</button>
   </div>
 
   <div class="form-card">
-    <h4>5. Navi UPI ID & ഒറിജിനൽ QR സെറ്റിംഗ്സ്</h4>
+    <h4>6. Navi UPI ID & ഒറിജിനൽ QR സെറ്റിംഗ്സ്</h4>
     <input type="text" id="bossUpiInput" value="9778197726@naviaxis" class="form-field" />
     <input type="file" id="bossQrInput" accept="image/*" class="form-field" />
     <button class="primary-action-btn green" onclick="saveBossUpi()">Navi UPI & QR സേവ് ചെയ്യുക</button>
   </div>
 
   <div class="form-card">
-    <h4>6. പുതിയ പുസ്തകം / ജീവചരിത്രം / കുടുംബ കഥ ചേർക്കുക</h4>
+    <h4>7. പുതിയ പുസ്തകം / ജീവചരിത്രം / കുടുംബ കഥ ചേർക്കുക</h4>
     <select id="adminBookCat" class="form-field">
       <option value="family">കുടുംബ കഥ (ഉമ്മ, ഉപ്പ, സഹോദരങ്ങൾ)</option>
       <option value="biography">ജീവചരിത്രം (Biography)</option>
@@ -738,6 +769,9 @@
       });
     }
   });
+  onValue(ref(db, "bazaaro_stage_show"), (snap) => {
+    if (snap.val()) window.customStageConfig = snap.val();
+  });
   onValue(ref(db, "bazaaro_settings/logo"), (snap) => {
     if (snap.val()) document.getElementById("headerLogo").src = snap.val();
   });
@@ -756,6 +790,7 @@
   window.fbPushPost = (obj) => push(ref(db, "bazaaro_posts"), obj);
   window.fbPushLibrary = (obj) => push(ref(db, "bazaaro_books_library"), obj);
   window.fbSaveTvStream = (chKey, url) => set(ref(db, "bazaaro_tv_streams/" + chKey), url);
+  window.fbSaveStageShow = (obj) => set(ref(db, "bazaaro_stage_show"), obj);
   window.fbSaveLogo = (img) => set(ref(db, "bazaaro_settings/logo"), img);
   window.fbSaveUpi = (upi, qr) => set(ref(db, "bazaaro_settings/upi"), { upi, qr });
 
@@ -769,8 +804,12 @@
   window.registeredUsersDb = {};
   window.activeNaviUpi = "9778197726@naviaxis";
   window.allPostsCache = [];
+  window.customStageConfig = {
+    title: "BAZAARO MEGA GRAND STAGE SHOW",
+    mp4: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+  };
 
-  // 1. MULTI-SOURCE LIVE TV
+  // 1. MULTI-SOURCE LIVE TV WITH AUTO-PAUSE WHEN LEAVING HOME SCREEN
   window.CHANNEL_SOURCES = {
     "24news": {
       hls: "https://segment.yuppcdn.net/110322/24news/playlist.m3u8",
@@ -810,8 +849,47 @@
   let activeChannelKey = "24news";
   let tvPowerOn = true;
   let tvMuted = false;
+  let tvPausedForSubpage = false;
+
+  function pauseHomeMediaForOtherScreen() {
+    const video = document.getElementById("bazaaroHlsVideo");
+    const frame = document.getElementById("bazaaroBackupFrame");
+    if (tvPowerOn) {
+      tvPausedForSubpage = true;
+      if (video) video.pause();
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (frame) frame.src = "";
+    }
+    if (radioPlaying) {
+      radioPlaying = false;
+      document.getElementById("radioToggleBtn").innerText = "▶ ON";
+      document.getElementById("radioToggleBtn").classList.remove("playing");
+      document.getElementById("hiddenRadioWrap").innerHTML = "";
+    }
+  }
+
+  function resumeHomeMediaOnReturn() {
+    if (tvPowerOn && tvPausedForSubpage) {
+      tvPausedForSubpage = false;
+      playBazaaroChannel(
+        document.getElementById("currentChTitle").innerText,
+        document.getElementById("currentChSub").innerText,
+        activeChannelKey,
+        null
+      );
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseHomeMediaForOtherScreen();
+    else {
+      const anyOpen = document.querySelector(".full-page.open");
+      if (!anyOpen) resumeHomeMediaOnReturn();
+    }
+  });
 
   function activateCleanBackupStream(chKey) {
+    if (document.querySelector(".full-page.open")) return;
     const video = document.getElementById("bazaaroHlsVideo");
     const frame = document.getElementById("bazaaroBackupFrame");
     const srcObj = window.CHANNEL_SOURCES[chKey] || window.CHANNEL_SOURCES["24news"];
@@ -831,6 +909,7 @@
     document.getElementById("currentChSub").innerText = sub;
     document.getElementById("tvChannelBadgeBottom").innerText = title.replace(/^\d+\.\s*/, "") + " LIVE";
     tvPowerOn = true;
+    tvPausedForSubpage = false;
 
     const video = document.getElementById("bazaaroHlsVideo");
     const frame = document.getElementById("bazaaroBackupFrame");
@@ -844,7 +923,7 @@
     if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
 
     let fallbackTimer = setTimeout(() => {
-      if (video.readyState < 2 && tvPowerOn) activateCleanBackupStream(chKey);
+      if (video.readyState < 2 && tvPowerOn && !tvPausedForSubpage) activateCleanBackupStream(chKey);
     }, 2800);
 
     if (window.Hls && Hls.isSupported()) {
@@ -909,79 +988,67 @@
     playBazaaroChannel("1. 24 NEWS", "ട്വന്റിഫോർ ന്യൂസ് ലൈവ്", "24news", null);
   });
 
-  // 2. SURPRISE SCRATCH CARD & REWARDS SYSTEM (MAX 3 SCRATCHES/DAY, SAVED IN REWARDS, NO AETHER AI / NO FREE RECHARGE)
-  const SURPRISE_REWARD_POOL = [
-    {
-      icon: "🍛",
-      title: "₹60 ഫുഡ് ഡെലിവറി ഇളവ്!",
-      desc: "പാചകം A-Z-ൽ ₹150-ന് മുകളിലുള്ള ഏത് ഭക്ഷണ ഓർഡറിലും ₹60 കിഴിവ്.",
-      code: "BZFOOD60",
-      actionType: "food",
-      actionLabel: "ഭക്ഷണം ഓർഡർ ചെയ്യുക"
-    },
-    {
-      icon: "👑",
-      title: "₹150 സബ്സ്ക്രിപ്ഷൻ കിഴിവ്!",
-      desc: "3 മാസത്തെ ഫ്രീ ട്രയൽ കഴിഞ്ഞുള്ള വാർഷിക പ്ലാനുകളിൽ ₹150 പ്രത്യേക ഇളവ്.",
-      code: "BZVIP150",
-      actionType: "sub",
-      actionLabel: "പ്ലാനുകൾ കാണുക"
-    },
-    {
-      icon: "🚘",
-      title: "Auto & Real Estate Top Boost!",
-      desc: "നിങ്ങളുടെ വാഹനത്തിന്റെയോ വീടിന്റെയോ പരസ്യം ലിസ്റ്റിൽ ഒന്നാമതായി കാണിക്കാനുള്ള ഫ്രീ ബൂസ്റ്റ്.",
-      code: "BZBOOST1",
-      actionType: "post",
-      actionLabel: "പരസ്യം ചേർക്കുക"
-    },
-    {
-      icon: "📚",
-      title: "സ്പെഷ്യൽ എക്സാം & ബുക്ക് പാസ്!",
-      desc: "Class 1 - +2 സ്പെഷ്യൽ എക്സാം നോട്ട്സും ബുക്ക് സ്റ്റാൾ പ്രീമിയം പുസ്തകങ്ങളും സൗജന്യമായി വായിക്കാം.",
-      code: "BZSTUDY100",
-      actionType: "book",
-      actionLabel: "ബുക്ക് സ്റ്റാൾ തുറക്കുക"
-    },
-    {
-      icon: "🔧",
-      title: "പ്രാദേശിക സേവനങ്ങളിൽ 20% ഇളവ്!",
-      desc: "DigiMitram & പ്രാദേശിക സർവീസുകളിൽ 20% പ്രത്യേക ഡിസ്കൗണ്ട് കൂപ്പൺ.",
-      code: "BZLOCAL20",
-      actionType: "local",
-      actionLabel: "സേവനങ്ങൾ കാണുക"
-    },
-    {
-      icon: "🎁",
-      title: "250 BAZAARO റിവാർഡ് പോയിന്റ്!",
-      desc: "നിങ്ങളുടെ റിവാർഡ് വാലറ്റിലേക്ക് 250 ബോണസ് പോയിന്റുകൾ ചേർത്തു.",
-      code: "BZBONUS250",
-      actionType: "sub",
-      actionLabel: "റിവാർഡ് ഉപയോഗിക്കുക"
-    }
-  ];
+  // 2. GRAND 3D STAGE SHOW WITH SMOKE, SPOTLIGHTS & DIRECT MP4 VIDEO HOSTING
+  let stageVotes = { a: 68, b: 32 };
+  function openGrandStagePage() {
+    const st = window.customStageConfig || {};
+    openServiceFullPage("🎭 BAZAARO Grand Stage Show", `
+      <div class="grand-stage-arena">
+        <div class="stage-spotlights"></div>
+        <div style="text-align:center;margin-bottom:8px;position:relative;z-index:2;">
+          <span style="background:rgba(251,191,36,0.2);color:var(--gold);border:1px solid var(--gold);padding:3px 10px;border-radius:14px;font-size:0.68rem;font-weight:900;">★ LIVE GRAND ARENA • DIRECT HD HOSTING</span>
+          <div style="font-size:0.96rem;font-weight:900;color:#fff;margin-top:5px;">${st.title || "BAZAARO MEGA GRAND STAGE SHOW"}</div>
+        </div>
+        <div class="tv-frame" style="border:2px solid var(--gold);z-index:3;">
+          <span class="tv-live-badge">● ON STAGE</span>
+          <span class="tv-tag">BAZAARO STAGE</span>
+          <video id="grandStageMp4Player" src="${st.mp4}" controls autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;background:#000;"></video>
+        </div>
+        <div class="stage-floor-glow"></div>
+        <div class="stage-smoke-layer"></div>
+      </div>
 
-  function getTodayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      <div class="form-card" style="border-color:var(--purple);">
+        <h4>🗳️ ലൈവ് ഓഡിയൻസ് വോട്ടിംഗ് (Live Stage Poll)</h4>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">ഇന്നത്തെ സ്റ്റേജ് പെർഫോമൻസ് നിങ്ങൾക്ക് ഇഷ്ടമായോ?</p>
+        <div style="display:flex;gap:8px;">
+          <button class="primary-action-btn green" onclick="stageVotes.a++;document.getElementById('stageVoteRes').innerText='🔥 സൂപ്പർ ('+stageVotes.a+' വോട്ടുകൾ) | കൊള്ളാം ('+stageVotes.b+' വോട്ടുകൾ)';">🔥 സൂപ്പർ (${stageVotes.a})</button>
+          <button class="primary-action-btn blue" onclick="stageVotes.b++;document.getElementById('stageVoteRes').innerText='🔥 സൂപ്പർ ('+stageVotes.a+' വോട്ടുകൾ) | കൊള്ളാം ('+stageVotes.b+' വോട്ടുകൾ)';">👏 കൊള്ളാം (${stageVotes.b})</button>
+        </div>
+        <div id="stageVoteRes" style="margin-top:8px;font-size:0.78rem;color:var(--gold);font-weight:700;text-align:center;"></div>
+      </div>
+    `);
   }
 
+  async function saveStageShowVideo() {
+    const title = document.getElementById("adminStageTitle").value.trim() || "BAZAARO MEGA GRAND STAGE SHOW";
+    const mp4 = document.getElementById("adminStageVideoUrl").value.trim();
+    if (!mp4) return alert("നേരിട്ടുള്ള .mp4 വീഡിയോ ലിങ്ക് നൽകുക!");
+    window.customStageConfig = { title, mp4 };
+    if (window.fbSaveStageShow) await window.fbSaveStageShow(window.customStageConfig);
+    alert("✓ ഗ്രാൻഡ് സ്റ്റേജ് ഷോ വീഡിയോ സേവ് ചെയ്തു!");
+  }
+
+  // 3. SURPRISE SCRATCH CARD & REWARDS SYSTEM (MAX 3 SCRATCHES/DAY, SAVED IN REWARDS)
+  const SURPRISE_REWARD_POOL = [
+    { icon: "🍛", title: "₹60 ഫുഡ് ഡെലിവറി ഇളവ്!", desc: "പാചകം A-Z-ൽ ₹150-ന് മുകളിലുള്ള ഏത് ഭക്ഷണ ഓർഡറിലും ₹60 കിഴിവ്.", code: "BZFOOD60", actionType: "food" },
+    { icon: "👑", title: "₹150 സബ്സ്ക്രിപ്ഷൻ കിഴിവ്!", desc: "3 മാസത്തെ ഫ്രീ ട്രയൽ കഴിഞ്ഞുള്ള വാർഷിക പ്ലാനുകളിൽ ₹150 പ്രത്യേക ഇളവ്.", code: "BZVIP150", actionType: "sub" },
+    { icon: "🚘", title: "Auto & Real Estate Top Boost!", desc: "നിങ്ങളുടെ വാഹനത്തിന്റെയോ വീടിന്റെയോ പരസ്യം ലിസ്റ്റിൽ ഒന്നാമതായി കാണിക്കാനുള്ള ഫ്രീ ബൂസ്റ്റ്.", code: "BZBOOST1", actionType: "post" },
+    { icon: "📚", title: "സ്പെഷ്യൽ എക്സാം & ബുക്ക് പാസ്!", desc: "Class 1 - +2 സ്പെഷ്യൽ എക്സാം നോട്ട്സും ബുക്ക് സ്റ്റാൾ പ്രീമിയം പുസ്തകങ്ങളും സൗജന്യമായി വായിക്കാം.", code: "BZSTUDY100", actionType: "book" },
+    { icon: "🔧", title: "പ്രാദേശിക സേവനങ്ങളിൽ 20% ഇളവ്!", desc: "DigiMitram & പ്രാദേശിക സർവീസുകളിൽ 20% പ്രത്യേക ഡിസ്കൗണ്ട് കൂപ്പൺ.", code: "BZLOCAL20", actionType: "local" },
+    { icon: "🎁", title: "250 BAZAARO റിവാർഡ് പോയിന്റ്!", desc: "നിങ്ങളുടെ റിവാർഡ് വാലറ്റിലേക്ക് 250 ബോണസ് പോയിന്റുകൾ ചേർത്തു.", code: "BZBONUS250", actionType: "sub" }
+  ];
+
+  function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
   function getScratchState() {
     const today = getTodayKey();
     let st = JSON.parse(localStorage.getItem("bazaaro_scratch_state") || "null");
-    if (!st || st.date !== today) {
-      st = { date: today, usedToday: 0 };
-      localStorage.setItem("bazaaro_scratch_state", JSON.stringify(st));
-    }
+    if (!st || st.date !== today) { st = { date: today, usedToday: 0 }; localStorage.setItem("bazaaro_scratch_state", JSON.stringify(st)); }
     return st;
   }
+  function getSavedRewards() { return JSON.parse(localStorage.getItem("bazaaro_saved_rewards") || "[]"); }
 
-  function getSavedRewards() {
-    return JSON.parse(localStorage.getItem("bazaaro_saved_rewards") || "[]");
-  }
-
-  let currentPendingPrize = null;
-  let scratchCompletedFlag = false;
+  let currentPendingPrize = null, scratchCompletedFlag = false;
 
   function openSurprisePage() {
     const st = getScratchState();
@@ -992,10 +1059,8 @@
           <span style="font-size:0.74rem;color:var(--blue);font-weight:800;">ഡെയ്‌ലി സ്ക്രാച്ച് കാർഡ്</span>
           <span id="scratchRemainingBadge" style="background:rgba(251,191,36,0.16);color:var(--gold);padding:3px 9px;border-radius:12px;font-size:0.74rem;font-weight:800;">ഇന്ന് ബാക്കിയുള്ളത്: ${remaining} / 3</span>
         </div>
-
         <div id="scratchZoneContainer"></div>
       </div>
-
       <div class="sec-head" style="margin-top:14px;">🎟️ എന്റെ റിവാർഡുകൾ (Saved Coupons)</div>
       <div id="savedRewardsContainer"></div>
     `);
@@ -1012,13 +1077,7 @@
     if (badge) badge.innerText = `ഇന്ന് ബാക്കിയുള്ളത്: ${remaining} / 3`;
 
     if (remaining <= 0) {
-      zone.innerHTML = `
-        <div style="padding:24px 12px;background:#0b111e;border-radius:14px;border:1px dashed var(--border);">
-          <div style="font-size:2.2rem;margin-bottom:6px;">⏳</div>
-          <strong style="color:var(--gold);font-size:0.95rem;">ഇന്നത്തെ 3 സ്ക്രാച്ച് കാർഡുകളും ഉപയോഗിച്ചു!</strong>
-          <p style="font-size:0.78rem;color:var(--muted);margin-top:6px;">നാളെ വീണ്ടും 3 പുതിയ സർപ്രൈസ് സ്ക്രാച്ച് കാർഡുകൾ ലഭിക്കും. നിങ്ങൾക്ക് ലഭിച്ച കൂപ്പണുകൾ താഴെ നിന്ന് ഉപയോഗിക്കാം.</p>
-        </div>
-      `;
+      zone.innerHTML = `<div style="padding:24px 12px;background:#0b111e;border-radius:14px;border:1px dashed var(--border);"><div style="font-size:2.2rem;margin-bottom:6px;">⏳</div><strong style="color:var(--gold);font-size:0.95rem;">ഇന്നത്തെ 3 സ്ക്രാച്ച് കാർഡുകളും ഉപയോഗിച്ചു!</strong><p style="font-size:0.78rem;color:var(--muted);margin-top:6px;">നാളെ വീണ്ടും 3 പുതിയ സർപ്രൈസ് സ്ക്രാച്ച് കാർഡുകൾ ലഭിക്കും.</p></div>`;
       return;
     }
 
@@ -1044,7 +1103,6 @@
         ${remaining - 1 > 0 ? `<button class="primary-action-btn" onclick="setupNextScratchCard()">അടുത്ത സ്ക്രാച്ച് കാർഡ് തുറക്കുക (${remaining - 1} ബാക്കി)</button>` : ""}
       </div>
     `;
-
     initScratchCanvas();
   }
 
@@ -1052,47 +1110,29 @@
     const canvas = document.getElementById("scratchCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-
-    // Draw metallic gold scratch foil
     const grad = ctx.createLinearGradient(0, 0, 290, 220);
-    grad.addColorStop(0, "#f59e0b");
-    grad.addColorStop(0.5, "#fbbf24");
-    grad.addColorStop(1, "#d97706");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 290, 220);
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 16px sans-serif";
-    ctx.textAlign = "center";
+    grad.addColorStop(0, "#f59e0b"); grad.addColorStop(0.5, "#fbbf24"); grad.addColorStop(1, "#d97706");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 290, 220);
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center";
     ctx.fillText("✨ SCRATCH HERE ✨", 145, 98);
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillText("വിരൽ കൊണ്ട് ഇവിടെ ഉരസുക", 145, 124);
+    ctx.font = "bold 13px sans-serif"; ctx.fillText("വിരൽ കൊണ്ട് ഇവിടെ ഉരസുക", 145, 124);
 
     let isDrawing = false;
-
     function scratchAt(x, y) {
       if (scratchCompletedFlag) return;
       ctx.globalCompositeOperation = "destination-out";
-      ctx.beginPath();
-      ctx.arc(x, y, 24, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill();
       checkScratchProgress();
     }
-
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
+      return { x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height) };
     }
-
     canvas.addEventListener("mousedown", (e) => { isDrawing = true; const p = getPos(e); scratchAt(p.x, p.y); });
     canvas.addEventListener("mousemove", (e) => { if (!isDrawing) return; const p = getPos(e); scratchAt(p.x, p.y); });
     window.addEventListener("mouseup", () => { isDrawing = false; });
-
     canvas.addEventListener("touchstart", (e) => { isDrawing = true; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
     canvas.addEventListener("touchmove", (e) => { if (!isDrawing) return; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
     canvas.addEventListener("touchend", () => { isDrawing = false; });
@@ -1104,29 +1144,17 @@
     const ctx = canvas.getContext("2d");
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let cleared = 0;
-    for (let i = 3; i < pixels.length; i += 32) {
-      if (pixels[i] === 0) cleared++;
-    }
-    const totalSampled = pixels.length / 32;
-    if (cleared / totalSampled > 0.35) {
+    for (let i = 3; i < pixels.length; i += 32) { if (pixels[i] === 0) cleared++; }
+    if (cleared / (pixels.length / 32) > 0.35) {
       scratchCompletedFlag = true;
-      canvas.style.transition = "opacity 0.35s";
-      canvas.style.opacity = "0";
+      canvas.style.transition = "opacity 0.35s"; canvas.style.opacity = "0";
       setTimeout(() => { canvas.style.display = "none"; }, 350);
-
-      // Record daily usage & save reward
       const st = getScratchState();
       st.usedToday = Math.min(3, st.usedToday + 1);
       localStorage.setItem("bazaaro_scratch_state", JSON.stringify(st));
-
       const rewards = getSavedRewards();
-      rewards.unshift({
-        ...currentPendingPrize,
-        date: getTodayKey(),
-        id: Date.now()
-      });
+      rewards.unshift({ ...currentPendingPrize, date: getTodayKey(), id: Date.now() });
       localStorage.setItem("bazaaro_saved_rewards", JSON.stringify(rewards));
-
       const ctrl = document.getElementById("afterScratchControls");
       if (ctrl) ctrl.style.display = "block";
       renderSavedRewardsList();
@@ -1137,10 +1165,7 @@
     const box = document.getElementById("savedRewardsContainer");
     if (!box) return;
     const rewards = getSavedRewards();
-    if (rewards.length === 0) {
-      box.innerHTML = `<div class="empty-feed-box">ഇതുവരെ കൂപ്പണുകളൊന്നും നേടിയിട്ടില്ല. മുകളിലെ കാർഡ് സ്ക്രാച്ച് ചെയ്ത് കൂപ്പണുകൾ സ്വന്തമാക്കൂ!</div>`;
-      return;
-    }
+    if (rewards.length === 0) { box.innerHTML = `<div class="empty-feed-box">ഇതുവരെ കൂപ്പണുകളൊന്നും നേടിയിട്ടില്ല. മുകളിലെ കാർഡ് സ്ക്രാച്ച് ചെയ്ത് കൂപ്പണുകൾ സ്വന്തമാക്കൂ!</div>`; return; }
     box.innerHTML = rewards.map(r => `
       <div class="coupon-saved-card">
         <div style="flex:1;">
@@ -1163,7 +1188,7 @@
     else openLocalServicesPage();
   }
 
-  // 3. DIRECT SIM RECHARGE SYSTEM
+  // 4. DIRECT SIM RECHARGE SYSTEM
   const SIM_PLANS_DB = {
     Jio: [
       { price: "₹249", validity: "28 ദിവസം", data: "1 GB/ദിവസം + അൺലിമിറ്റഡ് കോൾ + 100 SMS/ദിവസം" },
@@ -1204,16 +1229,11 @@
         <input type="tel" id="rechPhoneInput" maxlength="10" placeholder="10 അക്ക മൊബൈൽ നമ്പർ നൽകുക" class="form-field" value="${activeRechNumber}" />
         <button class="primary-action-btn green" onclick="proceedToSimStep()">Next ➔</button>
       </div>
-
       <div id="rechStep2Box" style="display:none;">
         <div class="form-card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-size:0.72rem;color:var(--muted);">റീചാർജ് ചെയ്യേണ്ട നമ്പർ</div>
-            <strong id="displayRechNum" style="font-size:1rem;color:var(--gold);"></strong>
-          </div>
+          <div><div style="font-size:0.72rem;color:var(--muted);">റീചാർജ് ചെയ്യേണ്ട നമ്പർ</div><strong id="displayRechNum" style="font-size:1rem;color:var(--gold);"></strong></div>
           <button class="f-pill" onclick="document.getElementById('rechStep1Box').style.display='block';document.getElementById('rechStep2Box').style.display='none';">മാറ്റുക</button>
         </div>
-
         <div style="font-size:0.82rem;font-weight:800;color:var(--blue);margin:10px 0 8px;">ഘട്ടം 2: നിങ്ങളുടെ സിം (SIM Operator) തിരഞ്ഞെടുക്കുക</div>
         <div class="sim-grid">
           <div class="sim-btn active" onclick="selectRechSim('Jio', this)">Jio</div>
@@ -1221,11 +1241,9 @@
           <div class="sim-btn" onclick="selectRechSim('Vi', this)">Vi</div>
           <div class="sim-btn" onclick="selectRechSim('BSNL', this)">BSNL</div>
         </div>
-
         <div style="font-size:0.82rem;font-weight:800;color:var(--gold);margin:10px 0 8px;" id="simPlansHeading">Jio - ലഭ്യമായ എല്ലാ പ്ലാനുകളും</div>
         <div id="rechPlansContainer"></div>
       </div>
-
       <div id="rechPayChooserModal" style="display:none;" class="form-card">
         <h4 id="chosenPlanSummary">റീചാർജ് പൂർത്തിയാക്കുക</h4>
         <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">പണം നേരിട്ട് നിങ്ങളുടെ സിം കമ്പനിയിലേക്കാണ് പോകുന്നത്. താഴെ കാണുന്ന നിങ്ങളുടെ പേയ്‌മെന്റ് ആപ്പ് അല്ലെങ്കിൽ ഔദ്യോഗിക പോർട്ടൽ തിരഞ്ഞെടുക്കുക:</p>
@@ -1258,10 +1276,7 @@
     document.getElementById("rechPlansContainer").innerHTML = plans.map(p => `
       <div class="rech-plan-row">
         <div style="flex:1;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong style="font-size:1.05rem;color:var(--gold);">${p.price}</strong>
-            <span style="font-size:0.72rem;background:var(--card2);padding:2px 7px;border-radius:5px;color:var(--blue);font-weight:700;">${p.validity}</span>
-          </div>
+          <div style="display:flex;align-items:center;gap:8px;"><strong style="font-size:1.05rem;color:var(--gold);">${p.price}</strong><span style="font-size:0.72rem;background:var(--card2);padding:2px 7px;border-radius:5px;color:var(--blue);font-weight:700;">${p.validity}</span></div>
           <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;line-height:1.35;">${p.data}</div>
         </div>
         <button class="rech-green-btn" onclick="openDirectOperatorPay('${sim}', '${p.price}', '${p.validity}')">റീചാർജ്</button>
@@ -1289,7 +1304,7 @@
     modal.scrollIntoView({ behavior: "smooth" });
   }
 
-  // 4. AUDIO RADIO
+  // 5. AUDIO RADIO
   let radioPlaying = false, radioIdx = 0;
   window.radioPlaylist = [
     { title: "Malayalam Evergreen Hits Audio", id: "jfKfPfyJRdk" },
@@ -1303,21 +1318,16 @@
     radioPlaying = !radioPlaying;
     if (radioPlaying) {
       const track = window.radioPlaylist[radioIdx % window.radioPlaylist.length];
-      btn.innerText = "⏸ OFF";
-      btn.classList.add("playing");
-      title.innerText = "🎵 " + track.title;
+      btn.innerText = "⏸ OFF"; btn.classList.add("playing"); title.innerText = "🎵 " + track.title;
       wrap.innerHTML = `<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/${track.id}?autoplay=1" allow="autoplay"></iframe>`;
     } else {
-      btn.innerText = "▶ ON";
-      btn.classList.remove("playing");
-      title.innerText = "സംഗീതം ഇപ്പോൾ ഓഫാണ് (Audio Only)";
-      wrap.innerHTML = "";
+      btn.innerText = "▶ ON"; btn.classList.remove("playing"); title.innerText = "സംഗീതം ഇപ്പോൾ ഓഫാണ് (Audio Only)"; wrap.innerHTML = "";
     }
   }
   function nextSong() { radioIdx++; if (radioPlaying) { radioPlaying = false; toggleRadio(); } }
   function prevSong() { radioIdx = Math.max(0, radioIdx - 1); if (radioPlaying) { radioPlaying = false; toggleRadio(); } }
 
-  // 5. AI MALAYALAM VOICE READER
+  // 6. AI MALAYALAM VOICE READER
   let aiVoiceQueue = [], aiVoiceIndex = 0, isAiSpeaking = false;
 
   function speakAiMalayalam(fullText) {
@@ -1360,7 +1370,7 @@
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 
-  // 6. FAMILY STORIES & BOOK STALL
+  // 7. FAMILY STORIES & BOOK STALL
   const FAMILY_STORIES = [
     {
       title: "🥹 ഉമ്മ ഒരു ദിവസം ലീവ് എടുത്താൽ...? ❤️🤲",
@@ -1417,9 +1427,7 @@
 
   function openWorldBookStallPage() {
     openServiceFullPage("📚 ബസാറോ ബുക്ക് സ്റ്റാൾ & ലൈബ്രറി", `
-      <div class="search-box" style="margin-bottom:10px;">
-        <input type="text" id="bookStallSearchInput" placeholder="പുസ്തകത്തിന്റെ പേര് തിരയുക..." oninput="renderBookStallList('all')" />
-      </div>
+      <div class="search-box" style="margin-bottom:10px;"><input type="text" id="bookStallSearchInput" placeholder="പുസ്തകത്തിന്റെ പേര് തിരയുക..." oninput="renderBookStallList('all')" /></div>
       <div class="filter-row">
         <button class="f-pill active" onclick="renderBookStallList('all', this)">എല്ലാം</button>
         <button class="f-pill" onclick="renderBookStallList('biography', this)">ജീവചരിത്രം</button>
@@ -1453,7 +1461,7 @@
     `).join("");
   }
 
-  // 7. KIDS & CARTOON TV
+  // 8. KIDS & CARTOON TV
   function openKidsTvPage() {
     openServiceFullPage("🏃 Kids & Cartoon TV", `
       <div class="filter-row">
@@ -1481,7 +1489,7 @@
     document.getElementById("kidsCleanFrame").src = `https://www.youtube-nocookie.com/embed/live_stream?channel=${chId}&autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1&t=${Date.now()}`;
   }
 
-  // 8. FOOD A-Z & CLASS 1 TO +2
+  // 9. FOOD A-Z & CLASS 1 TO +2
   const BASE_FOOD_ITEMS = [
     { name: "1. മലബാർ ചിക്കൻ ദം ബിരിയാണി", price: "₹160", desc: "കൈമ അരിയും നാടൻ മസാലയും ചേർത്ത തനി മലബാർ ദം ബിരിയാണി.", photos: ["https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400","https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400","https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400","https://images.unsplash.com/photo-1642821373181-696a54913e93?w=400","https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?w=400"] },
     { name: "2. കേരള സദ്യ (24 കൂട്ടം വിഭവങ്ങൾ)", price: "₹180", desc: "ചോറ്, സാമ്പാർ, അവിയൽ, തോരൻ, പായസം എന്നിവയടങ്ങിയ സദ്യ.", photos: ["https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400","https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400","https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400","https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"] },
@@ -1521,7 +1529,7 @@
     `).join(""));
   }
 
-  // 9. REAL LIVE FEED & SEARCH
+  // 10. REAL LIVE FEED & SEARCH
   function renderFeedItems(cat, btn) {
     if (btn) { document.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active")); btn.classList.add("active"); }
     const feedContainer = document.getElementById("feedContainer");
@@ -1561,18 +1569,35 @@
     rec.start();
   }
 
-  // 10. OTHER APPS & HELPERS
-  function openFullPage(id) { document.getElementById(id).classList.add("open"); }
-  function closeFullPage(id) { document.getElementById(id).classList.remove("open"); stopAiVoice(); }
-  function goHome() { document.querySelectorAll(".full-page").forEach(p => p.classList.remove("open")); stopAiVoice(); }
+  // 11. NAVIGATION WITH AUTO-PAUSE OF HOME NEWS
+  function openFullPage(id) {
+    pauseHomeMediaForOtherScreen();
+    document.getElementById(id).classList.add("open");
+  }
+  function closeFullPage(id) {
+    document.getElementById(id).classList.remove("open");
+    stopAiVoice();
+    const anyStillOpen = document.querySelector(".full-page.open");
+    if (!anyStillOpen) resumeHomeMediaOnReturn();
+  }
+  function goHome() {
+    document.querySelectorAll(".full-page").forEach(p => p.classList.remove("open"));
+    stopAiVoice();
+    resumeHomeMediaOnReturn();
+  }
   function openPostPage() { openFullPage("postPage"); }
   function openPayPage() { openFullPage("payPage"); }
-  function openServiceFullPage(title, html) { document.getElementById("servicePageTitle").innerText = title; document.getElementById("servicePageContent").innerHTML = html; openFullPage("servicePage"); }
+  function openServiceFullPage(title, html) {
+    pauseHomeMediaForOtherScreen();
+    document.getElementById("servicePageTitle").innerText = title;
+    document.getElementById("servicePageContent").innerHTML = html;
+    document.getElementById("servicePage").classList.add("open");
+  }
 
   function openAiChatPage() {
     openServiceFullPage("🤖 BAZAARO AI സഹായി", `
       <div id="aiChatLog" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:260px;max-height:360px;overflow-y:auto;margin-bottom:12px;">
-        <div style="color:var(--blue);font-size:0.86rem;"><strong>AI സഹായി:</strong> നമസ്കാരം! ബസാറോയിലെ ലൈവ് ചാനലുകൾ, റീചാർജ്, സ്ക്രാച്ച് കാർഡ് റിവാർഡുകൾ, പാചകം A-Z, കുടുംബ കഥകൾ, ബുക്ക് സ്റ്റാൾ, Class 1 - +2 എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.</div>
+        <div style="color:var(--blue);font-size:0.86rem;"><strong>AI സഹായി:</strong> നമസ്കാരം! ബസാറോയിലെ ലൈവ് ചാനലുകൾ, Grand Stage Show, റീചാർജ്, സ്ക്രാച്ച് കാർഡ് റിവാർഡുകൾ, പാചകം A-Z, കുടുംബ കഥകൾ, ബുക്ക് സ്റ്റാൾ, Class 1 - +2 എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.</div>
       </div>
       <div style="display:flex;gap:8px;">
         <input type="text" id="aiUserPrompt" placeholder="നിങ്ങളുടെ ചോദ്യം ടൈപ്പ് ചെയ്യുക..." class="form-field" style="margin:0;" />
@@ -1581,7 +1606,6 @@
     `);
   }
 
-  function openHealthPage() { openServiceFullPage("❤️ ആരോഗ്യം & BMI", `<div class="form-card"><input type="number" id="bmiW" placeholder="ഭാരം (kg)" class="form-field" /><input type="number" id="bmiH" placeholder="ഉയരം (cm)" class="form-field" /><button class="primary-action-btn" onclick="const w=parseFloat(document.getElementById('bmiW').value),h=parseFloat(document.getElementById('bmiH').value)/100;if(w&&h)document.getElementById('bmiRes').innerText='നിങ്ങളുടെ BMI: '+(w/(h*h)).toFixed(1)">BMI പരിശോധിക്കുക</button><p id="bmiRes" style="margin-top:12px;color:var(--green);font-weight:800;"></p></div>`); }
   function openBusTravelPage() { openServiceFullPage("🚌 യാത്ര & ബസ്", `<div class="recipe-card"><strong style="color:var(--blue);">കോതമംഗലം - എറണാകുളം</strong><p style="font-size:0.82rem;margin-top:4px;">എല്ലാ 10 മിനിറ്റിലും KSRTC & പ്രൈവറ്റ് ബസ് സർവീസ്.</p></div>`); }
   function openLocalServicesPage() { openServiceFullPage("🔧 പ്രാദേശിക സേവനം", `<div class="recipe-card"><strong style="color:var(--gold);">DigiMitram ജനസേവന കേന്ദ്രം & പ്രാദേശിക സർവീസുകൾ</strong><p style="font-size:0.82rem;margin-top:4px;">നെല്ലിക്കുഴി, കോതമംഗലം.</p></div>`); }
   function openJobsPage() { openServiceFullPage("💼 തൊഴിൽ & ബിസിനസ്", `<div class="recipe-card"><strong style="color:var(--green);">Sales, Web Design & Digital Openings</strong><p style="font-size:0.82rem;margin-top:4px;">കോതമംഗലം & വർക്ക് ഫ്രം ഹോം.</p></div>`); }
@@ -1591,7 +1615,7 @@
   function openSosPage() { openServiceFullPage("🛡️ SOS Help", `<div class="form-card"><a class="primary-action-btn" style="background:#dc2626;color:#fff;margin-bottom:10px;" href="tel:112">🚨 പോലീസ് (112)</a><a class="primary-action-btn blue" href="tel:108">🚑 ആംബുലൻസ് (108)</a></div>`); }
   function copyUpiId() { const u = window.activeNaviUpi || "9778197726@naviaxis"; navigator.clipboard.writeText(u); alert("Navi UPI ID കോപ്പി ചെയ്തു: " + u); }
 
-  // 11. OWNER EYE CONTROL PANEL & VIP FREE ACCESS
+  // 12. OWNER EYE CONTROL PANEL & VIP FREE ACCESS
   function openBossPanel() {
     const pin = prompt("👁️ EYE CONTROL • OWNER PIN നൽകുക (1234):");
     if (pin === "1234") {
@@ -1697,7 +1721,7 @@
     closeFullPage("postPage");
   }
 
-  // 12. USER ACCOUNT & VIP CHECK
+  // 13. USER ACCOUNT & VIP CHECK
   function isUserVipFree(user) {
     if (!user) return false;
     if (OWNER_NUMBERS.includes(user.phone)) return true;
